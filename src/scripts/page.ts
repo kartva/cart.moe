@@ -584,7 +584,25 @@ const setupDiscussion = async () => {
   }
 };
 
+const setupThemeToggle = () => {
+  const root = document.documentElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  document.querySelector<HTMLElement>("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = root.dataset.theme ?? (systemDark.matches ? "dark" : "light");
+    const next = current === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+
+    try {
+      window.localStorage.setItem("theme", next);
+    } catch (_error) {
+      // The choice still applies to this page view when storage is unavailable.
+    }
+  });
+};
+
 const init = () => {
+  setupThemeToggle();
   syncNavigation();
   setupPermalinkButtons();
   setupTocTitleVisibility();

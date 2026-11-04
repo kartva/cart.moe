@@ -12,6 +12,12 @@ const gistUrl = import.meta.env.PUBLIC_GIST_URL ?? defaultGistUrl;
 
 <BaseLayout title="Optimizing Purdue CS">
   <main class="page-shell" data-page-shell>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2v16a8 8 0 0 1 0-16Z"></path>
+      </svg>
+    </button>
+
     <button
       class="toc-trigger"
       type="button"
@@ -53,7 +59,7 @@ const gistUrl = import.meta.env.PUBLIC_GIST_URL ?? defaultGistUrl;
     </div>
 
     <section class="essay-column">
-      <Hero title="Optimizing Purdue CS" author="Kartavya Vashishtha" date="Last updated July 12, 2026. First published April 29, 2025. " />
+      <Hero title="Optimizing Purdue CS" author="Kartavya Vashishtha" date="Last updated November 3, 2026. First published April 29, 2025. " />
 
       <div class="essay-frame" data-reading-surface>
         <EssayBody />
