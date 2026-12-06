@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <title>Temporary Values, Borrowing, and Lifetimes - Kartavya Vashishtha</title>
+    
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"><meta name="description" content="Broadly interested in programming languages and systems programming. Temporary Values, Borrowing, and Lifetimes `temporary value dropped while borrowed`, anyone?"/><meta name="keywords" content="development, rust" />
+    <meta property="og:title" content="kart&#x27;s blog -&nbsp;Temporary Values, Borrowing, and Lifetimes" />
+    <meta property="og:type" content="website"/><meta property="og:url" content="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;temporary-lifetimes&#x2F;"/><meta property="og:description" content="`temporary value dropped while borrowed`, anyone?"/><meta property="og:image" content="https://cart.moe/2026/blog.vashishtha.in/tree_picture.jpg"/>
+
+    <script data-goatcounter="https://desmondwillowbrookblog.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/style.css?h=0a1287b8f71256c557ee">
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/color/blue.css?h=b02d83eb41625d671558">
+<link rel="shortcut icon" href="https://cart.moe/2026/blog.vashishtha.in/favicon.ico" type="image/x-icon" /><link rel="alternate" type="application/atom+xml" title="kart&#x27;s blog RSS" href="https://cart.moe/2026/blog.vashishtha.in/atom.xml"></head>
+    <body>
+        <div class="container center">
+<header class="header">
+    <div class="header__inner">
+        <div class="header__logo">
+            <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in">
+    <div class="logo">
+        kartva
+    </div>
+</a>
+        </div>
+        <div class="menu-trigger">menu</div>
+    </div>
+    
+    <nav class="menu">
+        <ul class="menu__inner menu__inner--desktop">
+            
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li></ul>
+
+        <ul class="menu__inner menu__inner--mobile">
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li>
+        </ul>
+    </nav>
+
+    </header>
+<div class="content"><article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;temporary-lifetimes&#x2F;">Temporary Values, Borrowing, and Lifetimes</a>
+            </h1>
+            
+    <div class="post-meta">
+        <span class="post-date">2023.01.22
+                </span>
+
+        <span class="post-author"></span>
+
+        
+
+    
+    </div>
+
+<div class="toc" id="nav-container">
+	<!-- <p class="toc-head">Table of Contents</p> -->
+	
+		<div id="nav-content" >
+		<ul>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/temporary-lifetimes/#problem">Problem</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/temporary-lifetimes/#explanation">Explanation</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/temporary-lifetimes/#reproducing-the-problem">Reproducing the problem</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/temporary-lifetimes/#retrospective">Retrospective</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/temporary-lifetimes/#further-reading">Further Reading</a>
+				
+			</li>
+		
+		</ul>
+		</div>
+	
+</div>
+</header><h1 id="problem">Problem<a class="zola-anchor" href="#problem" aria-label="Anchor link for: problem">§</a>
+</h1>
+<p>Prior to Rust <a href="https://releases.rs/docs/1.61.0/" title="release notes">v1.61.0</a>, the <a href="https://doc.rust-lang.org/stable/std/io/struct.Stdin.html#method.lock"><code>std::io::stdio::Stdin::lock</code></a> function <a href="https://github.com/rust-lang/rust/pull/93965/" title="relevant Pull Request">had a signature</a> that looked like this:</p>
+<pre data-lang="rust" class="language-rust z-code"><code class="language-rust" data-lang="rust"><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">lock</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span><span class="z-keyword z-operator z-rust">&amp;</span><span class="z-variable z-parameter z-rust">self</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> <span class="z-meta z-function z-return-type z-rust"><span class="z-punctuation z-separator z-rust">-&gt;</span> <span class="z-meta z-generic z-rust">StdinLock<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>&#39;<span class="z-keyword z-operator z-rust">_</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>
+</span></span></span></code></pre>
+<p>Lifetimes <a href="https://doc.rust-lang.org/reference/lifetime-elision.html#lifetime-elision-in-functions" title="Rust Reference - Lifetime Elision in Functions">un-elided</a>, it looks like:</p>
+<pre data-lang="rust" class="language-rust z-code"><code class="language-rust" data-lang="rust"><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">lock</span></span><span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-modifier z-lifetime z-rust">&#39;a</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span><span class="z-keyword z-operator z-rust">&amp;</span><span class="z-storage z-modifier z-lifetime z-rust">&#39;a</span> <span class="z-variable z-parameter z-rust">self</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> <span class="z-meta z-function z-return-type z-rust"><span class="z-punctuation z-separator z-rust">-&gt;</span> <span class="z-meta z-generic z-rust">StdinLock<span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-modifier z-lifetime z-rust">&#39;a</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>
+</span></span></span></code></pre>
+<p>which translates to the following:</p>
+<ul>
+<li>The returned <code>StdinLock</code> is valid for the lifetime <code>'a</code></li>
+<li>The lifetime <code>'a</code> originates from a borrow of a <code>Stdin</code> struct.</li>
+</ul>
+<blockquote>
+<p>It also implies that the <code>StdinLock</code> must be dropped before mutably borrowing the <code>Stdin</code> struct, and that we can't drop the <code>Stdin</code> struct before dropping the <code>StdinLock</code> struct.</p>
+</blockquote>
+<p>So what happens when we use <code>lock</code>?</p>
+<pre data-lang="rust" class="language-rust z-code"><code class="language-rust" data-lang="rust"><span class="z-source z-rust"><span class="z-keyword z-other z-rust">use</span> <span class="z-meta z-path z-rust">std<span class="z-punctuation z-accessor z-rust">::</span></span>io<span class="z-punctuation z-terminator z-rust">;</span>
+</span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">main</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	<span class="z-storage z-type z-rust">let</span> locked <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-path z-rust">io<span class="z-punctuation z-accessor z-rust">::</span></span>stdin<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">lock</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span></code></pre>
+<blockquote>
+<p><code>pub fn stdin() -&gt; Stdin</code>, btw.</p>
+</blockquote>
+<p><strong>A wild compile error appears!</strong></p>
+<pre class="z-code"><code><span class="z-text z-plain">error[E0716]: temporary value dropped while borrowed
+</span><span class="z-text z-plain"> --&gt; src/main.rs:3:14
+</span><span class="z-text z-plain">	|
+</span><span class="z-text z-plain">3 |     let locked = io::stdin().lock();
+</span><span class="z-text z-plain">	|                  ^^^^^^^^^^^       - temporary value is freed at the end of this statement
+</span><span class="z-text z-plain">	|                  |
+</span><span class="z-text z-plain">	|                  creates a temporary which is freed while still in use
+</span><span class="z-text z-plain">4 | }
+</span><span class="z-text z-plain">	| - borrow might be used here, when `locked` is dropped and runs the destructor for type `StdinLock&lt;&#39;_&gt;`
+</span><span class="z-text z-plain">	|
+</span><span class="z-text z-plain">	= note: consider using a `let` binding to create a longer lived value
+</span></code></pre>
+<blockquote>
+<p>But <em>where</em> did the borrow come from? Well, when calling a method with an <code>&amp;self</code> parameter with an owned value, the Rust compiler can <a href="https://doc.rust-lang.org/reference/expressions.html#implicit-borrows" title="Rust Reference - Implicit Borrows">implicitly borrow</a> the owned value to call the <code>&amp;self</code> method.</p>
+</blockquote>
+<h1 id="explanation">Explanation<a class="zola-anchor" href="#explanation" aria-label="Anchor link for: explanation">§</a>
+</h1>
+<ul>
+<li>A borrow is <em>against</em> an owned value. That is, borrows can't be conjured from thin air. <small>Borrows <em>aren't</em> pointers. You can't <em>hold</em> a value with a borrow, you need an owner backing it.</small></li>
+<li>A borrow can only last as long as the owned value. It can't live after the owned value is dropped.</li>
+<li><a href="https://doc.rust-lang.org/reference/expressions.html#temporaries" title="Rust Reference - Temporaries">Temporaries</a> are dropped at the end of a statement (<a href="https://doc.rust-lang.org/reference/destructors.html#temporary-lifetime-extension" title="Temporary Lifetime Extension">except when they're not</a>), while values stored in <code>let</code>s drop at the end of a block.</li>
+</ul>
+<p>For more information on dropping behaviour, see <a href="https://doc.rust-lang.org/reference/destructors.html#drop-scopes">Drop Order</a>.</p>
+<p>For a much more concise explanation of the problem, I defer to the original issue for changing <code>std::io::Stdin::lock</code>:</p>
+<blockquote>
+<p>The explanation is that the lock behaves as if it borrows the original handle from stdin(), and the temporary value created for the call to the lock() method is dropped at the end of the statement, invalidating the borrow.</p>
+<p>-- <cite><a href="https://github.com/rust-lang/rust/issues/86845#issue-936286530%3E" title="tlyu&#39;s Issue Comment">tlyu</a></cite></p>
+</blockquote>
+<h1 id="reproducing-the-problem">Reproducing the problem<a class="zola-anchor" href="#reproducing-the-problem" aria-label="Anchor link for: reproducing-the-problem">§</a>
+</h1>
+<p>Why don't you encounter the same problem when borrowing in other places?
+Most reference parameters to functions don't have their lifetimes tied to the output in the same way.
+This compiles just fine:</p>
+<pre data-lang="rust" class="language-rust z-code"><code class="language-rust" data-lang="rust"><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">print_str</span></span> <span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span><span class="z-variable z-parameter z-rust">s</span><span class="z-punctuation z-separator z-rust">:</span> <span class="z-keyword z-operator z-rust">&amp;</span><span class="z-storage z-type z-rust">str</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	<span class="z-support z-macro z-rust">println!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span><span class="z-constant z-other z-placeholder z-rust">{}</span><span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-separator z-rust">,</span> s<span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span><span class="z-source z-rust">
+</span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">main</span></span> <span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	<span class="z-support z-function z-rust">print_str</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-type z-rust">String</span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>abc<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">as_str</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span></code></pre>
+<p>while the de-elided <small>(delided?)</small> signature of <code>as_str()</code> is <code>pub fn as_str(&amp;self) -&gt; &amp;str</code>, which also returns a reference with the <a href="https://doc.rust-lang.org/reference/lifetime-elision.html#lifetime-elision-in-functions" title="Rust Reference - Lifetime Elision in Functions">same</a> lifetime as the input..
+However! If we add but a return argument to <code>print_str</code>...</p>
+<pre data-lang="rust" class="language-rust z-code"><code class="language-rust" data-lang="rust"><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">print_str</span></span> <span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span><span class="z-variable z-parameter z-rust">s</span><span class="z-punctuation z-separator z-rust">:</span> <span class="z-keyword z-operator z-rust">&amp;</span><span class="z-storage z-type z-rust">str</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> <span class="z-meta z-function z-return-type z-rust"><span class="z-punctuation z-separator z-rust">-&gt;</span> <span class="z-keyword z-operator z-rust">&amp;</span><span class="z-storage z-type z-rust">str</span></span> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	<span class="z-support z-macro z-rust">println!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span><span class="z-constant z-other z-placeholder z-rust">{}</span><span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-separator z-rust">,</span> s<span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	s
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span><span class="z-source z-rust">
+</span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">main</span></span> <span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	<span class="z-support z-function z-rust">print_str</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-type z-rust">String</span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>abc<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">as_str</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span></code></pre>
+<p>The output:</p>
+<pre class="z-code"><code><span class="z-text z-plain">abc
+</span></code></pre>
+<p>What. I totally thought I was going to prove my point there. What if I...</p>
+<pre data-lang="rust" class="language-rust z-code"><code class="language-rust" data-lang="rust"><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">print_str</span></span> <span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span><span class="z-variable z-parameter z-rust">s</span><span class="z-punctuation z-separator z-rust">:</span> <span class="z-keyword z-operator z-rust">&amp;</span><span class="z-storage z-type z-rust">str</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> <span class="z-meta z-function z-return-type z-rust"><span class="z-punctuation z-separator z-rust">-&gt;</span> <span class="z-keyword z-operator z-rust">&amp;</span><span class="z-storage z-type z-rust">str</span></span> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	<span class="z-support z-macro z-rust">println!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span><span class="z-constant z-other z-placeholder z-rust">{}</span><span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-separator z-rust">,</span> s<span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	s
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span><span class="z-source z-rust">
+</span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">main</span></span> <span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	<span class="z-storage z-type z-rust">let</span> s <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-support z-function z-rust">print_str</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-support z-type z-rust">String</span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>from<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-string z-quoted z-double z-rust"><span class="z-punctuation z-definition z-string z-begin z-rust">&quot;</span>abc<span class="z-punctuation z-definition z-string z-end z-rust">&quot;</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">as_str</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">	<span class="z-support z-macro z-rust">dbg!</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>s</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span></code></pre>
+<p>Aha!</p>
+<pre class="z-code"><code><span class="z-text z-plain">error[E0716]: temporary value dropped while borrowed
+</span><span class="z-text z-plain"> --&gt; src/main.rs:7:20
+</span><span class="z-text z-plain">	|
+</span><span class="z-text z-plain">7 |     let s = print_str(String::from(&quot;abc&quot;).as_str());
+</span><span class="z-text z-plain">	|                       ^^^^^^^^^^^^^^^^^^^          - temporary value is freed at the end of this statement
+</span><span class="z-text z-plain">	|                       |
+</span><span class="z-text z-plain">	|                       creates a temporary which is freed while still in use
+</span><span class="z-text z-plain">8 |     dbg!(s);
+</span><span class="z-text z-plain">	|          - borrow later used here
+</span><span class="z-text z-plain">	|
+</span><span class="z-text z-plain">help: consider using a `let` binding to create a longer lived value
+</span><span class="z-text z-plain">	|
+</span><span class="z-text z-plain">7 ~     let binding = String::from(&quot;abc&quot;);
+</span><span class="z-text z-plain">8 ~  let s = print_str(binding.as_str());
+</span><span class="z-text z-plain">	|
+</span></code></pre>
+<p>Our borrowed value (reference) can only live as long as the value we borrow against, and in this case, that temporary is dropped at the end of the statement. Previously, the Rust compiler didn't give us an error because we weren't using the borrow later, and the lifetime of the borrow could be the same as the temporary.</p>
+<p>But in this case, the reference that <code>print_str</code> returns has the same<sup><a href="https://doc.rust-lang.org/nomicon/subtyping.html" title="Rustonomicon - Subtyping and Variance">ish</a></sup> lifetime as the one that <code>as_str</code> returns, which is limited by the temporary <code>String</code>.</p>
+<blockquote>
+<p>Once you start learning about all the weird tricks the Rust compiler has in order to make <a href="https://doc.rust-lang.org/nomicon/subtyping.html" title="Rustonomicon - Subtyping and Variance">lifetimes convenient</a>, you get uncomfortable calling two lifetimes "equal" or the "same".</p>
+</blockquote>
+<p>The solution is exactly what the compiler suggests: as soon as we put our owned value in a <code>let</code> statement, it will be dropped at the end of scope and we can freely borrow against it until then.</p>
+<h1 id="retrospective">Retrospective<a class="zola-anchor" href="#retrospective" aria-label="Anchor link for: retrospective">§</a>
+</h1>
+<p>So how did the Rust community change <code>Stdin::lock</code> so that users no longer faced this error? They changed the signature to <code>pub fn lock(&amp;self) -&gt; StdinLock&lt;'static&gt;</code>, which decouples the lifetime relationship, allowing the returned <code>StdinLock</code> to outlive the <code>&amp;self</code> reference. <a href="https://github.com/rust-lang/rust/pull/93965/" title="relevant Pull Request">How they did that</a> is <abbr title = "I am too lazy or uncertain about my expertise.">left to reader</abbr>.</p>
+<h1 id="further-reading">Further Reading<a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">§</a>
+</h1>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)">Variance and Covariance</a>, and how it relates to <a href="https://doc.rust-lang.org/nomicon/subtyping.html" title="Rustonomicon - Subtyping and Variance">Rust lifetimes</a> - they can shrink.</li>
+<li><a href="https://github.com/pretzelhammer/rust-blog/blob/master/posts/common-rust-lifetime-misconceptions.md">Pretzelhammer's article on Common Rust Lifetime Misconceptions</a> will <em>blow your mind</em> if you've only read the <a href="https://doc.rust-lang.org/book/">Book</a> so far.</li>
+<li><a href="https://fasterthanli.me/articles/a-rust-match-made-in-hell">fasterthanlime's "A Rust match made in hell"</a> explores a similar problem related to how match expression scrutinees can extend temporary lifetimes, and how that conflicts with locks.</li>
+<li><a href="https://smallcultfollowing.com/babysteps/blog/2023/03/15/temporary-lifetimes/#current-rules">The section discussing current rules in Niko Matsaki's similarly titled "Temporary Lifetimes"</a></li>
+</ul>
+
+
+        <br>
+        
+
+        
+            <hr>
+            This is a standing invitation: if you want to talk software (or hardware), <a href="mailto:sendtokartavya@gmail.com">I want to talk to you</a>.
+        
+    </article>
+
+    
+    
+
+    
+    </div>
+    <div class="pagination">
+        <div class="pagination__buttons">
+            </div>
+    </div>
+<footer class="footer">
+                    <div class="footer__inner"><div class="copyright copyright--user">© Kartavya Vashishtha | Powered by Zola</div>
+    <script type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/js/main.js"></script>
+</div>
+                    
+   <div class="extended_footer"><a href="https://cart.moe/2026/blog.vashishtha.in/atom.xml" style="text-decoration:none" title="RSS Feed"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;rss.40ed9625ee4eb686.png" style="display:inline" alt="RSS Badge" />
+      </a><a href="https:&#x2F;&#x2F;github.com&#x2F;kartva" style="text-decoration:none" title="Kartavya Vashishtha's Github"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;github.4629bccc323512aa.png" style="display:inline" alt="Github Profile Badge" />
+      </a><a href="mailto:sendtokartavya@gmail.com" style="text-decoration:none" title="Kartavya Vashishtha's Email"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;mail.55ad3d033812bdc6.png" style="display:inline" alt="Email Badge" />
+      </a></div>
+
+                </footer></div>
+    </body>
+</html>

@@ -4,12 +4,13 @@ interface Props {
 }
 
 const { text } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <div class="intro-wrap">
   <p class="intro-text">{text}</p>
   <div class="bouquet">
-    <img src="/assets/bouquet-decoration.png" alt="">
+    <img src={`${base}/assets/bouquet-decoration.png`} alt="">
   </div>
 </div>
 

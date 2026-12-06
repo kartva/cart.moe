@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <title>&quot;It works on my machine&quot; - The Motivation for Containers - Kartavya Vashishtha</title>
+    
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"><meta name="description" content="Broadly interested in programming languages and systems programming. &quot;It works on my machine&quot; - The Motivation for Containers Alternate title: Not a Docker tutorial"/><meta name="keywords" content="development, docker" />
+    <meta property="og:title" content="kart&#x27;s blog -&nbsp;&quot;It works on my machine&quot; - The Motivation for Containers" />
+    <meta property="og:type" content="website"/><meta property="og:url" content="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;why-docker&#x2F;"/><meta property="og:description" content="Alternate title: Not a Docker tutorial"/><meta property="og:image" content="https://cart.moe/2026/blog.vashishtha.in/tree_picture.jpg"/>
+
+    <script data-goatcounter="https://desmondwillowbrookblog.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/style.css?h=0a1287b8f71256c557ee">
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/color/blue.css?h=b02d83eb41625d671558">
+<link rel="shortcut icon" href="https://cart.moe/2026/blog.vashishtha.in/favicon.ico" type="image/x-icon" /><link rel="alternate" type="application/atom+xml" title="kart&#x27;s blog RSS" href="https://cart.moe/2026/blog.vashishtha.in/atom.xml">
+  
+    
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/assets/katex/katex.min.css">
+
+    <script defer type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/katex/katex.min.js"></script>
+    <script defer type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/katex/mathtex-script-type.min.js"></script>
+
+    <script defer src="https://cart.moe/2026/blog.vashishtha.in/assets/katex/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ]
+                });"></script>
+    
+
+  </head>
+    <body>
+        <div class="container center">
+<header class="header">
+    <div class="header__inner">
+        <div class="header__logo">
+            <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in">
+    <div class="logo">
+        kartva
+    </div>
+</a>
+        </div>
+        <div class="menu-trigger">menu</div>
+    </div>
+    
+    <nav class="menu">
+        <ul class="menu__inner menu__inner--desktop">
+            
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li></ul>
+
+        <ul class="menu__inner menu__inner--mobile">
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li>
+        </ul>
+    </nav>
+
+    </header>
+<div class="content"><article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;why-docker&#x2F;">&quot;It works on my machine&quot; - The Motivation for Containers</a>
+            </h1>
+            
+    <div class="post-meta">
+        <span class="post-date">2022.05.14
+                </span>
+
+        <span class="post-author"></span>
+
+        
+
+    
+    </div>
+
+<div class="toc" id="nav-container">
+	<!-- <p class="toc-head">Table of Contents</p> -->
+	
+		<div id="nav-content" >
+		<ul>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/why-docker/#it-works-on-my-machine">It works on my machine.</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/why-docker/#finite-state-machines">Finite-State Machines</a>
+				
+					<ul>
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/why-docker/#number-of-states">Number of States</a>
+							</li>
+							
+						
+					</ul>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/why-docker/#optimizing-our-reproduction">Optimizing our Reproduction</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/why-docker/#user-space-and-kernels">User space and Kernels</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/why-docker/#further-optimization">Further Optimization</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/why-docker/#not-a-docker-tutorial">Not a Docker Tutorial</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/why-docker/#further-reading">Further Reading</a>
+				
+			</li>
+		
+		</ul>
+		</div>
+	
+</div>
+</header><h2 id="it-works-on-my-machine">It works on <em>my</em> machine.<a class="zola-anchor" href="#it-works-on-my-machine" aria-label="Anchor link for: it-works-on-my-machine">§</a>
+</h2>
+<p>Have you ever heard someone say, "It works on <em>my</em> computer" in response to a complaint about software not working?
+It's no surprise. Software is inherently complex, with myriad dependencies that are often updated or out-of-date.
+Wouldn't it be a joyous thing to develop stuff on your computer, and be secure in the knowledge that you can deploy it to servers
+without any <del>gruesome</del> accidents?</p>
+<p>Let's start with our original computer, then try to build up a mechanism to ensure that it works on other computers as well.</p>
+<h2 id="finite-state-machines">Finite-State Machines<a class="zola-anchor" href="#finite-state-machines" aria-label="Anchor link for: finite-state-machines">§</a>
+</h2>
+<p>You can imagine your computer as a <em>finite-state machine</em> - it is completely predictable, <em>if</em> it starts from the same state, and gets the same inputs every time.</p>
+<blockquote>
+<p>A <strong>finite-state machine (FSM)</strong> or <strong>finite-state automaton</strong> (<strong>FSA</strong>, plural: <em>automata</em>), <strong>finite automaton</strong>, or simply a <strong>state machine</strong>, is a mathematical model of computation. It is an abstract machine that can be in exactly one of a finite number of states at any given time. The FSM can change from one state to another in response to some inputs; the change from one state to another is called a <em>transition</em>.
+-- <cite><a href="https://en.wikipedia.org/wiki/Finite-state_machine">Cribbed from Wikipedia</a></cite></p>
+</blockquote>
+<p>In the context of strict reproducibility, inputs include everything from the time to the filesystem. Filesystems are nothing but global mutable stores. The time is never the same twice. Tough-to-reproduce bugs are often caused by race conditions (changes in the timing of threads causing unpredictable behaviour) and are notoriously difficult to replicate and disappear when you try to debug them (read: <a href="https://en.wikipedia.org/wiki/Heisenbug">Heisenbugs</a>). Replicating <em>all of that</em> is a hassle, and likely unnecessary if we just want to get a program to work on a computer.</p>
+<p>For the purpose of "trying to get software running on another computer", we can relax our constraints a lot to just wanting the program to run.
+The bare minimum required to do that would be to have the same environment - libraries, filesystem, operating system, etc., since programs cannot (usually) function without those pieces.</p>
+<p>Before we start working on that, let's take a moment to appreciate the number of ways the environment  <em>can go wrong.</em></p>
+<h3 id="number-of-states">Number of States<a class="zola-anchor" href="#number-of-states" aria-label="Anchor link for: number-of-states">§</a>
+</h3>
+<p>How many states does a disk have? Each bit has 2 states (1 or 0), a byte then has $2^8 = 256$ states. A modern hard disk can easily have a terabyte of memory.</p>
+<p>$$
+1 \text{ kilobyte} = 10^3 \text{ bytes}
+$$
+$$
+1 \text{ megabyte} = 10^6 \text{ bytes}
+$$
+$$
+1 \text{ gigabyte} = 10^9 \text{ bytes}
+$$
+$$
+1 \text{ terabyte} = 10^{12} \text{ bytes}
+$$</p>
+<p>If a byte has $256$ states, and a terabyte has $10^{12}$ bytes, then the number of states in a terabyte is <em>not</em> $256 * 10^{12}$, but <big>$256^{10^{12}}$</big>, a <em>humongous</em> number.<sup class="footnote-reference"><a href="#1">1</a></sup></p>
+<p>Even the variance of a single byte between two drives can mess stuff up; even replicating the environment can prove to be difficult.</p>
+<blockquote>
+<p>Of course, this is somewhat irrelevant when your states are tightly controlled:
+installing the operating system on a blank drive is going to result in the same state no matter what.
+However, I find this perspective valuable when you get to installing more binaries and libraries onto your machine,
+each of which have different versions, configuration options, etc. <!--Executing programs can change your filesystem and thus drive.--></p>
+</blockquote>
+<h2 id="optimizing-our-reproduction">Optimizing our Reproduction<a class="zola-anchor" href="#optimizing-our-reproduction" aria-label="Anchor link for: optimizing-our-reproduction">§</a>
+</h2>
+<p>Now that we've gained an appreciation for the amount of things that can go wrong on a computer,
+let's try to replicate program behaviour from one computer on another by replicating their environment!</p>
+<p>We start with first obtaining a dump of the hard disk used in the original, plug it in, and boot our second computer from it.
+And we're done!</p>
+<blockquote>
+<p>... that was awfully easy. What's the catch?</p>
+</blockquote>
+<p>The catch? I'm glad you noticed. The catch is that most server (read: bare-bones) operating systems take anywhere from a gigabyte to three-and-a-half gigabytes. And that's not accounting for additional libraries and packages that you install to run your program. Overall, the amount of data you need to transfer is <em>a lot</em>. Additionally, booting from the copied disk is much more restrictive than the approach we're going to discuss next.</p>
+<h2 id="user-space-and-kernels">User space and Kernels<a class="zola-anchor" href="#user-space-and-kernels" aria-label="Anchor link for: user-space-and-kernels">§</a>
+</h2>
+<p>Quick revision:</p>
+<ul>
+<li>The kernel is the core of the operating system:
+it manages the most basic operations that processes require, such as memory allocation, disk management, etc.</li>
+<li>Programs call into the kernel for many operations, such as allocating memory, accessing system resources, etc.</li>
+<li>Programs and the kernel communicate through the <abbr title="Application Binary Interface">ABI</abbr>.
+In the case where ABI expectations do not match (i.e. the program was compiled with the expectation of a different layout), <em>bad things happen</em>.</li>
+</ul>
+<p>We could make reproducibility <em>much</em> easier if we used the same kernel as the host system. That way, all we'd have to do is mount another filesystem to the host (which contains the filesystem from the original computer), isolate it sufficiently, and we'd have replicated program behaviour <em>if</em> there are no kernel problems.</p>
+<p>For our case, that's a worthwhile trade. As long as the kernel for which the programs on the original were compiled for is compatible with your host,
+you can replicate program behaviour with minimal overhead. One of the most popular kernels out there, Linux, has a long history of backwards compatibility, which makes it a good fit.</p>
+<blockquote>
+<p>The above-mentioned constraint of having the same kernel or same processor architecture can be worked around with emulation.<sup class="footnote-reference"><a href="#2">2</a></sup></p>
+</blockquote>
+<p>Linux has a handy feature called <code>namespaces</code>, which enables effective isolation of userspace. Combined with other kernel functionality, Docker can reproduce program behaviour from a Linux machine on any other machines running sufficiently-compatible Linux versions.</p>
+<p>While I would love to discuss the exact manner of how Docker interacts with Linux in order to accomplish that, at this point in time, I don't think I can do better than <a href="https://www.redhat.com/en/blog/architecting-containers-part-1-why-understanding-user-space-vs-kernel-space-matters">Red Hat's explanation.</a></p>
+<h2 id="further-optimization">Further Optimization<a class="zola-anchor" href="#further-optimization" aria-label="Anchor link for: further-optimization">§</a>
+</h2>
+<p>So far, we've gotten down to replicating the environment of the host computer efficiently. Our next question is whether we can optimize the size of the environment itself. We can do that by building our environment up from scratch to only contain relevant dependencies, instead of trying to replicate everything from the host system.
+Dockerfiles and other "infrastructure as code" software attempts to automate that process. (Most of them are glorified bash scripts run in fresh distros - but hey, that's a mainstream and perfectly valid approach to setting up a system.)</p>
+<p>There are many more innovations in this domain, which we won't be discussing here. Normally, at this point, I would move on to properly introducing containers, images, but...</p>
+<h2 id="not-a-docker-tutorial">Not a Docker Tutorial<a class="zola-anchor" href="#not-a-docker-tutorial" aria-label="Anchor link for: not-a-docker-tutorial">§</a>
+</h2>
+<p>There are already enough Docker tutorials in the world that I really don't think it needs another. This article was written primarily to showcase the "number of states" insight, and the rest about Docker and reproducibility grew around that. If you still think that a Docker tutorial would be useful, feel free to <a href="mailto:sendtokartavya@gmail.com">write to me</a>.</p>
+<p>I <em>will</em> leave you with a taste of that, however:</p>
+<blockquote>
+<p>A container is a standard unit of software that packages up code and all its dependencies so the application runs quickly and reliably from one computing environment to another. A Docker container image is a lightweight, standalone, executable package of software that includes everything needed to run an application: code, runtime, system tools, system libraries and settings.
+Container images become containers at runtime and in the case of Docker containers – images become containers when they run on Docker Engine. Available for both Linux and Windows-based applications, containerized software will always run the same, regardless of the infrastructure. Containers isolate software from its environment and ensure that it works uniformly despite differences for instance between development and staging.<sup><a href="https://www.docker.com/resources/what-container/">3</a></sup></p>
+</blockquote>
+<p>Oh, and <a href="https://opencontainers.org/about/overview/">there's a world of containerization outside Docker,</a> in case you're interested.</p>
+<h1 id="further-reading">Further Reading<a class="zola-anchor" href="#further-reading" aria-label="Anchor link for: further-reading">§</a>
+</h1>
+<div class="footnote-definition" id="1"><sup class="footnote-definition-label">1</sup>
+<p><a href="https://en.wikipedia.org/wiki/Rule_of_product">Rule of product (Combinatorics)</a></p>
+</div>
+<div class="footnote-definition" id="2"><sup class="footnote-definition-label">2</sup>
+<p>An example: <a href="https://www.docker.com/blog/multi-arch-images/">Multi-arch images</a></p>
+</div>
+
+
+        <br>
+        
+
+        
+            <hr>
+            This is a standing invitation: if you want to talk software (or hardware), <a href="mailto:sendtokartavya@gmail.com">I want to talk to you</a>.
+        
+    </article>
+
+    
+    
+
+    
+    </div>
+    <div class="pagination">
+        <div class="pagination__buttons">
+            </div>
+    </div>
+<footer class="footer">
+                    <div class="footer__inner"><div class="copyright copyright--user">© Kartavya Vashishtha | Powered by Zola</div>
+    <script type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/js/main.js"></script>
+</div>
+                    
+   <div class="extended_footer"><a href="https://cart.moe/2026/blog.vashishtha.in/atom.xml" style="text-decoration:none" title="RSS Feed"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;rss.40ed9625ee4eb686.png" style="display:inline" alt="RSS Badge" />
+      </a><a href="https:&#x2F;&#x2F;github.com&#x2F;kartva" style="text-decoration:none" title="Kartavya Vashishtha's Github"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;github.4629bccc323512aa.png" style="display:inline" alt="Github Profile Badge" />
+      </a><a href="mailto:sendtokartavya@gmail.com" style="text-decoration:none" title="Kartavya Vashishtha's Email"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;mail.55ad3d033812bdc6.png" style="display:inline" alt="Email Badge" />
+      </a></div>
+
+                </footer></div>
+    </body>
+</html>

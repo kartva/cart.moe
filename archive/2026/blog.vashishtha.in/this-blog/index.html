@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <title>How I Wrote This Blog - Kartavya Vashishtha</title>
+    
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"><meta name="description" content="Broadly interested in programming languages and systems programming. How I Wrote This Blog Or, a detailed account of the many war crimes committed in pursuit of a futile goal."/><meta name="keywords" content="misc, development, frontend, zola" />
+    <meta property="og:title" content="kart&#x27;s blog -&nbsp;How I Wrote This Blog" />
+    <meta property="og:type" content="website"/><meta property="og:url" content="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;this-blog&#x2F;"/><meta property="og:description" content="Or, a detailed account of the many war crimes committed in pursuit of a futile goal."/><meta property="og:image" content="https://cart.moe/2026/blog.vashishtha.in/tree_picture.jpg"/>
+
+    <script data-goatcounter="https://desmondwillowbrookblog.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/style.css?h=0a1287b8f71256c557ee">
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/color/blue.css?h=b02d83eb41625d671558">
+<link rel="shortcut icon" href="https://cart.moe/2026/blog.vashishtha.in/favicon.ico" type="image/x-icon" /><link rel="alternate" type="application/atom+xml" title="kart&#x27;s blog RSS" href="https://cart.moe/2026/blog.vashishtha.in/atom.xml">
+  
+    
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/assets/katex/katex.min.css">
+
+    <script defer type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/katex/katex.min.js"></script>
+    <script defer type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/katex/mathtex-script-type.min.js"></script>
+
+    <script defer src="https://cart.moe/2026/blog.vashishtha.in/assets/katex/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ]
+                });"></script>
+    
+
+  </head>
+    <body>
+        <div class="container center">
+<header class="header">
+    <div class="header__inner">
+        <div class="header__logo">
+            <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in">
+    <div class="logo">
+        kartva
+    </div>
+</a>
+        </div>
+        <div class="menu-trigger">menu</div>
+    </div>
+    
+    <nav class="menu">
+        <ul class="menu__inner menu__inner--desktop">
+            
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li></ul>
+
+        <ul class="menu__inner menu__inner--mobile">
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li>
+        </ul>
+    </nav>
+
+    </header>
+<div class="content"><article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;this-blog&#x2F;">How I Wrote This Blog</a>
+            </h1>
+            
+    <div class="post-meta">
+        <span class="post-date">2022.01.26
+                </span>
+
+        <span class="post-author"></span>
+
+        
+
+    
+    </div>
+
+<div class="toc" id="nav-container">
+	<!-- <p class="toc-head">Table of Contents</p> -->
+	
+		<div id="nav-content" >
+		<ul>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#the-journey">The Journey:</a>
+				
+					<ul>
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#teething-troubles">Teething Troubles</a>
+							</li>
+							
+								<ul>
+								
+									<li>
+										<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#descent-into-madness">Descent into Madness</a>
+										
+											<ul>
+												
+													<li>
+														<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#war-crime-one">War crime One</a>
+													</li>
+													
+												
+													<li>
+														<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#war-crime-two">War crime Two</a>
+													</li>
+													
+												
+													<li>
+														<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#war-crime-three">War crime Three</a>
+													</li>
+													
+												
+													<li>
+														<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#intermission-checksum-based-latex-build">Intermission: Checksum-based $\LaTeX$ build</a>
+													</li>
+													
+												
+													<li>
+														<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#canceled-war-crime-four">(Canceled) War crime Four</a>
+													</li>
+													
+												
+											</ul>
+										
+									</li>
+								
+								</ul>
+							
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#bonus-problems">Bonus problems</a>
+							</li>
+							
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#retrospective">Retrospective</a>
+							</li>
+							
+						
+					</ul>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/#further-reading-references-footnotes">Further Reading&#x2F;References&#x2F;Footnotes</a>
+				
+			</li>
+		
+		</ul>
+		</div>
+	
+</div>
+</header><h1 id="the-journey">The Journey:<a class="zola-anchor" href="#the-journey" aria-label="Anchor link for: the-journey">§</a>
+</h1>
+<p>I'd gotten the itch to write stuff of my own sometime last year after reading <em>way</em> too many technical blogs for
+"fun and profit".</p>
+<p>One of said blogs was <a href="https://www.ecorax.net/">cuervo's blog</a>, which I really liked - their theme felt easy on the eyes. Their website also included a RSS feed, which I <em>loved</em>. <small>(Since I use RSS with Thunderbird to keep up with blogs)</small></p>
+<p>The first step was getting acquainted with the SSG (Static Site Generator)<sup><a href="https://www.cloudflare.com/en-in/learning/performance/static-site-generator/">1</a></sup> of my choice, <a href="https://www.getzola.org/">Zola</a>. I picked Zola for two reasons: the theme I liked (cuervo's blog) was a Zola theme, and Zola was written in Rust. (Being written Rust was an advantage because I was reasonably proficient in Rust and could modify the codebase if push came to shove)</p>
+<!--
+Back in ye olden days, blogs and such would be directly written in HTML/CSS. (Oh, the horror!) Thankfully, someone had the idea for using a database for storing the actual content (articles, photos, etc.) and dynamically building 
+-->
+<p>It turned out that the <a href="https://github.com/PabloMansanet/zerm">theme cuervo's blog used</a> ("zerm") was a fork of the <a href="https://github.com/ejmg/zerm">actual zerm theme</a>, which in turn was a port of Radek Kozieł's <a href="https://github.com/panr/hugo-theme-terminal">Terminal theme</a> for Hugo.</p>
+<p>After going through Zola's documentation, I forked curveo (a.k.a PabloMansanet)'s theme and got to work.</p>
+<h2 id="teething-troubles">Teething Troubles<a class="zola-anchor" href="#teething-troubles" aria-label="Anchor link for: teething-troubles">§</a>
+</h2>
+<!--
+There were a few stumbling blocks along the way of setting up a basic "Hello World", such as nesting sections and getting articles to show up on my home page.
+
+I set up taxonomies; reading the configuration file thoroughly enough helped. (Taxonomies are the system which allows for adding "tags" or "category" to articles.) Eventuall, I got comfortable enough with Zola that I edited the social bar to be customizable.
+-->
+<p>I distinctly remembered reading about <a href="https://katex.org" alt="KaTeX website">$\KaTeX$</a> support in the README of the theme, and loved how it looked. However, on uncommenting the flag in my <code>config.toml</code>, nothing happened. This took me some time to pin down, but it turned out that I had somehow taken <code>config.toml</code> from the original <a href="https://github.com/ejmg/zerm">zerm repository</a>, while using the <a href="https://github.com/PabloMansanet/zerm">zerm fork</a>. $\KaTeX$ support was merged in later, once the repository had already been forked. 🤦‍♂️  I got it working once I synced with the original repository.</p>
+<p>Next, diagrams. I had seen some of the (frankly gorgeous) diagrams in <a href="https://cses.fi/book/index.php">Competitive Programmer's Handbook</a> and wanted something similar. Luckily, the <a href="https://github.com/pllk/cphb/">book's source</a> was available over at GitHub. The book used $\LaTeX$ (a typesetting language) with the pgf/Tikz library for illustrations. ($\LaTeX$ is what $\KaTeX$ is a subset of, and despite the similar names, the former is by <em>far</em> larger)</p>
+<p>To my own surprise, I had <a href="https://miktex.org/">MikTex</a> (a latex distribution) along with TeXworks (a latex IDE) installed on Windows. It seems that past me had at once point set all this up and never done anything with it.</p>
+<p>After copy-pasting a diagram into TeXworks, I was rather surprised - <a href="https://cart.moe/2026/blog.vashishtha.in/this-blog/illustrations/array-diagram.pdf">it worked perfectly</a>. Which basically never happens. I quickly noticed that it was currently producing a full page pdf, which was not something I wanted, and thus all was right with world.</p>
+<h3 id="descent-into-madness">Descent into Madness<a class="zola-anchor" href="#descent-into-madness" aria-label="Anchor link for: descent-into-madness">§</a>
+</h3>
+<p>I wanted to achieve complete automation of my build process - so I started writing shell scripts to do all the hard work for me. Along the way, I committed multiple war crimes.</p>
+<blockquote>
+<p>Note: The term "War Crime" is used in further sections to humorously highlight bad practices.</p>
+</blockquote>
+<h4 id="war-crime-one">War crime One<a class="zola-anchor" href="#war-crime-one" aria-label="Anchor link for: war-crime-one">§</a>
+</h4>
+<p>I couldn't get LaTeX working on <a href="https://docs.microsoft.com/en-us/windows/wsl/about">WSL</a>. Everytime I ran the install script for <a href="https://tug.org/texlive/quickinstall.html">tex-live</a> I would miss something in the configuration. The first time, I included everything and set it to install, only noting later that the entirety of Tex-Live seemed to be 7 GB in size.</p>
+<p>The next time, <code>latex</code> didn't install. <code>tex</code> and its <em>many</em> <em>many</em> cousins installed, but no mention of latex.
+One more try; this time, <em>nothing</em> worked. I was fed up, and committed "war-crime" one:</p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">pdflatex</span></span><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> -</span>quiet</span> <span class="z-meta z-group z-expansion z-parameter z-shell"><span class="z-punctuation z-definition z-variable z-shell">$</span><span class="z-variable z-other z-readwrite z-shell">file</span></span></span>
+</span></code></pre>
+<p>which was calling latex from windows in WSL.</p>
+<p>Now I had a way to produce a PDF from my <code>.tex</code> files.</p>
+<!-- By now, I had a skeleton of my article written down with some supporting diagrams. -->
+<hr />
+<p>The original LaTeX code had lots hard-coded coordinates which I didn't like, since I felt that they made the overall diagram difficult to parse. Something like:</p>
+<pre data-lang="latex" class="language-latex z-code"><code class="language-latex" data-lang="latex"><span class="z-text z-tex z-latex"><span class="z-support z-function z-begin z-latex"><span class="z-keyword z-control z-flow z-begin z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>begin</span></span><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-variable z-parameter z-function z-latex">center</span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span>
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-begin z-latex"><span class="z-keyword z-control z-flow z-begin z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>begin</span></span><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-variable z-parameter z-function z-latex">tikzpicture</span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span><span class="z-meta z-group z-bracket z-latex"><span class="z-punctuation z-definition z-group z-bracket z-begin z-latex">[</span><span class="z-variable z-parameter z-bracket z-latex">scale</span>=0.7<span class="z-punctuation z-definition z-group z-bracket z-end z-latex">]</span></span>
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>draw</span> (0,0) grid (8,1);
+</span><span class="z-text z-tex z-latex">
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (0.5,0.5) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">5</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (1.5,0.5) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">8</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (2.5,0.5) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">6</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (3.5,0.5) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">3</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (4.5,0.5) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">2</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (5.5,0.5) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">7</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (6.5,0.5) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">2</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (7.5,0.5) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">6</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex">
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>footnotesize</span>
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (0.5,1.4) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">0</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (1.5,1.4) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">1</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (2.5,1.4) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">2</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (3.5,1.4) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">3</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (4.5,1.4) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">4</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (5.5,1.4) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">5</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (6.5,1.4) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">6</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (7.5,1.4) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-meta z-environment z-math z-inline z-dollar z-latex"><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-begin z-latex">$</span></span><span class="z-constant z-numeric z-math z-tex">7</span><span class="z-string z-other z-math z-latex"><span class="z-punctuation z-definition z-string z-end z-latex">$</span></span></span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-end z-latex"><span class="z-keyword z-control z-flow z-end z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>end</span></span><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-variable z-parameter z-function z-latex">tikzpicture</span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span>
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-end z-latex"><span class="z-keyword z-control z-flow z-end z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>end</span></span><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-variable z-parameter z-function z-latex">center</span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span>
+</span></code></pre>
+<p>After reading the <a href="https://web.archive.org/web/20211128100941/https://www.bu.edu/math/files/2013/08/tikzpgfmanual.pdf">entire chapter on the Tikz Mathematical Engine in the Tikz guide</a> three times (and many StackOverflow answers), I managed to get a counting loop working.</p>
+<pre data-lang="latex" class="language-latex z-code"><code class="language-latex" data-lang="latex"><span class="z-text z-tex z-latex"><span class="z-support z-function z-begin z-latex"><span class="z-keyword z-control z-flow z-begin z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>begin</span></span><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-variable z-parameter z-function z-latex">center</span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span>
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>tikz</span>[scale=0.7, frontmatter]
+</span><span class="z-text z-tex z-latex"><span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span>
+</span></span><span class="z-text z-tex z-latex"><span class="z-meta z-group z-brace z-latex">	<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>pgfmathresultunitscale</span><span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span>1<span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>
+</span></span><span class="z-text z-tex z-latex"><span class="z-meta z-group z-brace z-latex">	<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>draw</span> (0,0) grid (8,1);
+</span></span><span class="z-text z-tex z-latex"><span class="z-meta z-group z-brace z-latex">
+</span></span><span class="z-text z-tex z-latex"><span class="z-meta z-group z-brace z-latex">	<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>foreach</span>[count=<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>i</span>, evaluate=<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>i</span> as <span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>x</span> using (<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>i</span>-0.500)] <span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>n</span> in <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span>4, 3, 2, 8, 5, 1, 2, 1<span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span> <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span>
+</span></span></span><span class="z-text z-tex z-latex"><span class="z-meta z-group z-brace z-latex"><span class="z-meta z-group z-brace z-latex">		<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>x</span>,0.5) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>n</span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span></span></span><span class="z-text z-tex z-latex"><span class="z-meta z-group z-brace z-latex"><span class="z-meta z-group z-brace z-latex">		<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>node</span> at (<span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>x</span>,1.4) <span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-support z-function z-general z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>i</span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>;
+</span></span></span><span class="z-text z-tex z-latex"><span class="z-meta z-group z-brace z-latex"><span class="z-meta z-group z-brace z-latex">	<span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>
+</span></span><span class="z-text z-tex z-latex"><span class="z-meta z-group z-brace z-latex"><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span></span>
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-end z-latex"><span class="z-keyword z-control z-flow z-end z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>end</span></span><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-variable z-parameter z-function z-latex">center</span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span>
+</span><span class="z-text z-tex z-latex"><span class="z-support z-function z-end z-latex"><span class="z-keyword z-control z-flow z-end z-latex"><span class="z-punctuation z-definition z-backslash z-latex">\</span>end</span></span><span class="z-punctuation z-definition z-group z-brace z-begin z-latex">{</span><span class="z-variable z-parameter z-function z-latex">document</span><span class="z-punctuation z-definition z-group z-brace z-end z-latex">}</span>
+</span></code></pre>
+<blockquote>
+<p>There are two really nice things about latex:<br>
+(1) the "ecosystem" has had time to develop, and there is no lack of resources for troubleshooting highly-specific problems.<br>
+(2) the documentation for everything is <em>super pretty</em>.</p>
+</blockquote>
+<p>My next endeavor was getting <code>latex</code> to produce <code>.svg</code> files - they would be perfect for scalability. I recalled seeing svgs which could adjust their color based on browser theme to adapt their colors, which sounded great, considering that the current output of <code>pdflatex</code> in PDF viewers was near invisible, since I was building my diagrams for a website with a <em>dark</em> background, while the PDF had a <em>white</em> background.</p>
+<p>I quickly found <code>dvisvgm.exe</code> for the task, and after some minor teething troubles (which was a constant in my life by that point), got it running.</p>
+<h4 id="war-crime-two">War crime Two<a class="zola-anchor" href="#war-crime-two" aria-label="Anchor link for: war-crime-two">§</a>
+</h4>
+<p>Once I had a <code>.svg</code> file to embed in my web page, I tried to get it to size properly. The output looked ridiculously small on my desktop monitor.
+<code>dvisvgm.exe</code> produces output along the lines of:</p>
+<pre data-linenos data-lang="svg" class="language-svg z-code"><code class="language-svg" data-lang="svg"><table><tbody><tr><td>1</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-preprocessor z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;?</span><span class="z-entity z-name z-tag z-xml">xml</span> <span class="z-entity z-other z-attribute-name z-localname z-xml">version</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>1.0<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">encoding</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>UTF-8<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span><span class="z-punctuation z-definition z-tag z-end z-xml">?&gt;</span></span>
+</span></td></tr><tr><td>2</td><td><span class="z-text z-xml"><span class="z-comment z-block z-xml"><span class="z-punctuation z-definition z-comment z-begin z-xml">&lt;!--</span> This file was generated by dvisvgm 2.11.1 <span class="z-punctuation z-definition z-comment z-end z-xml">--&gt;</span></span>
+</span></td></tr><tr><td><mark>3</mark></td><td><mark><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;</span><span class="z-entity z-name z-tag z-localname z-xml">svg</span> <span class="z-entity z-other z-attribute-name z-localname z-xml">version</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>1.1<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">xmlns</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>http://www.w3.org/2000/svg<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-namespace z-xml">xmlns</span><span class="z-entity z-other z-attribute-name z-xml"><span class="z-punctuation z-separator z-namespace z-xml">:</span></span><span class="z-entity z-other z-attribute-name z-localname z-xml">xlink</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>http://www.w3.org/1999/xlink<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">width</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>159.140599pt<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">height</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>31.511983pt<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">viewBox</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>154.429651 2.995859 159.140599 31.511983<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>
+</span></mark></td></tr><tr><td>4</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;</span><span class="z-entity z-name z-tag z-localname z-xml">style</span> <span class="z-entity z-other z-attribute-name z-localname z-xml">type</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>text/css<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>
+</span></td></tr><tr><td>5</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-sgml z-cdata z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;![</span><span class="z-keyword z-declaration z-cdata z-xml">CDATA</span><span class="z-punctuation z-definition z-tag z-begin z-xml">[</span></span><span class="z-meta z-tag z-sgml z-cdata z-xml"><span class="z-string z-unquoted z-cdata z-xml">@font-face{font-family:cmr10;src:url(data:application/x-font-ttf;base64,AAEAAAANAI... format(&#39;truetype&#39;);}
+</span></span></span></td></tr><tr><td>6</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-sgml z-cdata z-xml"><span class="z-string z-unquoted z-cdata z-xml">text.f0 {font-family:cmr10;font-size:9.96264px}
+</span></span></span></td></tr><tr><td>7</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-sgml z-cdata z-xml"><span class="z-string z-unquoted z-cdata z-xml"></span><span class="z-punctuation z-definition z-tag z-end z-xml">]]&gt;</span></span>
+</span></td></tr><tr><td>8</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;/</span><span class="z-entity z-name z-tag z-localname z-xml">style</span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>
+</span></td></tr><tr><td>9</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;</span><span class="z-entity z-name z-tag z-localname z-xml">g</span> <span class="z-entity z-other z-attribute-name z-localname z-xml">id</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>page1<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>
+</span></td></tr><tr><td>10</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;</span><span class="z-entity z-name z-tag z-localname z-xml">path</span> <span class="z-entity z-other z-attribute-name z-localname z-xml">d</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>M154.628901 34.308592H313.371M154.628901 14.4727H313.371M154.628901 34.308592V14.4687M174.4727 34.308592V14.4687M194.3164 34.308592V14.4687M214.1562 34.308592V14.4687M234 34.308592V14.4687M253.8437 34.308592V14.4687M273.687 34.308592V14.4687M293.527 34.308592V14.4687M313.363 34.308592V14.4687<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">stroke</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>#373737<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">fill</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>none<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">stroke-width</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>.3985<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span><span class="z-punctuation z-definition z-tag z-end z-xml">/&gt;</span></span>
+</span></td></tr><tr><td>11</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;</span><span class="z-entity z-name z-tag z-localname z-xml">text</span> <span class="z-entity z-other z-attribute-name z-localname z-xml">class</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>f0<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">x</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>154.630296<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">y</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>34.309967<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span> <span class="z-entity z-other z-attribute-name z-localname z-xml">transform</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>matrix(1 0 0 1 7.431 -6.7111)<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>
+</span></td></tr><tr><td>12</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;</span><span class="z-entity z-name z-tag z-localname z-xml">tspan</span> <span class="z-entity z-other z-attribute-name z-localname z-xml">fill</span><span class="z-punctuation z-separator z-key-value z-xml">=</span><span class="z-string z-quoted z-single z-xml"><span class="z-punctuation z-definition z-string z-begin z-xml">&#39;</span>#373737<span class="z-punctuation z-definition z-string z-end z-xml">&#39;</span></span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>4<span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;/</span><span class="z-entity z-name z-tag z-localname z-xml">tspan</span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>
+</span></td></tr><tr><td>13</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;/</span><span class="z-entity z-name z-tag z-localname z-xml">text</span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>
+</span></td></tr><tr><td>14</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;/</span><span class="z-entity z-name z-tag z-localname z-xml">g</span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>
+</span></td></tr><tr><td>15</td><td><span class="z-text z-xml"><span class="z-meta z-tag z-xml"><span class="z-punctuation z-definition z-tag z-begin z-xml">&lt;/</span><span class="z-entity z-name z-tag z-localname z-xml">svg</span><span class="z-punctuation z-definition z-tag z-end z-xml">&gt;</span></span>
+</span></td></tr></tbody></table></code></pre>
+<p>I identified that <code>&lt;svg&gt;</code> wouldn't inherit any sizing until I deleted the <code>width</code> and <code>height</code> attributes included in the third line. I'll be the first to admit that I <em>really don't have experience with the front-end.</em>
+So... war crime.</p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">sed</span></span><span class="z-meta z-function-call z-arguments z-shell"> <span class="z-string z-quoted z-single z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&#39;</span>3 {s/width=<span class="z-punctuation z-definition z-string z-end z-shell">&#39;</span></span><span class="z-constant z-character z-escape z-shell">\&#39;</span><span class="z-string z-quoted z-single z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&#39;</span>[^<span class="z-punctuation z-definition z-string z-end z-shell">&#39;</span></span><span class="z-constant z-character z-escape z-shell">\&#39;</span><span class="z-string z-quoted z-single z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&#39;</span>]*<span class="z-punctuation z-definition z-string z-end z-shell">&#39;</span></span><span class="z-constant z-character z-escape z-shell">\&#39;</span><span class="z-string z-quoted z-single z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&#39;</span>//;s/height=<span class="z-punctuation z-definition z-string z-end z-shell">&#39;</span></span><span class="z-constant z-character z-escape z-shell">\&#39;</span><span class="z-string z-quoted z-single z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&#39;</span>[^<span class="z-punctuation z-definition z-string z-end z-shell">&#39;</span></span><span class="z-constant z-character z-escape z-shell">\&#39;</span><span class="z-string z-quoted z-single z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&#39;</span>]*<span class="z-punctuation z-definition z-string z-end z-shell">&#39;</span></span><span class="z-constant z-character z-escape z-shell">\&#39;</span><span class="z-string z-quoted z-single z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&#39;</span>//;};<span class="z-punctuation z-definition z-string z-end z-shell">&#39;</span></span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> -</span>i</span> array-diagram.svg</span>
+</span></code></pre>
+<blockquote>
+<p>The above snippet looks at line number 3, and substitutes the text matching the patterns
+<code>width='[^']*'</code> and <code>height='[^']*'</code> with nothing. This sed invocation will transform <code>width='foo' irrelevant info='bar' height='qux'</code> (at line 3) to <code>irrelevant info='bar'</code>.</p>
+</blockquote>
+<p>Sizing works now! I even got an easily-controllable size slider in the form of <code>width = x%</code> with CSS.</p>
+<h4 id="war-crime-three">War crime Three<a class="zola-anchor" href="#war-crime-three" aria-label="Anchor link for: war-crime-three">§</a>
+</h4>
+<p>This one has a bit of a story behind it. See, the LaTeX library I was using didn't have something similar to an erase option. I drew my indices on top of existing markings, so they overlapped like so:</p>
+
+
+<figure class="size-medium center"><!--Add proper accessibility to svgs: https://stackoverflow.com/a/4756461/10147642 - if you're reading this in DevTools, and have an idea of how to, feel free to write to me!-->
+	
+	<?xml version='1.0' encoding='UTF-8'?>
+<!-- This file was generated by dvisvgm 3.2.2 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'   viewBox='154.429651 -.00025 159.140599 134.304966'>
+<style type='text/css'>
+<![CDATA[@font-face{font-family:cmr10;src:url(data:application/x-font-ttf;base64,AAEAAAAKAIAAAwAgT1MvMoVLdCkAAACsAAAAYGNtYXAADACMAAABDAAAADRnbHlm14gP0wAAAUAAAAYUaGVhZCftHksAAAdUAAAANmhoZWEFEAGSAAAHjAAAACRobXR4BZ0AzQAAB7AAAAAabG9jYQcUCJYAAAfMAAAAGG1heHAADwBAAAAH5AAAACBuYW1lguMqqQAACAQAAAE4cG9zdAADAAEAAAk8AAAAIAADAgsBkAAFAAACmgLN/hQAjwKaAs0B7AHsADMBCQAAAAAGAAAAAAAAAAAAAAEAAAAAAAAAAAAAAABkc3ZnAAYAMAA5AwD/AAAAAwABAAAAAAEAAAAAAAAAAAAA//8AAAAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAAOf//AAAAMP///9EAAQAAAAAAAgAn/+cB2AKsABYALgAAARYGBw4BJwYmJy4BNDY3PgEXNhYXHgEDFjY3Ni8BJicuAQcmDwEGBwYfARYXHgEB1wEPGCRjKydfIx8QDxghYi8jZSYaENkkRg4OAwECBxJLHBYmBiYSCgIBAggQRwFIPXU2RzICASw9O4F4djVGNQECLUg5ef57ATlIYXNmNixJMQMEFgMYVlZmbDwwSTQAAAEAWwAAAa0CqwAYAAABEQYWOwEVJyMHNTMyNicRDgEnNRY2NzYWAS0DIEIhUapRIUMfAylMERxsMxEHAo/9whwVIAMDIBUcAhITCAEfAhUvAQoAAAEAMwAAAc0CqgArAAA3Mzc2NzY/ATMHITc2PwE+ATc0JiciBgc3HgEVDgEnBiYnPgE3HgEXFgcGB4K4NyIJBwYJGh3+hAECCMUsPwFERi1KEw0bHAIlDwUuAwFnWF94AgEzNnVPAQEGDRszshgHB9swdT1CYwI2MgEBIBQfGQECEylHbwMBbVlIPj9mAAAAAAEAK//pAdQCqQA3AAABHgEXDgEHLgEnPgEXMhYUBiceAjY3NCYnIwY2FzcWPgInLgEHJgYHNhYXFAYjJic+ATIeAQYBKVFZAQJ5X1Z3AgElExghJxweXEhLAzs+LRoDDSgUMCsKAQI+Ih5RGQ4vAhwYMAQCZJxtAU4BaBFnQVFyAwFZRyIbAR45HgMsIwFFZk1cAQMcAQMBEkhFDEMwAQEbJQIQJRceATU7T019YQAAAgAdAAAB4gK4ABoAHQAAJSE1ATYXMhYHETMVIxUGFjsBFScjBzUzMjYnNxEDAS3+8AE6CQwMBQFmZgIZNxVFjEQVNxkCBvqpIAHgDwMLD/4uIFkcFCADAyAUHHkBfv6CAAAAAAEAM//pAcwCqgA9AAAlDgEHLgEnPgEXHgEUBgciJx4BFzY3PgEnNicuAScOAQcGIyI3ESYzNhcWNz4BPwEWFRQPAQYHJicVNhceAQHMA4BcV2IBAiQMGhoaGg4DDlA4SCYRCQEDFgYpKD0/CAQJEgMCDQIKSj40SA8JCiwQM1c0IzhKVWzOZH4DBHJGIxQBAR4mHgECL0MBA0AhTh1LNhAwAgQ1DwkaAS8ZAQQfAgEVCAMBCg4nDCYEAgzINQEDfwAAAAACACv/5gHUAqoAKAA8AAATPgE3HgEXDgEHBicmJyYnNj8BNjceARUOAS4BJz4BFy4BByYHBgcGBxMWNjc+ATQmJy4BBw4BFwYWFx4BhxA8NFd0AgJ5WEM+Dg03AwRNCVBjQEIBIB8dAQIpDRI0FCE0GBcsA3oSOxgNBgYOGTkNRDoBAQYOBDEBUCc8AgJ/Y2h9AwM7DhNNtaReDFcBAT8vHRUBGBchDgEaEAEDHxMiP5j+ngIZLBxIS0ocLhQCBHNAEF0nDzsAAAEAOf/pAfECtAAhAAABBw4BBwYdARYGBy4BNyY2PwIFBgcGDwEjNzMGFjsBBwYB54ohHAIMAQ4iIQ8BATtESCv++CcJCwYJGiIaASpa+QECAnDDMmkUU1U0CiwDAywKUMdqZT0BAQUMITDTDhMVBgADACv/6QHVAqoACwApADUAABMXPgE3LgEiBgcGFh8BFhceAQcOAQcuASc+ATcnJicuATc+ATceARcOAQcOARceATI2Ny4BJ6d/LzUBAlFxUQIBErdEFA4cFwECellUfQMEXzArFgkfDwECaE9JbAMBQp9AOQECXIZdAgIzGAHUUhtILDlFOS8NLnksDw4hQRxUbAMBX1JLXBUeDwolPg5JYAIBUEgzT0clWy1CUkc5LjQPAAACACv/6QHUAq0AKQA+AAABDgEHLgEnNDY3Nhc2FxYXFhcOAQciJic+ARcyFhcWBgceATcWNzY3NjcHPgEnNCYnLgEnJgYHDgEXBhYXHgEBeBI/L1hzAiIgQlRAPA8ONQMEl2ZCSwEBIA4RHQEBFiAWPw8qMQ4OLAN/QjwBBwoNMSQcNRUQBwEBBg4ZOQFGLTkBAoBjOEwhQwIDNxAVTbOnvgM7NB4UARcYDiABGgwBAykOFT2ZLgNyQyVSGSMtAQEbJh1GKiZJHS4UAAABAAAAAQAAcpK4o18PPPUAAwQAAAAAAOMq7VgAAAAA4yrtWAAA/+YCgAK4AAAACAACAAAAAAAAAAEAAAMA/wAAAAKAAB0ADwHxAAEAAAAAAAAAAAAAAAAAAAACAoAAAAIAACcAWwAzACsAHQAzACsAOQArACsAAAAAAAAAUAB6AMIBGgFMAa4CEgJKAqQDCgABAAAACwA/AAMAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAACgB+AAEAAAAAAAEADwAAAAEAAAAAAAQABQAPAAEAAAAAAAUACwAUAAEAAAAAAAYABQAfAAEAAAAAAAoAGgAkAAMAAQQJAAEAHgA+AAMAAQQJAAQACgBcAAMAAQQJAAUAFgBmAAMAAQQJAAYACgB8AAMAAQQJAAoANACGQ29tcHV0ZXIgTW9kZXJuY21yMTBWZXJzaW9uIDEuMGNtcjEwR2VuZXJhdGVkIGJ5IGR2aXN2Z20gMy4yLjIAQwBvAG0AcAB1AHQAZQByACAATQBvAGQAZQByAG4AYwBtAHIAMQAwAFYAZQByAHMAaQBvAG4AIAAxAC4AMABjAG0AcgAxADAARwBlAG4AZQByAGEAdABlAGQAIABiAHkAIABkAHYAaQBzAHYAZwBtACAAMwAuADIALgAyAAMAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=) format('truetype');}
+text.f0 {font-family:cmr10;font-size:9.96264px}
+]]>
+</style>
+<g id='page1'>
+<path d='M154.628901 134.105466H313.371M154.628901 114.2695H313.371M154.628901 134.105466V114.2617M174.4727 134.105466V114.2617M194.3164 134.105466V114.2617M214.1562 134.105466V114.2617M234 134.105466V114.2617M253.8437 134.105466V114.2617M273.687 134.105466V114.2617M293.527 134.105466V114.2617M313.363 134.105466V114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 7.431 -6.711)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 27.273 -6.711)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 47.116 -6.711)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 66.959 -6.711)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 86.801 -6.711)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 106.644 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 126.487 -6.711)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 146.329 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<path d='M183.2266 84.5C183.2266 79.6641 179.3086 75.7461 174.4727 75.7461C169.6367 75.7461 165.7187 79.6641 165.7187 84.5C165.7187 89.332 169.6367 93.2539 174.4727 93.2539C179.3086 93.2539 183.2266 89.332 183.2266 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 17.352 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M171.6406 92.9922L164.55078 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M177.3047 92.9922L184.3945 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M222.9102 84.5C222.9102 79.6641 218.9922 75.7461 214.1562 75.7461C209.3242 75.7461 205.4062 79.6641 205.4062 84.5C205.4062 89.332 209.3242 93.2539 214.1562 93.2539C218.9922 93.2539 222.9102 89.332 222.9102 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 57.037 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M211.3281 92.9922L204.2383 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M216.9883 92.9922L224.0781 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M262.598 84.5C262.598 79.6641 258.676 75.7461 253.8437 75.7461C249.0078 75.7461 245.0898 79.6641 245.0898 84.5C245.0898 89.332 249.0078 93.2539 253.8437 93.2539C258.676 93.2539 262.598 89.332 262.598 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 96.723 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M251.0156 92.9922L243.9219 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M256.676 92.9922L263.766 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M302.281 84.5C302.281 79.6641 298.363 75.7461 293.527 75.7461C288.695 75.7461 284.777 79.6641 284.777 84.5C284.777 89.332 288.695 93.2539 293.527 93.2539C298.363 93.2539 302.281 89.332 302.281 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 136.408 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M290.699 92.9922L283.609 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M296.363 92.9922L303.449 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M168.4883 113.2695C168.4883 111.0977 166.7266 109.332 164.55078 109.332C162.375 109.332 160.61328 111.0977 160.61328 113.2695C160.61328 115.4453 162.375 117.2109 164.55078 117.2109C166.7266 117.2109 168.4883 115.4453 168.4883 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 93.8475 54.3683)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M188.332 113.2695C188.332 111.0977 186.5703 109.332 184.3945 109.332S180.457 111.0977 180.457 113.2695C180.457 115.4453 182.2187 117.2109 184.3945 117.2109S188.332 115.4453 188.332 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 113.6895 54.3683)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M208.9961 113.2695C208.9961 110.6445 206.8633 108.5117 204.2383 108.5117C201.6094 108.5117 199.4805 110.6445 199.4805 113.2695C199.4805 115.8984 201.6094 118.0273 204.2383 118.0273C206.8633 118.0273 208.9961 115.8984 208.9961 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 132.4115 54.3683)'><tspan fill='var(--diagram-frontmatter)'>10</tspan></text>
+<path d='M228.8359 113.2695C228.8359 110.6445 226.707 108.5117 224.0781 108.5117C221.4531 108.5117 219.3203 110.6445 219.3203 113.2695C219.3203 115.8984 221.4531 118.0273 224.0781 118.0273C226.707 118.0273 228.8359 115.8984 228.8359 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 152.2545 54.3683)'><tspan fill='var(--diagram-frontmatter)'>11</tspan></text>
+<path d='M248.6797 113.2695C248.6797 110.6445 246.5508 108.5117 243.9219 108.5117S239.1641 110.6445 239.1641 113.2695C239.1641 115.8984 241.293 118.0273 243.9219 118.0273S248.6797 115.8984 248.6797 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 172.0965 54.3683)'><tspan fill='var(--diagram-frontmatter)'>12</tspan></text>
+<path d='M268.523 113.2695C268.523 110.6445 266.395 108.5117 263.766 108.5117S259.008 110.6445 259.008 113.2695C259.008 115.8984 261.137 118.0273 263.766 118.0273S268.523 115.8984 268.523 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 191.9395 54.3683)'><tspan fill='var(--diagram-frontmatter)'>13</tspan></text>
+<path d='M288.367 113.2695C288.367 110.6445 286.234 108.5117 283.609 108.5117C280.98 108.5117 278.848 110.6445 278.848 113.2695C278.848 115.8984 280.98 118.0273 283.609 118.0273C286.234 118.0273 288.367 115.8984 288.367 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 211.7825 54.3683)'><tspan fill='var(--diagram-frontmatter)'>14</tspan></text>
+<path d='M308.207 113.2695C308.207 110.6445 306.078 108.5117 303.449 108.5117C300.824 108.5117 298.691 110.6445 298.691 113.2695C298.691 115.8984 300.824 118.0273 303.449 118.0273C306.078 118.0273 308.207 115.8984 308.207 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 231.6245 54.3683)'><tspan fill='var(--diagram-frontmatter)'>15</tspan></text>
+<path d='M204.8203 54.7344C204.8203 48.9336 200.1172 44.2305 194.3164 44.2305S183.8125 48.9336 183.8125 54.7344S188.5156 65.2383 194.3164 65.2383S204.8203 60.5352 204.8203 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 5.771 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M188.3555 63.6719L179.4375 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M200.2773 63.6719L209.1953 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M284.191 54.7344C284.191 48.9336 279.488 44.2305 273.687 44.2305C267.887 44.2305 263.184 48.9336 263.184 54.7344S267.887 65.2383 273.687 65.2383C279.488 65.2383 284.191 60.5352 284.191 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 85.141 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M267.73 63.6719L258.812 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M279.648 63.6719L288.566 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M178.4102 75.5703C178.4102 73.3945 176.6484 71.6328 174.4727 71.6328C172.2969 71.6328 170.5352 73.3945 170.5352 75.5703S172.2969 79.5078 174.4727 79.5078C176.6484 79.5078 178.4102 77.7461 178.4102 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 103.7685 16.6671)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M218.0977 75.5703C218.0977 73.3945 216.332 71.6328 214.1562 71.6328C211.9844 71.6328 210.2187 73.3945 210.2187 75.5703S211.9844 79.5078 214.1562 79.5078C216.332 79.5078 218.0977 77.7461 218.0977 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 143.4535 16.6671)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M257.781 75.5703C257.781 73.3945 256.02 71.6328 253.8437 71.6328C251.668 71.6328 249.9062 73.3945 249.9062 75.5703S251.668 79.5078 253.8437 79.5078C256.02 79.5078 257.781 77.7461 257.781 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 183.1395 16.6671)'><tspan fill='var(--diagram-frontmatter)'>6</tspan></text>
+<path d='M297.469 75.5703C297.469 73.3945 295.703 71.6328 293.527 71.6328C291.352 71.6328 289.59 73.3945 289.59 75.5703S291.352 79.5078 293.527 79.5078C295.703 79.5078 297.469 77.7461 297.469 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 222.8245 16.6671)'><tspan fill='var(--diagram-frontmatter)'>7</tspan></text>
+<path d='M244.9414 15.051C244.9414 9.008 240.043 4.109 234 4.109S223.0586 9.008 223.0586 15.051S227.957 25.992 234 25.992S244.9414 21.094 244.9414 15.051Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.25 0 0 1.25 37.5995 -148.5698)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M226.0898 22.961L201.9141 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M241.9141 22.961L266.094 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M198.2539 43.8203C198.2539 41.6445 196.4922 39.8828 194.3164 39.8828S190.375 41.6445 190.375 43.8203S192.1406 47.7617 194.3164 47.7617S198.2539 45.9961 198.2539 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 123.6115 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M277.625 43.8203C277.625 41.6445 275.863 39.8828 273.687 39.8828C271.512 39.8828 269.746 41.6445 269.746 43.8203S271.512 47.7617 273.687 47.7617C275.863 47.7617 277.625 45.9961 277.625 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 202.9815 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<path d='M237.9414 4.137C237.9414 1.961 236.1758 .199 234 .199S230.0625 1.961 230.0625 4.137C230.0625 6.312 231.8242 8.074 234 8.074S237.9414 6.312 237.9414 4.137Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 163.2965 -54.76671)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+</g>
+</svg>
+
+	
+		<figcaption >A Misshapen Tree with Overlapping Markings</figcaption>
+	
+
+</figure>
+<p>After searching far and wide (even looking at the <a href="https://mirror.kku.ac.th/CTAN/graphics/pgf/base/doc/pgfmanual.pdf">updated 1321 page Tikz manual</a>), I came to the conclusion that there was no way to "erase" an area. Sure, there for a few promising leads, but most led to hacks that would only work on specific PDF renderers, etc.</p>
+<p>With a heavy heart, I set my index markings to color the area behind them with the background color. This would mean that my hope of easily getting SVGs to adapt to color modes (dark and light) was gone, since the SVG itself would include assumptions about the background color.</p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">sed</span></span><span class="z-meta z-function-call z-arguments z-shell"> <span class="z-string z-quoted z-single z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&#39;</span>9,${
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-string z-quoted z-single z-shell">	s/#373737/var(--diagram-frontmatter)/;
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-string z-quoted z-single z-shell">	s/#dadcec/var(--diagram-background)/;
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-string z-quoted z-single z-shell">	s/#4ba7e3/var(--diagram-highlight)/;
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-string z-quoted z-single z-shell">	s/#9fd6f9/var(--diagram-secondary-highlight)/;
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-string z-quoted z-single z-shell">};<span class="z-punctuation z-definition z-string z-end z-shell">&#39;</span></span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> -</span>i</span> array-diagram.svg</span>
+</span></code></pre>
+<p>But! Another war crime later, I found I could have my cake and eat it too. Replace all hard coded colors in the SVG with CSS variables! This, incidentally, ensures that I can't wrap my <code>&lt;svg</code>&gt; in an <code>&lt;img&gt;</code> tag anymore.</p>
+<blockquote>
+<p>Yes, I am aware of the quote:<br>
+Some people, when confronted with a problem, think
+“I know, I'll use regular expressions.”   Now they have two problems. "
+-- <a href="http://regex.info/blog/2006-09-15/247">Jamie Zawinski</a></p>
+</blockquote>
+<p>After setting a few CSS variables, my diagrams now scaled with size <em>and</em> adapted to the color theme.</p>
+<p>If you're feeling curious, this is what they look like on both light and dark mode.</p>
+<figure class="center"><img src="https://cart.moe/2026/blog.vashishtha.in/this-blog/illustrations/light.png" alt="Article on Segment Trees with a light background" />
+      <figcaption >Light Mode</figcaption>
+   
+</figure><figure class="center"><img src="https://cart.moe/2026/blog.vashishtha.in/this-blog/illustrations/dark.png" alt="Article on Segment Trees with a dark background" />
+      <figcaption >Dark Mode</figcaption>
+   
+</figure><h4 id="intermission-checksum-based-latex-build">Intermission: Checksum-based $\LaTeX$ build<a class="zola-anchor" href="#intermission-checksum-based-latex-build" aria-label="Anchor link for: intermission-checksum-based-latex-build">§</a>
+</h4>
+<p><code>latex</code> takes a few seconds to compile each TeX file, after which, <code>dvisvgm.exe</code> takes a few more. With the number of diagrams rising so quickly, it was beginning to take about ten seconds for all the diagrams to build. And since I'm a lazy person who doesn't like putting in the name of the diagram I want to build, I wrote a quick-and-dirty checksum-based build system using <code>md5</code>. <small>(side-note: <code>md5</code> is cryptographically unsound, do not use it for security purposes.)</small></p>
+<pre data-lang="zsh" class="language-zsh z-code"><code class="language-zsh" data-lang="zsh"><span class="z-source z-shell z-bash"><span class="z-meta z-function z-shell"><span class="z-storage z-type z-function z-shell">function</span> <span class="z-entity z-name z-function z-shell">build_latex_file</span> <span class="z-punctuation z-section z-braces z-begin z-shell">{</span>
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function z-shell">	<span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> compile the latex file</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function z-shell">	<span class="z-meta z-function-call z-shell"><span class="z-support z-function z-echo z-shell">echo</span></span><span class="z-meta z-function-call z-arguments z-shell"> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span><span class="z-meta z-group z-expansion z-parameter z-shell"><span class="z-punctuation z-definition z-variable z-shell">$</span><span class="z-variable z-other z-readwrite z-shell">file</span></span>:r.svg created<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span> <span class="z-keyword z-operator z-logical z-and z-shell">&amp;&amp;</span> <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function z-shell">	<span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">md5sum</span></span><span class="z-meta z-function-call z-arguments z-shell"> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span><span class="z-meta z-group z-expansion z-parameter z-shell"><span class="z-punctuation z-definition z-variable z-shell">$</span><span class="z-variable z-other z-readwrite z-shell">file</span></span><span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span><span class="z-meta z-group z-expansion z-parameter z-shell"><span class="z-punctuation z-definition z-variable z-shell">$</span><span class="z-variable z-other z-readwrite z-shell">file</span></span>:r.checksum<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function z-shell"><span class="z-punctuation z-section z-braces z-end z-shell">}</span></span>
+</span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-keyword z-control z-loop z-for z-shell">for</span><span class="z-meta z-group z-for z-shell"> file <span class="z-keyword z-control z-in z-shell">in</span> ./content/<span class="z-keyword z-operator z-regexp z-quantifier z-shell">*</span><span class="z-keyword z-operator z-regexp z-quantifier z-shell">*</span>/<span class="z-keyword z-operator z-regexp z-quantifier z-shell">*</span>.tex</span><span class="z-keyword z-operator z-logical z-continue z-shell">;</span>
+</span><span class="z-source z-shell z-bash"><span class="z-keyword z-control z-loop z-do z-shell">do</span>
+</span><span class="z-source z-shell z-bash">	<span class="z-keyword z-control z-conditional z-if z-shell">if</span> <span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">test</span></span><span class="z-meta z-function-call z-arguments z-shell"> !<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> -</span>f</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span><span class="z-meta z-group z-expansion z-parameter z-shell"><span class="z-punctuation z-definition z-variable z-shell">$</span><span class="z-variable z-other z-readwrite z-shell">file</span></span>:r.checksum<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span> <span class="z-keyword z-operator z-logical z-or z-shell">||</span> <span class="z-keyword z-operator z-logical z-shell">!</span> <span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">md5sum</span></span><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> -</span>c</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span><span class="z-meta z-group z-expansion z-parameter z-shell"><span class="z-punctuation z-definition z-variable z-shell">$</span><span class="z-variable z-other z-readwrite z-shell">file</span></span>:r.checksum<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span><span class="z-meta z-group z-expansion z-parameter z-shell"><span class="z-punctuation z-definition z-variable z-shell">$</span><span class="z-variable z-other z-readwrite z-shell">file</span></span><span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-keyword z-operator z-assignment z-redirection z-shell">&amp;&gt;</span> /dev/null</span> <span class="z-keyword z-operator z-logical z-continue z-shell">;</span> <span class="z-keyword z-control z-conditional z-then z-shell">then</span>
+</span><span class="z-source z-shell z-bash">		<span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">build_latex_file</span></span><span class="z-meta z-function-call z-arguments z-shell"> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span><span class="z-meta z-group z-expansion z-parameter z-shell"><span class="z-punctuation z-definition z-variable z-shell">$</span><span class="z-variable z-other z-readwrite z-shell">file</span></span><span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span><span class="z-source z-shell z-bash">	<span class="z-keyword z-control z-conditional z-end z-shell">fi</span>
+</span><span class="z-source z-shell z-bash"><span class="z-keyword z-control z-loop z-end z-shell">done</span>
+</span></code></pre>
+<blockquote>
+<p><code>md5sum -c "$file:r.checksum" &lt; "$file"</code> checks if the checksum of <code>$file</code> matches the checksum stored in <code>$file:r.checksum</code>. (<a href="https://linux.die.net/man/1/md5"><code>md5</code> man page</a>)</p>
+</blockquote>
+<blockquote>
+<p>The <code>$file:r</code> syntax in zsh removes the extension from the file path. (i.e. <code>illustrations/array-diagram.tex</code> becomes <code>illustrations/array-diagram</code>)<sup><a href="https://zaiste.net/posts/zsh-get-filename-extension-path/">2</a></sup></p>
+</blockquote>
+<h4 id="canceled-war-crime-four">(Canceled) War crime Four<a class="zola-anchor" href="#canceled-war-crime-four" aria-label="Anchor link for: canceled-war-crime-four">§</a>
+</h4>
+<p>Next on my list was making sure that the code I wrote in my articles was well-tested and up-to-date. A bonus would be linking to the actual code file whenever I displayed a part of it in an article.</p>
+<p>Zola has these things called shortcodes which can take parameters and insert HTML (for example <code>image (src="", caption="", ...)</code>) and call other special functions (such as <code>load_data()</code>, which loads in data from a file or URL)</p>
+<p>I wanted to display relevant parts of my programs, so I needed to extract only those lines and display them. Unfortunately, Tera (the templating language Zola uses) was sorely not up to the task.</p>
+<p>I got as far as properly extracting lines, but then I had to deal with removing extra indentation at the start of lines by a certain amount (i.e. delete <em>n</em> amount of tabs from the starting of each line.)</p>
+<p>I gave up.</p>
+<p>Instead, I built a web server in Python to serve file ranges and used something like <code>load_data​(url=​"localhost:8000/​?file=​illustrations;​start=5;​end=10")</code> to get code snippets.</p>
+<p>Then I dropped that because:</p>
+<ul>
+<li>it felt <em>incredibly</em> ugly. Just think about it. To build your website, you must:
+<ul>
+<li>Run a script to build LaTeX files and then several sed invocations to get the svgs working.</li>
+<li>Launch a Python server to properly cut and serve code blocks.</li>
+<li>Run the actual site generator.</li>
+</ul>
+</li>
+<li>it was likely that the caching zola did for URLs would interfere.</li>
+</ul>
+<p>Could I have solved this problem? Yes. Did I want to? No, not really; the solution did not seem to warrant the cost. I settled for copy-pasting relevant code in articles. I'll probably do something about that in the future once it becomes enough of a problem.</p>
+<h2 id="bonus-problems">Bonus problems<a class="zola-anchor" href="#bonus-problems" aria-label="Anchor link for: bonus-problems">§</a>
+</h2>
+<ul>
+<li>
+<p>(Solved) Generating social preview images (in compliance with the <a href="https://ogp.me/">Open Graph Protocol</a>) required me to also use ImageMagick and <code>pdflatex</code>, since <code>dvipngm</code> did <em>not</em> work because of some Tikz problems.</p>
+</li>
+<li>
+<p>(Unsolved) Using a custom domain. The domain I had was bought from an incredibly unknown provider with a website that looked like it was straight from the 2000s. I still don't know why even after updating my DNS records that domain doesn't redirect.</p>
+</li>
+<li>
+<p>(Solved) CSS. Everything new I tried - having line numbers in code blocks, getting code blocks to switch colors, etc. I had to adjust CSS every time.</p>
+</li>
+</ul>
+<hr />
+<p>Writing this article does give me ideas for more improvements to my build process.</p>
+<ul>
+<li>Integrating a spell-checker</li>
+<li>Code snipping with line numbers and reference to the actual file <em>in</em> the codeblock itself.</li>
+<li>Getting a custom domain</li>
+<li>Automating social media preview generation instead of having to manually adjust the coordinates for ImageMagick to make a photo from the pdf made from a TeX file.</li>
+</ul>
+<blockquote>
+<p>Update from the future (2022-6-9): I'm using <code>aspell</code> for spell-checking for now.</p>
+</blockquote>
+<blockquote>
+<p>Update from the future-future (2022-12-30): I have a custom domain now. The domain wasn't redirecting because it had the wrong NS servers.</p>
+</blockquote>
+<blockquote>
+<p>Update from the futre-future-future (2023-1-21): I'm now custom building fonts from <a href="https://fonts.google.com/">Google Fonts</a> through <a href="https://fontforge.org/en-US/">FontForge</a>. For some reason, <code>ttf</code> isn't really working for me, so I'm converting fonts to <code>woff2</code> instead.</p>
+</blockquote>
+<h2 id="retrospective">Retrospective<a class="zola-anchor" href="#retrospective" aria-label="Anchor link for: retrospective">§</a>
+</h2>
+<p>I probably should have taken a step back from integrating LaTeX for diagrams and evaluated other tools. I only remembered recently that <a href="https://plantuml.com/">PlantUML</a>, <a href="https://mermaid-js.github.io/mermaid/#/">Mermaid</a> and many others existed.</p>
+<h1 id="further-reading-references-footnotes">Further Reading/References/Footnotes<a class="zola-anchor" href="#further-reading-references-footnotes" aria-label="Anchor link for: further-reading-references-footnotes">§</a>
+</h1>
+<p>While I would've loved to explain a lot of these on my own, unfortunately I lack the expertise necessary to speak much on these topics.</p>
+
+
+        <br>
+        
+
+        
+            <hr>
+            This is a standing invitation: if you want to talk software (or hardware), <a href="mailto:sendtokartavya@gmail.com">I want to talk to you</a>.
+        
+    </article>
+
+    
+    
+
+    
+    </div>
+    <div class="pagination">
+        <div class="pagination__buttons">
+            </div>
+    </div>
+<footer class="footer">
+                    <div class="footer__inner"><div class="copyright copyright--user">© Kartavya Vashishtha | Powered by Zola</div>
+    <script type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/js/main.js"></script>
+</div>
+                    
+   <div class="extended_footer"><a href="https://cart.moe/2026/blog.vashishtha.in/atom.xml" style="text-decoration:none" title="RSS Feed"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;rss.40ed9625ee4eb686.png" style="display:inline" alt="RSS Badge" />
+      </a><a href="https:&#x2F;&#x2F;github.com&#x2F;kartva" style="text-decoration:none" title="Kartavya Vashishtha's Github"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;github.4629bccc323512aa.png" style="display:inline" alt="Github Profile Badge" />
+      </a><a href="mailto:sendtokartavya@gmail.com" style="text-decoration:none" title="Kartavya Vashishtha's Email"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;mail.55ad3d033812bdc6.png" style="display:inline" alt="Email Badge" />
+      </a></div>
+
+                </footer></div>
+    </body>
+</html>

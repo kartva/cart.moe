@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+Allow: /
+Sitemap: https://cart.moe/2026/blog.vashishtha.in/sitemap.xml

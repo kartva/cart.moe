@@ -1,15 +1,19 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
 <div class="edge-roses" aria-hidden="true">
   <div class="rose-hinge rose-hinge-left rose-hinge-left-upper">
-    <img src="/assets/edge-rose-sprig.png" alt="" />
+    <img src={`${base}/assets/edge-rose-sprig.png`} alt="" />
   </div>
   <div class="rose-hinge rose-hinge-left rose-hinge-left-lower">
-    <img src="/assets/edge-rose-sprig.png" alt="" />
+    <img src={`${base}/assets/edge-rose-sprig.png`} alt="" />
   </div>
   <div class="rose-hinge rose-hinge-right rose-hinge-right-upper">
-    <img src="/assets/edge-rose-sprig.png" alt="" />
+    <img src={`${base}/assets/edge-rose-sprig.png`} alt="" />
   </div>
   <div class="rose-hinge rose-hinge-right rose-hinge-right-lower">
-    <img src="/assets/edge-rose-sprig.png" alt="" />
+    <img src={`${base}/assets/edge-rose-sprig.png`} alt="" />
   </div>
 </div>
 

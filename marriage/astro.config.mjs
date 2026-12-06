@@ -3,5 +3,6 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://marriage.cart.moe',
+  site: 'https://cart.moe',
+  base: '/marriage',
 });

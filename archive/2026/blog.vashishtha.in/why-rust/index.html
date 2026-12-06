@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <title>&quot;Why Rust&quot; - Presentation at Purdue Hackers - Kartavya Vashishtha</title>
+    
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"><meta name="description" content="Broadly interested in programming languages and systems programming. &quot;Why Rust&quot; - Presentation at Purdue Hackers A 67-slide presentation that took an hour and twenty minutes, but still managed to be engaging!"/><meta name="keywords" content="development, rust" />
+    <meta property="og:title" content="kart&#x27;s blog -&nbsp;&quot;Why Rust&quot; - Presentation at Purdue Hackers" />
+    <meta property="og:type" content="website"/><meta property="og:url" content="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;why-rust&#x2F;"/><meta property="og:description" content="A 67-slide presentation that took an hour and twenty minutes, but still managed to be engaging!"/><meta property="og:image" content="https://cart.moe/2026/blog.vashishtha.in/tree_picture.jpg"/>
+
+    <script data-goatcounter="https://desmondwillowbrookblog.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/style.css?h=0a1287b8f71256c557ee">
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/color/blue.css?h=b02d83eb41625d671558">
+<link rel="shortcut icon" href="https://cart.moe/2026/blog.vashishtha.in/favicon.ico" type="image/x-icon" /><link rel="alternate" type="application/atom+xml" title="kart&#x27;s blog RSS" href="https://cart.moe/2026/blog.vashishtha.in/atom.xml"></head>
+    <body>
+        <div class="container center">
+<header class="header">
+    <div class="header__inner">
+        <div class="header__logo">
+            <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in">
+    <div class="logo">
+        kartva
+    </div>
+</a>
+        </div>
+        <div class="menu-trigger">menu</div>
+    </div>
+    
+    <nav class="menu">
+        <ul class="menu__inner menu__inner--desktop">
+            
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li></ul>
+
+        <ul class="menu__inner menu__inner--mobile">
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li>
+        </ul>
+    </nav>
+
+    </header>
+<div class="content"><article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;why-rust&#x2F;">&quot;Why Rust&quot; - Presentation at Purdue Hackers</a>
+            </h1>
+            
+    <div class="post-meta">
+        <span class="post-date">2024.10.07
+                </span>
+
+        <span class="post-author"></span>
+
+        
+
+    
+    </div>
+</header><p>These are slides I used to present Rust to an audience that hadn't interacted with Rust before. I'm putting these here since I've heard from a bunch of people they really liked the slides and the presentation.</p>
+<p>I presented these at a session at <a href="https://www.purduehackers.com/">Purdue Hackers</a>.</p>
+<p>If you have trouble viewing the embed below, <a href="https://cart.moe/2026/blog.vashishtha.in/why-rust/why-rust.pdf">you can use this link</a>.</p>
+<embed src="why-rust.pdf" width="100%" height="800px" type="application/pdf">
+
+        <br>
+        
+
+        
+            <hr>
+            This is a standing invitation: if you want to talk software (or hardware), <a href="mailto:sendtokartavya@gmail.com">I want to talk to you</a>.
+        
+    </article>
+
+    
+    
+
+    
+    </div>
+    <div class="pagination">
+        <div class="pagination__buttons">
+            </div>
+    </div>
+<footer class="footer">
+                    <div class="footer__inner"><div class="copyright copyright--user">© Kartavya Vashishtha | Powered by Zola</div>
+    <script type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/js/main.js"></script>
+</div>
+                    
+   <div class="extended_footer"><a href="https://cart.moe/2026/blog.vashishtha.in/atom.xml" style="text-decoration:none" title="RSS Feed"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;rss.40ed9625ee4eb686.png" style="display:inline" alt="RSS Badge" />
+      </a><a href="https:&#x2F;&#x2F;github.com&#x2F;kartva" style="text-decoration:none" title="Kartavya Vashishtha's Github"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;github.4629bccc323512aa.png" style="display:inline" alt="Github Profile Badge" />
+      </a><a href="mailto:sendtokartavya@gmail.com" style="text-decoration:none" title="Kartavya Vashishtha's Email"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;mail.55ad3d033812bdc6.png" style="display:inline" alt="Email Badge" />
+      </a></div>
+
+                </footer></div>
+    </body>
+</html>

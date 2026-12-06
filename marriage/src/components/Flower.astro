@@ -1,6 +1,10 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
 <div class="flower-wrap">
   <div class="flower-inner">
-    <img src="/assets/flower-decoration.png" alt="">
+    <img src={`${base}/assets/flower-decoration.png`} alt="">
   </div>
 </div>
 
