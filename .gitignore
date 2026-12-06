@@ -1,0 +1,7 @@
+_site/
+.cache/
+node_modules/
+dist/
+.astro/
+.direnv/
+.jd-nosync
