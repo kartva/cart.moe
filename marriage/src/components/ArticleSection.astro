@@ -1,0 +1,63 @@
+---
+interface Props {
+  number: number;
+  title: string;
+  content: string;
+  id?: string;
+}
+
+const { number, title, content, id } = Astro.props;
+---
+
+<div class="sec-block" {id}>
+  <span class="sec-num">{number}</span>
+  <p class="sec-h"><em>{title}:</em></p>
+  <p class="sec-p" set:html={content} />
+</div>
+
+<style>
+  .sec-block {
+    overflow: hidden;
+    margin-bottom: 0.75em;
+  }
+
+  .sec-num {
+    float: left;
+    font-family: 'Libre Caslon Text', serif;
+    font-size: var(--font-section-num);
+    line-height: 1;
+    margin-right: 3px;
+    margin-bottom: -4px;
+    color: black;
+  }
+
+  .sec-h {
+    font-family: 'Libre Caslon Text', serif;
+    font-size: var(--font-body);
+    font-weight: normal;
+    margin: 0;
+  }
+
+  .sec-h em {
+    font-family: 'Libre Caslon Text', serif;
+    font-style: italic;
+    font-size: var(--font-section-title);
+  }
+
+  .sec-p {
+    font-family: 'Alegreya', serif;
+    font-size: var(--font-body);
+    line-height: var(--body-line-height);
+    margin: 0;
+  }
+
+  .sec-p :global(strong) {
+    font-family: 'Alegreya', serif;
+    font-weight: 700;
+  }
+
+  .sec-p :global(em) {
+    font-family: 'Alegreya', serif;
+    font-style: italic;
+  }
+</style>

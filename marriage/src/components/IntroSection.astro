@@ -1,0 +1,57 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="intro-wrap">
+  <p class="intro-text">{text}</p>
+  <div class="bouquet">
+    <img src="/assets/bouquet-decoration.png" alt="">
+  </div>
+</div>
+
+<style>
+  .intro-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px var(--article-gutter) 0;
+  }
+
+  .intro-text {
+    flex: 1;
+    font-size: var(--font-body);
+    line-height: var(--body-line-height);
+  }
+
+  @media (min-width: 900px) {
+    .intro-wrap {
+      gap: 14px;
+    }
+
+    .bouquet {
+      width: 58px;
+      height: 86px;
+    }
+  }
+
+  .bouquet {
+    flex-shrink: 0;
+    width: 40.756px;
+    height: 60.269px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bouquet img {
+    position: absolute;
+    width: 157.59%;
+    height: 114.75%;
+    left: -20.61%;
+    top: -3.28%;
+    max-width: none;
+  }
+</style>

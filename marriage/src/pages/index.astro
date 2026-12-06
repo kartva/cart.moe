@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Flower from '../components/Flower.astro';
+import ArticleHeader from '../components/ArticleHeader.astro';
+import Byline from '../components/Byline.astro';
+import NoLlmsBadge from '../components/NoLlmsBadge.astro';
+import IntroSection from '../components/IntroSection.astro';
+import ArticleSection from '../components/ArticleSection.astro';
+import EdgeRoses from '../components/EdgeRoses.astro';
+
+const sections = [
+  {
+    number: 1,
+    title: 'Financial',
+    content: '(Assuming your partner earns comparably) pooling together incomes and centralizing expenses is extraordinarily advantageous. The purchasing power of a combined income versus two independent incomes allows much bigger investments. Returns are measured in percentages; an increase in absolute investment amount is a straightforward increase in absolute returns. <strong>Financially, you\'ll be better off married than single.</strong>',
+    id: 'financial',
+  },
+  {
+    number: 2,
+    title: 'Accomplishment',
+    content: 'I believe people hold themselves to higher standards when around people they care for or trust; I attribute many achievements to being around people who inspire me and whom I want to impress. This naturally extends to a partner: <strong>the desire to care for another person can elevate your quality of living and work.</strong> I think I\'ll try harder at a lot of things if I know I\'m working not just for me, but another who\'s counting on me.',
+    id: 'accomplishment',
+  },
+  {
+    number: 3,
+    title: 'Well-adjustedness',
+    content: 'My mom often encouraged me to embrace my friends in college: "I\'m worried you\'ll forget what it\'s like to hug someone." I suppose her fears were well-founded in hindsight: I was maniacally focused in the early days. <strong>Talking to people you trust and love is essential to good mental health.</strong> I can only imagine that having a partner would add to my state of mind.',
+    id: 'wellbeing',
+  },
+  {
+    number: 4,
+    title: 'Fuzzy feelings',
+    content: 'Having someone to look forward to when coming home from a long day of work. Having someone to look after you in sickness. Someone who is an extra pair of eyes and covers your back. Reciprocating all these kind acts back to! <strong>This is good for the soul.</strong>',
+    id: 'fuzzy',
+  },
+  {
+    number: 5,
+    title: 'Avoiding pitfalls',
+    content: '<strong>Being around a person you respect and want respect from helps you avoid monetarily or medically harmful habits.</strong> Your friends and your partners are people you\'ve chosen to be around and trust; if they tell you that something\'s off or a bad idea, you should take their thoughts very seriously and re-evaluate. Their support during trying times can change your life.',
+    id: 'pitfalls',
+  },
+];
+
+const earlySections = [
+  {
+    number: 1,
+    title: 'Financial',
+    content: 'Investments, <em>famously</em>, compound. <strong>Every additional year of income pooling and centralized expenditure leads to additional six figure (or higher) outcomes by retirement time.</strong>',
+    id: 'financial-early',
+  },
+  {
+    number: 2,
+    title: 'Companionship',
+    content: 'I stopped living in my home for the first time to come to the United States at 17 years old. I am now 20. I have lived with roommates throughout my time at university; it\'s been good. Nevertheless, I am sure that the bonds of marriage will give me more fulfillment than what living with a roommate could. From a hedonism point of view, <strong>I should surely aim to maximize the number of years cohabiting a spouse instead of a roommate.</strong> (Living alone ranks below this for reasons listed above.)',
+    id: 'companionship',
+  },
+  {
+    number: 3,
+    title: 'Children',
+    content: 'If you intend to have children, note that <strong>the rate of birth defects and infertility rises between the ages of 30 and 35 in women</strong>. It seems better to meet a partner earlier in case you want to have children so you can have them with less risk and less medical complications.',
+    id: 'children',
+  },
+  {
+    number: 4,
+    title: 'A larger pool of people',
+    content: '<strong>The dating pool nearly monotonically decreases with age</strong> as good candidates continue to pair with each other leaving less and less people in the pool. Though it may be the case that many good candidates may intentionally enter the market later than you, you are exposed to them if you\'re still in the market.',
+    id: 'larger-pool',
+  },
+];
+---
+
+<BaseLayout title="Consider marrying early — Opinion">
+  <EdgeRoses />
+  <div class="page-shell">
+    <main class="article-column">
+      <Flower />
+      <ArticleHeader title="Consider marrying early" />
+      <Byline author="Kartavya Vashishtha" />
+      <NoLlmsBadge />
+
+      <IntroSection
+        text="I want to get married, and I want to get married earlier than later—say, at 25. I list below a few reasons for both. Note that many arguments I make can be equally applied to friendship; marriage, after all, in many ways is friendship++."
+      />
+
+      <div class="article-body">
+        <p class="reasons-title">Reasons to get married:</p>
+        {sections.map((section) => (
+          <ArticleSection
+            number={section.number}
+            title={section.title}
+            content={section.content}
+            id={section.id}
+          />
+        ))}
+
+        <p class="reasons-title">Reasons to get married earlier than later:</p>
+        {earlySections.map((section) => (
+          <ArticleSection
+            number={section.number}
+            title={section.title}
+            content={section.content}
+            id={section.id}
+          />
+        ))}
+
+        <hr class="article-rule" />
+
+        <p class="closer">
+          If this felt convincing and you're a woman born between 2005 and 2008, feel free to
+          <a href="mailto:sendtokartavya@gmail.com">reach out</a>.
+        </p>
+      </div>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-body {
+    padding: 10px var(--article-gutter) 0;
+    font-size: var(--font-body);
+    line-height: var(--body-line-height);
+  }
+
+  .reasons-title {
+    font-family: 'Libre Caslon Text', serif;
+    font-size: var(--font-reasons-title);
+    margin-bottom: 4px;
+    margin-top: 12px;
+  }
+
+  .article-rule {
+    border: none;
+    border-top: 1px solid black;
+    margin: 18px 0 12px;
+  }
+
+  .closer {
+    font-size: var(--font-body);
+    line-height: var(--body-line-height);
+  }
+
+  .closer a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+</style>
