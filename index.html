@@ -45,7 +45,11 @@ sub, sup { line-height: 0; }
 #you[contenteditable] { cursor: text; }
 /* box the size of a digit */
 .tofu { display: inline-block; box-sizing: border-box; width: 0.4em; height: 0.7375em; margin: 0 0.05em; border: 0.07em solid; }
-abbr[title] { display: inline-block; line-height: 1; text-decoration: none; border-bottom: 0.07em dotted; padding-bottom: 0.02em; cursor: help; }
+abbr[title] { display: inline-block; line-height: 1; text-decoration: none; border-bottom: 0.07em dotted; padding-bottom: 0.02em; cursor: help; outline: none; }
+#ip, #geo { position: relative; }
+abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; top: 100%; margin-top: 0.4em; z-index: 1; width: max-content; max-width: 70vw; padding: 0.3em 0.6em; background: var(--ink); color: var(--paper); line-height: 1.4; }
+.sc svg { height: 0.52em; width: 0.5em; vertical-align: baseline; overflow: visible; }
+.sc path { fill: none; stroke: currentColor; stroke-width: 70; }
 #you[contenteditable] { border-bottom: 1px solid; }
 #pen { all: unset; cursor: pointer; display: inline-block; vertical-align: -0.12em; margin-left: 0.4ch; line-height: 0; }
 #pen svg { width: 1em; height: 1em; display: block; }
@@ -53,6 +57,7 @@ abbr[title] { display: inline-block; line-height: 1; text-decoration: none; bord
 .named #pen { opacity: 0; }
 .named:hover #pen, .named #pen:focus-visible { opacity: 1; }
 #pen:focus-visible { outline: 1px solid; outline-offset: 2px; }
+.where { display: inline-block; }
 .out svg { width: 0.7em; height: 0.7em; vertical-align: 0.05em; }
 
 @media (max-width: 40em) {
@@ -81,7 +86,7 @@ abbr[title] { display: inline-block; line-height: 1; text-decoration: none; bord
   <div class="block">
     <p id="to"><span id="you" spellcheck="false" title="click to type in your name">you</span><button id="pen" type="button" aria-label="click to type in your name" title="click to type in your name"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10.6 2.4l3 3L5.5 13.5l-3.6.6.6-3.6z"/><path d="M9.1 3.9l3 3"/><path d="M2.5 10.5l3 3"/></svg></button></p>
     <p id="ip" hidden></p>
-    <p id="geo" hidden>Probably near <span id="place"></span> <a class="out" id="geolink" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5"/></svg></a></p>
+    <p id="geo" hidden><span class="where"><span id="place"></span> <abbr class="sc" tabindex="0" title="position approximate" aria-label="PA"><svg viewBox="0 0 500 520" aria-hidden="true"><path d="M119 520V35H270A143 117.5 0 0 1 270 270H119"/></svg><svg viewBox="0 0 500 520" aria-hidden="true"><path d="M101 520L226 37H274L399 520M150 360H350"/></svg></abbr> <a class="out" id="geolink" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5"/></svg></a></span></p>
   </div>
 
   <p>I wish this message could be less one-sided, but alas, we are separated by space and time.</p>
@@ -260,7 +265,7 @@ abbr[title] { display: inline-block; line-height: 1; text-decoration: none; bord
 
   <p>I had <a href="/2026/blog.vashishtha.in/">another website</a> between 2021–2024.</p>
 
-  <p>This website is part of the <a href="https://ring.purduehackers.com">Purdue Hackers webring</a>. Go <a href="https://ring.purduehackers.com/previous?host=cart.moe">back</a> or <a href="https://ring.purduehackers.com/next?host=cart.moe">forth</a>.</p>
+  <p>This website is part of the <a href="https://ring.purduehackers.com">Purdue Hackers webring</a>. Go <a href="https://ring.purduehackers.com/previous">back</a> or <a href="https://ring.purduehackers.com/next">forth</a>.</p>
 </main>
 
 <script>
@@ -307,7 +312,7 @@ fetch(LOOKUP).then(function (r) {
   console.error("IP lookup via geojs.io (" + LOOKUP + ") failed:", err);
   var ip = document.getElementById("ip"), geo = document.getElementById("geo");
   var tofu = document.createElement("abbr");
-  tofu.title = "IP lookup via geojs.io failed. See JS console.";
+  tofu.title = "IP lookup via geojs.io failed. See JS console."; tofu.tabIndex = 0;
   tofu.innerHTML = "nnn.nnn.nnn.nnn".replace(/n/g, '<span class="tofu"></span>');
   ip.textContent = ""; ip.appendChild(tofu); ip.hidden = false;
   geo.textContent = "Somewhere on the Internet"; geo.hidden = false;
