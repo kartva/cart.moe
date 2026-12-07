@@ -11,7 +11,7 @@
 @font-face { font-family: "Iosevka Charon"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/iosevka-charon-400-italic.woff2") format("woff2"); }
 @font-face { font-family: "Iosevka Charon"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/iosevka-charon-700.woff2") format("woff2"); }
 
-/* The design is a US Letter page, 612 x 792 with 12px type. Everything is in em, so 1em = 12 design px. */
+/* 1em = 12px in the Figma frame (612 x 792) */
 html { --paper: #fff; --ink: #000; --alarm: #8a0303; color-scheme: light dark; background: var(--paper); }
 @media (prefers-color-scheme: dark) { html { --paper: #111; --ink: #e6e6e6; --alarm: #e5484d; } }
 body { margin: 0; color: var(--ink); font: 16px/1.4 "Iosevka Charon", Iosevka, ui-monospace, monospace; }
@@ -35,25 +35,20 @@ li > p { margin: 0; }
 .chronologue li > ul { margin-top: 0.2em; }
 sub, sup { line-height: 0; }
 
-/* stamp: Figma node 3:305 */
 .stamp { position: absolute; top: 0.78em; right: 0.91em; width: 9.95em; height: 9.78em; display: grid; place-items: center; max-width: none; }
 .stamp > * { grid-area: 1 / 1; }
 .stamp svg { display: block; width: 7.5em; height: 7.17em; }
 .stamp.plain { color: var(--alarm); }
 .stamp span { width: 6.08em; text-align: center; transform: rotate(17deg); }
 
-/* "you", editable after clicking the pen */
 #you { outline: none; caret-color: var(--ink); cursor: pointer; }
 #you[contenteditable] { cursor: text; }
-/* a digit-sized box: Iosevka Charon digits are 0.5em wide with 0.4em of ink, cap height 0.7375em */
+/* box the size of a digit */
 .tofu { display: inline-block; box-sizing: border-box; width: 0.4em; height: 0.7375em; margin: 0 0.05em; border: 0.07em solid; }
-/* inline-blocks do not carry a text underline, so the dotted line is drawn as a border */
 abbr[title] { display: inline-block; line-height: 1; text-decoration: none; border-bottom: 0.07em dotted; padding-bottom: 0.02em; cursor: help; }
 #you[contenteditable] { border-bottom: 1px solid; }
-#pen { all: unset; cursor: pointer; animation: blink 1.1s steps(1) infinite; }
-@keyframes blink { 50% { visibility: hidden; } }
-#you[contenteditable] + #pen { display: none; }
-@media (prefers-reduced-motion: reduce) { #pen { animation: none; } }
+#pen { all: unset; cursor: pointer; display: inline-block; vertical-align: -0.12em; margin-left: 0.4ch; line-height: 0; }
+#pen svg { width: 1em; height: 1em; display: block; }
 #pen { transition: opacity 0.4s; }
 .named #pen { opacity: 0; }
 .named:hover #pen, .named #pen:focus-visible { opacity: 1; }
@@ -65,7 +60,6 @@ abbr[title] { display: inline-block; line-height: 1; text-decoration: none; bord
   .letter { padding: 1.5em 1.25em 3em; }
   .stamp { font-size: 0.8em; top: 0.4em; right: 0.3em; }
 }
-@media print { .letter { margin: 0; } #pen { display: none; } }
 </style>
 </head>
 <body>
@@ -85,9 +79,9 @@ abbr[title] { display: inline-block; line-height: 1; text-decoration: none; bord
   <p>06 December, 2026</p>
 
   <div class="block">
-    <p id="to"><span id="you" spellcheck="false" title="click to type in your name">you</span><button id="pen" type="button" aria-label="click to type in your name" title="click to type in your name">_</button></p>
+    <p id="to"><span id="you" spellcheck="false" title="click to type in your name">you</span><button id="pen" type="button" aria-label="click to type in your name" title="click to type in your name"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10.6 2.4l3 3L5.5 13.5l-3.6.6.6-3.6z"/><path d="M9.1 3.9l3 3"/><path d="M2.5 10.5l3 3"/></svg></button></p>
     <p id="ip" hidden></p>
-    <p id="geo" hidden>Probably near <span id="place"></span> <a class="out" id="geolink" target="_blank" rel="noopener" aria-label="How this was estimated"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5"/></svg></a></p>
+    <p id="geo" hidden>Probably near <span id="place"></span> <a class="out" id="geolink" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5"/></svg></a></p>
   </div>
 
   <p>I wish this message could be less one-sided, but alas, we are separated by space and time.</p>
@@ -270,7 +264,6 @@ abbr[title] { display: inline-block; line-height: 1; text-decoration: none; bord
 </main>
 
 <script>
-// The pen: make only the "you" line editable, until focus leaves it.
 (function () {
   var you = document.getElementById("you"), pen = document.getElementById("pen"), to = document.getElementById("to");
   try { var saved = localStorage.getItem("you"); if (saved) { you.textContent = saved; to.className = "named"; } } catch (e) {}
@@ -293,21 +286,16 @@ abbr[title] { display: inline-block; line-height: 1; text-decoration: none; bord
   });
 })();
 
-// ?simulate=unencrypted or ?simulate=lookup-failed shows those states on demand.
-var simulate = new URLSearchParams(location.search).get("simulate");
-
-// The seal. A page cannot read which cipher its own connection negotiated, only whether it is HTTPS.
-if (location.protocol !== "https:" || simulate === "unencrypted") {
+if (location.protocol !== "https:") {
   document.getElementById("stamp").classList.add("plain");
   document.getElementById("seal").textContent = "letter not encrypted";
 }
 
-// The reader's address and a guess at where that is.
 var LOOKUP = "https://get.geojs.io/v1/ip/geo.json";
-(simulate === "lookup-failed" ? Promise.reject(new Error("simulated failure")) : fetch(LOOKUP).then(function (r) {
+fetch(LOOKUP).then(function (r) {
   if (!r.ok) throw new Error("HTTP " + r.status);
   return r.json();
-})).then(function (g) {
+}).then(function (g) {
   if (!g.ip) throw new Error("no address in response");
   var ip = document.getElementById("ip"); ip.textContent = g.ip; ip.hidden = false;
   var place = [g.city, g.region, g.country].filter(function (s, i, a) { return s && a.indexOf(s) === i; }).join(", ");
