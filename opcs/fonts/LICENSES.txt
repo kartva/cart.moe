@@ -1,0 +1,10 @@
+Noto Serif (noto-serif-latin*.woff2)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Modified from the original: reduced to Latin characters and weights 400-700.
+
+TeX Gyre Pagella (tex-gyre-pagella-latin*.woff2)
+Copyright 2006-2018 for TeX Gyre extensions by B. Jackowski, J.M. Nowacki, et al.
+(on behalf of TeX USERS GROUPS).
+Licensed under the GUST Font License: https://www.gust.org.pl/projects/e-foundry/licenses
+Modified from the original: reduced to Latin characters.

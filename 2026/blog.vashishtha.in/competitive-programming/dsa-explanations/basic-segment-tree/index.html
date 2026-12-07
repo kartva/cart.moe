@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <title>(Basic) Segment Trees - Kartavya Vashishtha</title>
+    
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"><meta name="description" content="Broadly interested in programming languages and systems programming. (Basic) Segment Trees Logarithmic Time Range Query and Point Update"/><meta name="keywords" content="competitive programming, dsa, segment trees" />
+    <meta property="og:title" content="kart&#x27;s blog -&nbsp;(Basic) Segment Trees" />
+    <meta property="og:type" content="website"/><meta property="og:url" content="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;competitive-programming&#x2F;dsa-explanations&#x2F;basic-segment-tree&#x2F;"/><meta property="og:description" content="Logarithmic Time Range Query and Point Update"/><meta property="og:image" content="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/illustrations/segtree-change-diagram.png"/><meta property="og:image" content="https://cart.moe/2026/blog.vashishtha.in/tree_picture.jpg"/>
+
+    <script data-goatcounter="https://desmondwillowbrookblog.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/style.css?h=0a1287b8f71256c557ee">
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/color/blue.css?h=b02d83eb41625d671558">
+<link rel="shortcut icon" href="https://cart.moe/2026/blog.vashishtha.in/favicon.ico" type="image/x-icon" /><link rel="alternate" type="application/atom+xml" title="kart&#x27;s blog RSS" href="https://cart.moe/2026/blog.vashishtha.in/atom.xml">
+  
+    
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/assets/katex/katex.min.css">
+
+    <script defer type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/katex/katex.min.js"></script>
+    <script defer type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/katex/mathtex-script-type.min.js"></script>
+
+    <script defer src="https://cart.moe/2026/blog.vashishtha.in/assets/katex/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ]
+                });"></script>
+    
+
+  </head>
+    <body>
+        <div class="container center">
+<header class="header">
+    <div class="header__inner">
+        <div class="header__logo">
+            <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in">
+    <div class="logo">
+        kartva
+    </div>
+</a>
+        </div>
+        <div class="menu-trigger">menu</div>
+    </div>
+    
+    <nav class="menu">
+        <ul class="menu__inner menu__inner--desktop">
+            
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li></ul>
+
+        <ul class="menu__inner menu__inner--mobile">
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li>
+        </ul>
+    </nav>
+
+    </header>
+<div class="content"><article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;competitive-programming&#x2F;dsa-explanations&#x2F;basic-segment-tree&#x2F;">(Basic) Segment Trees</a>
+            </h1>
+            
+    <div class="post-meta">
+        <span class="post-date">2022.01.18
+                </span>
+
+        <span class="post-author"></span>
+
+        
+
+    
+    </div>
+
+<div class="toc" id="nav-container">
+	<!-- <p class="toc-head">Table of Contents</p> -->
+	
+		<div id="nav-content" >
+		<ul>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/#problem-introduction">Problem Introduction</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/#segment-tree-with-2n-elements">Segment Tree with 2n elements</a>
+				
+					<ul>
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/#concept">Concept</a>
+							</li>
+							
+								<ul>
+								
+									<li>
+										<a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/#sidenote-proof-of-memory-complexity">Sidenote: Proof of Memory Complexity</a>
+										
+									</li>
+								
+									<li>
+										<a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/#sidenote-segment-tree-power">Sidenote: Segment Tree Power!!!</a>
+										
+									</li>
+								
+								</ul>
+							
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/#building-build">Building build</a>
+							</li>
+							
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/#querying-query">Querying query</a>
+							</li>
+							
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/#updating-update">Updating update</a>
+							</li>
+							
+						
+					</ul>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/#segment-tree-with-a-general-amount-of-elements">Segment Tree with a general amount of elements</a>
+				
+			</li>
+		
+		</ul>
+		</div>
+	
+</div>
+</header><h1 id="problem-introduction">Problem Introduction<a class="zola-anchor" href="#problem-introduction" aria-label="Anchor link for: problem-introduction">§</a>
+</h1>
+<p>Given an array of length $N$, we want to:</p>
+<ul>
+<li>Query the maximum value of a range $[l, r]$</li>
+<li>Change a particular index's value</li>
+</ul>
+<p>For example, we want to be able to:</p>
+<ul>
+<li>Query the minimum value in the array in the range $[1, 3]$</li>
+<li>Then change the value of the second element (<code>arr[2]</code>) to 5</li>
+</ul>
+<p>... and repeat that <em>many</em> times.</p>
+<p>Possible approaches:</p>
+<!-- Not applicable to maximum problem, only sum problem
+- We could use [Prefix Sums](https://en.wikipedia.org/wiki/Prefix_sum) - this gives us $O(1)$ query time 
+(`ans = arr[r] - arr[l - 1]`), but every time we update an element, we'll have to reconstruct the array again, taking $O(N)$ time.
+-->
+<ul>
+<li>
+<p>We could maintain the array as is - query time will be $O(N)$, but we can update in $O(1)$ time.</p>
+</li>
+<li>
+<p>We could break the array into blocks of arbitrary length, say $k$, and maintain maximums for each of them; we will get $O(\frac{N}{k})$ query time (as we query up to $N/k$ blocks and $N \mod k$ individual elements) and $O(1)$ update time (as we only need to update the particular element and the whole block's maximum). <small>This is the basic idea for a class of algorithms called square-root algorithms.</small></p>
+</li>
+<li>
+<p>Use memoization to speed up queries. (We could even apply a bit of reasoning to drastically reduce the amount of queries we have to calculate; read <a href="https://en.wikipedia.org/wiki/Range_minimum_query#Solution_using_constant_time_and_linear_space">here</a> for more on that.) This gives us $O(1)$ query time, but we still have to update the array in $O(N)$ time.</p>
+</li>
+</ul>
+<p>Some data structures made for efficient max range queries need to be rebuilt every time the array changes, while breaking the array into blocks of arbitrary length generally gets us about $O(\sqrt{N})$ update time, which is good, but we can do better.</p>
+<hr />
+<small>
+Oh, and maybe I should use some of <a href="https://en.wikipedia.org/wiki/Big_O_notation#Related_asymptotic_notations">Big O's siblings</a> as well to mess with people.
+</small>
+<h1 id="segment-tree-with-2n-elements">Segment Tree with 2<sup>n</sup> elements<a class="zola-anchor" href="#segment-tree-with-2n-elements" aria-label="Anchor link for: segment-tree-with-2n-elements">§</a>
+</h1>
+<p><small>We will assume that the number of elements in the array is a power of 2 for now, as it makes it easier to explain. Don't worry, we'll talk about the general case in another article.</small></p>
+<p>Some of what we talked about as a possible approach (i.e. memoization and splitting queries) is a useful idea. <strong>We can decompose a query into smaller parts, calculate and store their answer, then when responding to a query, we can piece the answer together by stitching together ranges. When we have to update an element, we only need to update the answer for ranges that <em>include</em> the element, and none of the others.</strong> This is the main idea which underlies most query data structures.</p>
+<blockquote>
+<p>The difference between Segment Trees, Square-Root Algorithms, and Sparse Tables is the way they split up ranges, which influences their time and memory complexity.</p>
+</blockquote>
+<h3 id="concept">Concept<a class="zola-anchor" href="#concept" aria-label="Anchor link for: concept">§</a>
+</h3>
+<p>Let us define an example array now to make things easier.</p>
+
+
+<figure class="center size-large"><!--Add proper accessibility to svgs: https://stackoverflow.com/a/4756461/10147642 - if you're reading this in DevTools, and have an idea of how to, feel free to write to me!-->
+	
+	<?xml version='1.0' encoding='UTF-8'?>
+<!-- This file was generated by dvisvgm 3.2.2 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'   viewBox='154.429651 2.995859 159.140599 31.511983'>
+<style type='text/css'>
+<![CDATA[@font-face{font-family:cmr10;src:url(data:application/x-font-ttf;base64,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) format('truetype');}
+text.f0 {font-family:cmr10;font-size:9.96264px}
+]]>
+</style>
+<g id='page1'>
+<path d='M154.628901 34.308592H313.371M154.628901 14.4727H313.371M154.628901 34.308592V14.4687M174.4727 34.308592V14.4687M194.3164 34.308592V14.4687M214.1562 34.308592V14.4687M234 34.308592V14.4687M253.8437 34.308592V14.4687M273.687 34.308592V14.4687M293.527 34.308592V14.4687M313.363 34.308592V14.4687' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985'/>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 7.431 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 7.431 -24.5694)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 27.273 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 27.273 -24.5694)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 47.116 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 47.116 -24.5694)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 66.959 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 66.959 -24.5694)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 86.801 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 86.801 -24.5694)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 106.644 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 106.644 -24.5694)'><tspan fill='var(--diagram-frontmatter)'>6</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 126.487 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 126.487 -24.5694)'><tspan fill='var(--diagram-frontmatter)'>7</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 146.329 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='34.309967' transform='matrix(1 0 0 1 146.329 -24.5694)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+</g>
+</svg>
+
+	
+		<figcaption  style="font-style: italic;">Example array</figcaption>
+	
+
+</figure>
+<p>We start with the case of needing to find the maximum of a single index, e.g. $[2, 2]$ in which case, we already know that it's going to be <code>arr[2]</code>.</p>
+<p>Next, $[1, 2]$. We observe:</p>
+<p>$$[1, 2] = \max{([1, 1], [2, 2])}$$ <!-- \max{([1, 2], [3, 4], [5], [6])} = \max{([1], [2], [3], [4], [5], [6])} --></p>
+
+
+<figure class="center size-medium"><!--Add proper accessibility to svgs: https://stackoverflow.com/a/4756461/10147642 - if you're reading this in DevTools, and have an idea of how to, feel free to write to me!-->
+	
+	<?xml version='1.0' encoding='UTF-8'?>
+<!-- This file was generated by dvisvgm 3.2.2 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'   viewBox='154.429651 -.00005 159.140599 58.757895'>
+<style type='text/css'>
+<![CDATA[@font-face{font-family:cmr10;src:url(data:application/x-font-ttf;base64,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) format('truetype');}
+text.f0 {font-family:cmr10;font-size:9.96264px}
+]]>
+</style>
+<g id='page1'>
+<path d='M154.628901 58.558595V38.7148H194.3164V58.558595Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M154.628901 58.558595H313.371M154.628901 38.7227H313.371M154.628901 58.558595V38.7148M174.4727 58.558595V38.7148M194.3164 58.558595V38.7148M214.1562 58.558595V38.7148M234 58.558595V38.7148M253.8437 58.558595V38.7148M273.687 58.558595V38.7148M293.527 58.558595V38.7148M313.363 58.558595V38.7148' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 7.431 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 27.273 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 47.116 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 66.959 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 86.801 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 106.644 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 126.487 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 146.329 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<path d='M183.2266 8.9531C183.2266 4.1172 179.3086 .1992 174.4727 .1992C169.6367 .1992 165.7187 4.1172 165.7187 8.9531C165.7187 13.7852 169.6367 17.7031 174.4727 17.7031C179.3086 17.7031 183.2266 13.7852 183.2266 8.9531Z' fill='var(--diagram-highlight)'/>
+<path d='M183.2266 8.9531C183.2266 4.1172 179.3086 .1992 174.4727 .1992C169.6367 .1992 165.7187 4.1172 165.7187 8.9531C165.7187 13.7852 169.6367 17.7031 174.4727 17.7031C179.3086 17.7031 183.2266 13.7852 183.2266 8.9531Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 17.352 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M171.6406 17.4453L164.55078 38.7148' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M177.3047 17.4453L184.3945 38.7148' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M222.9102 8.9531C222.9102 4.1172 218.9922 .1992 214.1562 .1992C209.3242 .1992 205.4062 4.1172 205.4062 8.9531C205.4062 13.7852 209.3242 17.7031 214.1562 17.7031C218.9922 17.7031 222.9102 13.7852 222.9102 8.9531Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 57.037 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M211.3281 17.4453L204.2383 38.7148' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M216.9883 17.4453L224.0781 38.7148' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M262.598 8.9531C262.598 4.1172 258.676 .1992 253.8437 .1992C249.0078 .1992 245.0898 4.1172 245.0898 8.9531C245.0898 13.7852 249.0078 17.7031 253.8437 17.7031C258.676 17.7031 262.598 13.7852 262.598 8.9531Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 96.723 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M251.0156 17.4453L243.9219 38.7148' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M256.676 17.4453L263.766 38.7148' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M302.281 8.9531C302.281 4.1172 298.363 .1992 293.527 .1992C288.695 .1992 284.777 4.1172 284.777 8.9531C284.777 13.7852 288.695 17.7031 293.527 17.7031C298.363 17.7031 302.281 13.7852 302.281 8.9531Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(1 0 0 1 136.408 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M290.699 17.4453L283.609 38.7148' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M296.363 17.4453L303.449 38.7148' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M169.3672 37.7227C169.3672 35.0664 167.2109 32.9102 164.55078 32.9102C161.89062 32.9102 159.73828 35.0664 159.73828 37.7227C159.73828 40.3828 161.89062 42.5391 164.55078 42.5391C167.2109 42.5391 169.3672 40.3828 169.3672 37.7227Z' fill='var(--diagram-background)'/>
+<path d='M169.3672 37.7227C169.3672 35.0664 167.2109 32.9102 164.55078 32.9102C161.89062 32.9102 159.73828 35.0664 159.73828 37.7227C159.73828 40.3828 161.89062 42.5391 164.55078 42.5391C167.2109 42.5391 169.3672 40.3828 169.3672 37.7227Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(.55 0 0 .55 78.1345 7.28208)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<path d='M189.207 37.7227C189.207 35.0664 187.0547 32.9102 184.3945 32.9102C181.7344 32.9102 179.5781 35.0664 179.5781 37.7227C179.5781 40.3828 181.7344 42.5391 184.3945 42.5391C187.0547 42.5391 189.207 40.3828 189.207 37.7227Z' fill='var(--diagram-background)'/>
+<path d='M189.207 37.7227C189.207 35.0664 187.0547 32.9102 184.3945 32.9102C181.7344 32.9102 179.5781 35.0664 179.5781 37.7227C179.5781 40.3828 181.7344 42.5391 184.3945 42.5391C187.0547 42.5391 189.207 40.3828 189.207 37.7227Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(.55 0 0 .55 97.9775 7.28208)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M209.0508 37.7227C209.0508 35.0664 206.8945 32.9102 204.2383 32.9102C201.5781 32.9102 199.4219 35.0664 199.4219 37.7227C199.4219 40.3828 201.5781 42.5391 204.2383 42.5391C206.8945 42.5391 209.0508 40.3828 209.0508 37.7227Z' fill='var(--diagram-background)'/>
+<path d='M209.0508 37.7227C209.0508 35.0664 206.8945 32.9102 204.2383 32.9102C201.5781 32.9102 199.4219 35.0664 199.4219 37.7227C199.4219 40.3828 201.5781 42.5391 204.2383 42.5391C206.8945 42.5391 209.0508 40.3828 209.0508 37.7227Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(.55 0 0 .55 117.8205 7.28208)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<path d='M228.8945 37.7227C228.8945 35.0664 226.7383 32.9102 224.0781 32.9102C221.4219 32.9102 219.2656 35.0664 219.2656 37.7227C219.2656 40.3828 221.4219 42.5391 224.0781 42.5391C226.7383 42.5391 228.8945 40.3828 228.8945 37.7227Z' fill='var(--diagram-background)'/>
+<path d='M228.8945 37.7227C228.8945 35.0664 226.7383 32.9102 224.0781 32.9102C221.4219 32.9102 219.2656 35.0664 219.2656 37.7227C219.2656 40.3828 221.4219 42.5391 224.0781 42.5391C226.7383 42.5391 228.8945 40.3828 228.8945 37.7227Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(.55 0 0 .55 137.6625 7.28208)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M248.7344 37.7227C248.7344 35.0664 246.582 32.9102 243.9219 32.9102C241.2617 32.9102 239.1094 35.0664 239.1094 37.7227C239.1094 40.3828 241.2617 42.5391 243.9219 42.5391C246.582 42.5391 248.7344 40.3828 248.7344 37.7227Z' fill='var(--diagram-background)'/>
+<path d='M248.7344 37.7227C248.7344 35.0664 246.582 32.9102 243.9219 32.9102C241.2617 32.9102 239.1094 35.0664 239.1094 37.7227C239.1094 40.3828 241.2617 42.5391 243.9219 42.5391C246.582 42.5391 248.7344 40.3828 248.7344 37.7227Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(.55 0 0 .55 157.5055 7.28208)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M268.578 37.7227C268.578 35.0664 266.422 32.9102 263.766 32.9102C261.105 32.9102 258.949 35.0664 258.949 37.7227C258.949 40.3828 261.105 42.5391 263.766 42.5391C266.422 42.5391 268.578 40.3828 268.578 37.7227Z' fill='var(--diagram-background)'/>
+<path d='M268.578 37.7227C268.578 35.0664 266.422 32.9102 263.766 32.9102C261.105 32.9102 258.949 35.0664 258.949 37.7227C258.949 40.3828 261.105 42.5391 263.766 42.5391C266.422 42.5391 268.578 40.3828 268.578 37.7227Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(.55 0 0 .55 177.3485 7.28208)'><tspan fill='var(--diagram-frontmatter)'>6</tspan></text>
+<path d='M288.422 37.7227C288.422 35.0664 286.266 32.9102 283.609 32.9102C280.949 32.9102 278.793 35.0664 278.793 37.7227C278.793 40.3828 280.949 42.5391 283.609 42.5391C286.266 42.5391 288.422 40.3828 288.422 37.7227Z' fill='var(--diagram-background)'/>
+<path d='M288.422 37.7227C288.422 35.0664 286.266 32.9102 283.609 32.9102C280.949 32.9102 278.793 35.0664 278.793 37.7227C278.793 40.3828 280.949 42.5391 283.609 42.5391C286.266 42.5391 288.422 40.3828 288.422 37.7227Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(.55 0 0 .55 197.1915 7.28208)'><tspan fill='var(--diagram-frontmatter)'>7</tspan></text>
+<path d='M308.266 37.7227C308.266 35.0664 306.109 32.9102 303.449 32.9102C300.793 32.9102 298.637 35.0664 298.637 37.7227C298.637 40.3828 300.793 42.5391 303.449 42.5391C306.109 42.5391 308.266 40.3828 308.266 37.7227Z' fill='var(--diagram-background)'/>
+<path d='M308.266 37.7227C308.266 35.0664 306.109 32.9102 303.449 32.9102C300.793 32.9102 298.637 35.0664 298.637 37.7227C298.637 40.3828 300.793 42.5391 303.449 42.5391C306.109 42.5391 308.266 40.3828 308.266 37.7227Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='58.55836' transform='matrix(.55 0 0 .55 217.0335 7.28208)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+</g>
+</svg>
+
+	
+		<figcaption  style="font-style: italic;">Partial Segment Tree</figcaption>
+	
+
+</figure>
+<blockquote>
+<p>The division in ranges that defines segment trees is dividing ranges in <em>half</em>. It's a quite elegant idea really - we group two indices, then group two of those, and so on...</p>
+</blockquote>
+<p>What about $[1, 6]$?</p>
+
+
+<figure class="center size-smallish"><!--Add proper accessibility to svgs: https://stackoverflow.com/a/4756461/10147642 - if you're reading this in DevTools, and have an idea of how to, feel free to write to me!-->
+	
+	<?xml version='1.0' encoding='UTF-8'?>
+<!-- This file was generated by dvisvgm 3.2.2 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'   viewBox='154.429651 -.00005 159.140599 90.273517'>
+<style type='text/css'>
+<![CDATA[@font-face{font-family:cmr10;src:url(data:application/x-font-ttf;base64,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) format('truetype');}
+text.f0 {font-family:cmr10;font-size:9.96264px}
+]]>
+</style>
+<g id='page1'>
+<path d='M154.628901 90.074217V70.2305H273.687V90.074217Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M154.628901 90.074217H313.371M154.628901 70.2383H313.371M154.628901 90.074217V70.2305M174.4727 90.074217V70.2305M194.3164 90.074217V70.2305M214.1562 90.074217V70.2305M234 90.074217V70.2305M253.8437 90.074217V70.2305M273.687 90.074217V70.2305M293.527 90.074217V70.2305M313.363 90.074217V70.2305' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 7.431 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 27.273 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 47.116 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 66.959 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 86.801 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 106.644 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 126.487 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 146.329 -6.7111)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<path d='M183.2266 40.4648C183.2266 35.6328 179.3086 31.7109 174.4727 31.7109C169.6367 31.7109 165.7187 35.6328 165.7187 40.4648C165.7187 45.3008 169.6367 49.2187 174.4727 49.2187C179.3086 49.2187 183.2266 45.3008 183.2266 40.4648Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M183.2266 40.4648C183.2266 35.6328 179.3086 31.7109 174.4727 31.7109C169.6367 31.7109 165.7187 35.6328 165.7187 40.4648C165.7187 45.3008 169.6367 49.2187 174.4727 49.2187C179.3086 49.2187 183.2266 45.3008 183.2266 40.4648Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 17.352 -46.3964)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M171.6406 48.957L164.55078 70.2305' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M177.3047 48.957L184.3945 70.2305' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M222.9102 40.4648C222.9102 35.6328 218.9922 31.7109 214.1562 31.7109C209.3242 31.7109 205.4062 35.6328 205.4062 40.4648C205.4062 45.3008 209.3242 49.2187 214.1562 49.2187C218.9922 49.2187 222.9102 45.3008 222.9102 40.4648Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M222.9102 40.4648C222.9102 35.6328 218.9922 31.7109 214.1562 31.7109C209.3242 31.7109 205.4062 35.6328 205.4062 40.4648C205.4062 45.3008 209.3242 49.2187 214.1562 49.2187C218.9922 49.2187 222.9102 45.3008 222.9102 40.4648Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 57.037 -46.3964)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M211.3281 48.957L204.2383 70.2305' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M216.9883 48.957L224.0781 70.2305' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M262.598 40.4648C262.598 35.6328 258.676 31.7109 253.8437 31.7109C249.0078 31.7109 245.0898 35.6328 245.0898 40.4648C245.0898 45.3008 249.0078 49.2187 253.8437 49.2187C258.676 49.2187 262.598 45.3008 262.598 40.4648Z' fill='var(--diagram-highlight)'/>
+<path d='M262.598 40.4648C262.598 35.6328 258.676 31.7109 253.8437 31.7109C249.0078 31.7109 245.0898 35.6328 245.0898 40.4648C245.0898 45.3008 249.0078 49.2187 253.8437 49.2187C258.676 49.2187 262.598 45.3008 262.598 40.4648Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 96.723 -46.3964)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M251.0156 48.957L243.9219 70.2305' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M256.676 48.957L263.766 70.2305' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M302.281 40.4648C302.281 35.6328 298.363 31.7109 293.527 31.7109C288.695 31.7109 284.777 35.6328 284.777 40.4648C284.777 45.3008 288.695 49.2187 293.527 49.2187C298.363 49.2187 302.281 45.3008 302.281 40.4648Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1 0 0 1 136.408 -46.3964)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M290.699 48.957L283.609 70.2305' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M296.363 48.957L303.449 70.2305' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M204.8203 10.7031C204.8203 4.9023 200.1172 .1992 194.3164 .1992S183.8125 4.9023 183.8125 10.7031S188.5156 21.207 194.3164 21.207S204.8203 16.5039 204.8203 10.7031Z' fill='var(--diagram-highlight)'/>
+<path d='M204.8203 10.7031C204.8203 4.9023 200.1172 .1992 194.3164 .1992S183.8125 4.9023 183.8125 10.7031S188.5156 21.207 194.3164 21.207S204.8203 16.5039 204.8203 10.7031Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1.2 0 0 1.2 5.771 -93.53302)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M188.3555 19.6406L179.4375 33.0156' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M200.2773 19.6367L209.1953 33.0156' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M284.191 10.7031C284.191 4.9023 279.488 .1992 273.687 .1992C267.887 .1992 263.184 4.9023 263.184 10.7031S267.887 21.207 273.687 21.207C279.488 21.207 284.191 16.5039 284.191 10.7031Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(1.2 0 0 1.2 85.141 -93.53302)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M267.73 19.6406L258.812 33.0156' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M279.648 19.6367L288.566 33.0156' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M169.3672 69.2383C169.3672 66.5781 167.2109 64.4219 164.55078 64.4219C161.89062 64.4219 159.73828 66.5781 159.73828 69.2383C159.73828 71.8984 161.89062 74.0508 164.55078 74.0508C167.2109 74.0508 169.3672 71.8984 169.3672 69.2383Z' fill='var(--diagram-background)'/>
+<path d='M169.3672 69.2383C169.3672 66.5781 167.2109 64.4219 164.55078 64.4219C161.89062 64.4219 159.73828 66.5781 159.73828 69.2383C159.73828 71.8984 161.89062 74.0508 164.55078 74.0508C167.2109 74.0508 169.3672 71.8984 169.3672 69.2383Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(.55 0 0 .55 78.1345 21.46347)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<path d='M189.207 69.2383C189.207 66.5781 187.0547 64.4219 184.3945 64.4219C181.7344 64.4219 179.5781 66.5781 179.5781 69.2383C179.5781 71.8984 181.7344 74.0508 184.3945 74.0508C187.0547 74.0508 189.207 71.8984 189.207 69.2383Z' fill='var(--diagram-background)'/>
+<path d='M189.207 69.2383C189.207 66.5781 187.0547 64.4219 184.3945 64.4219C181.7344 64.4219 179.5781 66.5781 179.5781 69.2383C179.5781 71.8984 181.7344 74.0508 184.3945 74.0508C187.0547 74.0508 189.207 71.8984 189.207 69.2383Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(.55 0 0 .55 97.9775 21.46347)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M209.0508 69.2383C209.0508 66.5781 206.8945 64.4219 204.2383 64.4219C201.5781 64.4219 199.4219 66.5781 199.4219 69.2383C199.4219 71.8984 201.5781 74.0508 204.2383 74.0508C206.8945 74.0508 209.0508 71.8984 209.0508 69.2383Z' fill='var(--diagram-background)'/>
+<path d='M209.0508 69.2383C209.0508 66.5781 206.8945 64.4219 204.2383 64.4219C201.5781 64.4219 199.4219 66.5781 199.4219 69.2383C199.4219 71.8984 201.5781 74.0508 204.2383 74.0508C206.8945 74.0508 209.0508 71.8984 209.0508 69.2383Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(.55 0 0 .55 117.8205 21.46347)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<path d='M228.8945 69.2383C228.8945 66.5781 226.7383 64.4219 224.0781 64.4219C221.4219 64.4219 219.2656 66.5781 219.2656 69.2383C219.2656 71.8984 221.4219 74.0508 224.0781 74.0508C226.7383 74.0508 228.8945 71.8984 228.8945 69.2383Z' fill='var(--diagram-background)'/>
+<path d='M228.8945 69.2383C228.8945 66.5781 226.7383 64.4219 224.0781 64.4219C221.4219 64.4219 219.2656 66.5781 219.2656 69.2383C219.2656 71.8984 221.4219 74.0508 224.0781 74.0508C226.7383 74.0508 228.8945 71.8984 228.8945 69.2383Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(.55 0 0 .55 137.6625 21.46347)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M248.7344 69.2383C248.7344 66.5781 246.582 64.4219 243.9219 64.4219C241.2617 64.4219 239.1094 66.5781 239.1094 69.2383C239.1094 71.8984 241.2617 74.0508 243.9219 74.0508C246.582 74.0508 248.7344 71.8984 248.7344 69.2383Z' fill='var(--diagram-background)'/>
+<path d='M248.7344 69.2383C248.7344 66.5781 246.582 64.4219 243.9219 64.4219C241.2617 64.4219 239.1094 66.5781 239.1094 69.2383C239.1094 71.8984 241.2617 74.0508 243.9219 74.0508C246.582 74.0508 248.7344 71.8984 248.7344 69.2383Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(.55 0 0 .55 157.5055 21.46347)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M268.578 69.2383C268.578 66.5781 266.422 64.4219 263.766 64.4219C261.105 64.4219 258.949 66.5781 258.949 69.2383C258.949 71.8984 261.105 74.0508 263.766 74.0508C266.422 74.0508 268.578 71.8984 268.578 69.2383Z' fill='var(--diagram-background)'/>
+<path d='M268.578 69.2383C268.578 66.5781 266.422 64.4219 263.766 64.4219C261.105 64.4219 258.949 66.5781 258.949 69.2383C258.949 71.8984 261.105 74.0508 263.766 74.0508C266.422 74.0508 268.578 71.8984 268.578 69.2383Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(.55 0 0 .55 177.3485 21.46347)'><tspan fill='var(--diagram-frontmatter)'>6</tspan></text>
+<path d='M288.422 69.2383C288.422 66.5781 286.266 64.4219 283.609 64.4219C280.949 64.4219 278.793 66.5781 278.793 69.2383C278.793 71.8984 280.949 74.0508 283.609 74.0508C286.266 74.0508 288.422 71.8984 288.422 69.2383Z' fill='var(--diagram-background)'/>
+<path d='M288.422 69.2383C288.422 66.5781 286.266 64.4219 283.609 64.4219C280.949 64.4219 278.793 66.5781 278.793 69.2383C278.793 71.8984 280.949 74.0508 283.609 74.0508C286.266 74.0508 288.422 71.8984 288.422 69.2383Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(.55 0 0 .55 197.1915 21.46347)'><tspan fill='var(--diagram-frontmatter)'>7</tspan></text>
+<path d='M308.266 69.2383C308.266 66.5781 306.109 64.4219 303.449 64.4219C300.793 64.4219 298.637 66.5781 298.637 69.2383C298.637 71.8984 300.793 74.0508 303.449 74.0508C306.109 74.0508 308.266 71.8984 308.266 69.2383Z' fill='var(--diagram-background)'/>
+<path d='M308.266 69.2383C308.266 66.5781 306.109 64.4219 303.449 64.4219C300.793 64.4219 298.637 66.5781 298.637 69.2383C298.637 71.8984 300.793 74.0508 303.449 74.0508C306.109 74.0508 308.266 71.8984 308.266 69.2383Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='90.072582' transform='matrix(.55 0 0 .55 217.0335 21.46347)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+</g>
+</svg>
+
+	
+		<figcaption  style="font-style: italic;">Partial Segment Tree</figcaption>
+	
+
+</figure>
+<p>We can continue and create a <em>binary tree</em>, where each node has two children.</p>
+<p>The nice thing about setting up a tree where nodes have a constant number of children (two) is that we can index children of node $i$ as $2 * i$ and $2*i + 1$. Conversely, the parent of $i$ would be $i/2$.</p>
+<p>(Take a moment to convice yourself this works - this exploits the division implementation common in most languages - we always truncate the result, so <code>(2*i)/2</code> and <code>(2*i + 1)/2</code> are both equal to <code>i</code>)</p>
+
+
+<figure class="center size-smallish"><!--Add proper accessibility to svgs: https://stackoverflow.com/a/4756461/10147642 - if you're reading this in DevTools, and have an idea of how to, feel free to write to me!-->
+	
+	<?xml version='1.0' encoding='UTF-8'?>
+<!-- This file was generated by dvisvgm 3.2.2 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'   viewBox='154.429651 -.00025 159.140599 134.304966'>
+<style type='text/css'>
+<![CDATA[@font-face{font-family:cmr10;src:url(data:application/x-font-ttf;base64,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) format('truetype');}
+text.f0 {font-family:cmr10;font-size:9.96264px}
+]]>
+</style>
+<g id='page1'>
+<path d='M154.628901 134.105466H313.371M154.628901 114.2695H313.371M154.628901 134.105466V114.2617M174.4727 134.105466V114.2617M194.3164 134.105466V114.2617M214.1562 134.105466V114.2617M234 134.105466V114.2617M253.8437 134.105466V114.2617M273.687 134.105466V114.2617M293.527 134.105466V114.2617M313.363 134.105466V114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 7.431 -6.711)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 27.273 -6.711)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 47.116 -6.711)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 66.959 -6.711)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 86.801 -6.711)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 106.644 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 126.487 -6.711)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 146.329 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<path d='M183.2266 84.5C183.2266 79.6641 179.3086 75.7461 174.4727 75.7461C169.6367 75.7461 165.7187 79.6641 165.7187 84.5C165.7187 89.332 169.6367 93.2539 174.4727 93.2539C179.3086 93.2539 183.2266 89.332 183.2266 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 17.352 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M171.6406 92.9922L164.55078 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M177.3047 92.9922L184.3945 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M222.9102 84.5C222.9102 79.6641 218.9922 75.7461 214.1562 75.7461C209.3242 75.7461 205.4062 79.6641 205.4062 84.5C205.4062 89.332 209.3242 93.2539 214.1562 93.2539C218.9922 93.2539 222.9102 89.332 222.9102 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 57.037 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M211.3281 92.9922L204.2383 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M216.9883 92.9922L224.0781 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M262.598 84.5C262.598 79.6641 258.676 75.7461 253.8437 75.7461C249.0078 75.7461 245.0898 79.6641 245.0898 84.5C245.0898 89.332 249.0078 93.2539 253.8437 93.2539C258.676 93.2539 262.598 89.332 262.598 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 96.723 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M251.0156 92.9922L243.9219 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M256.676 92.9922L263.766 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M302.281 84.5C302.281 79.6641 298.363 75.7461 293.527 75.7461C288.695 75.7461 284.777 79.6641 284.777 84.5C284.777 89.332 288.695 93.2539 293.527 93.2539C298.363 93.2539 302.281 89.332 302.281 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 136.408 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M290.699 92.9922L283.609 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M296.363 92.9922L303.449 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M168.4883 113.2695C168.4883 111.0977 166.7266 109.332 164.55078 109.332C162.375 109.332 160.61328 111.0977 160.61328 113.2695C160.61328 115.4453 162.375 117.2109 164.55078 117.2109C166.7266 117.2109 168.4883 115.4453 168.4883 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M168.4883 113.2695C168.4883 111.0977 166.7266 109.332 164.55078 109.332C162.375 109.332 160.61328 111.0977 160.61328 113.2695C160.61328 115.4453 162.375 117.2109 164.55078 117.2109C166.7266 117.2109 168.4883 115.4453 168.4883 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 93.8475 54.3683)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M188.332 113.2695C188.332 111.0977 186.5703 109.332 184.3945 109.332S180.457 111.0977 180.457 113.2695C180.457 115.4453 182.2187 117.2109 184.3945 117.2109S188.332 115.4453 188.332 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M188.332 113.2695C188.332 111.0977 186.5703 109.332 184.3945 109.332S180.457 111.0977 180.457 113.2695C180.457 115.4453 182.2187 117.2109 184.3945 117.2109S188.332 115.4453 188.332 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 113.6895 54.3683)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M208.9961 113.2695C208.9961 110.6445 206.8633 108.5117 204.2383 108.5117C201.6094 108.5117 199.4805 110.6445 199.4805 113.2695C199.4805 115.8984 201.6094 118.0273 204.2383 118.0273C206.8633 118.0273 208.9961 115.8984 208.9961 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M208.9961 113.2695C208.9961 110.6445 206.8633 108.5117 204.2383 108.5117C201.6094 108.5117 199.4805 110.6445 199.4805 113.2695C199.4805 115.8984 201.6094 118.0273 204.2383 118.0273C206.8633 118.0273 208.9961 115.8984 208.9961 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 132.4115 54.3683)'><tspan fill='var(--diagram-frontmatter)'>10</tspan></text>
+<path d='M228.8359 113.2695C228.8359 110.6445 226.707 108.5117 224.0781 108.5117C221.4531 108.5117 219.3203 110.6445 219.3203 113.2695C219.3203 115.8984 221.4531 118.0273 224.0781 118.0273C226.707 118.0273 228.8359 115.8984 228.8359 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M228.8359 113.2695C228.8359 110.6445 226.707 108.5117 224.0781 108.5117C221.4531 108.5117 219.3203 110.6445 219.3203 113.2695C219.3203 115.8984 221.4531 118.0273 224.0781 118.0273C226.707 118.0273 228.8359 115.8984 228.8359 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 152.2545 54.3683)'><tspan fill='var(--diagram-frontmatter)'>11</tspan></text>
+<path d='M248.6797 113.2695C248.6797 110.6445 246.5508 108.5117 243.9219 108.5117S239.1641 110.6445 239.1641 113.2695C239.1641 115.8984 241.293 118.0273 243.9219 118.0273S248.6797 115.8984 248.6797 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M248.6797 113.2695C248.6797 110.6445 246.5508 108.5117 243.9219 108.5117S239.1641 110.6445 239.1641 113.2695C239.1641 115.8984 241.293 118.0273 243.9219 118.0273S248.6797 115.8984 248.6797 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 172.0965 54.3683)'><tspan fill='var(--diagram-frontmatter)'>12</tspan></text>
+<path d='M268.523 113.2695C268.523 110.6445 266.395 108.5117 263.766 108.5117S259.008 110.6445 259.008 113.2695C259.008 115.8984 261.137 118.0273 263.766 118.0273S268.523 115.8984 268.523 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M268.523 113.2695C268.523 110.6445 266.395 108.5117 263.766 108.5117S259.008 110.6445 259.008 113.2695C259.008 115.8984 261.137 118.0273 263.766 118.0273S268.523 115.8984 268.523 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 191.9395 54.3683)'><tspan fill='var(--diagram-frontmatter)'>13</tspan></text>
+<path d='M288.367 113.2695C288.367 110.6445 286.234 108.5117 283.609 108.5117C280.98 108.5117 278.848 110.6445 278.848 113.2695C278.848 115.8984 280.98 118.0273 283.609 118.0273C286.234 118.0273 288.367 115.8984 288.367 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M288.367 113.2695C288.367 110.6445 286.234 108.5117 283.609 108.5117C280.98 108.5117 278.848 110.6445 278.848 113.2695C278.848 115.8984 280.98 118.0273 283.609 118.0273C286.234 118.0273 288.367 115.8984 288.367 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 211.7825 54.3683)'><tspan fill='var(--diagram-frontmatter)'>14</tspan></text>
+<path d='M308.207 113.2695C308.207 110.6445 306.078 108.5117 303.449 108.5117C300.824 108.5117 298.691 110.6445 298.691 113.2695C298.691 115.8984 300.824 118.0273 303.449 118.0273C306.078 118.0273 308.207 115.8984 308.207 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M308.207 113.2695C308.207 110.6445 306.078 108.5117 303.449 108.5117C300.824 108.5117 298.691 110.6445 298.691 113.2695C298.691 115.8984 300.824 118.0273 303.449 118.0273C306.078 118.0273 308.207 115.8984 308.207 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 231.6245 54.3683)'><tspan fill='var(--diagram-frontmatter)'>15</tspan></text>
+<path d='M204.8203 54.7344C204.8203 48.9336 200.1172 44.2305 194.3164 44.2305S183.8125 48.9336 183.8125 54.7344S188.5156 65.2383 194.3164 65.2383S204.8203 60.5352 204.8203 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 5.771 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M188.3555 63.6719L179.4375 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M200.2773 63.6719L209.1953 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M284.191 54.7344C284.191 48.9336 279.488 44.2305 273.687 44.2305C267.887 44.2305 263.184 48.9336 263.184 54.7344S267.887 65.2383 273.687 65.2383C279.488 65.2383 284.191 60.5352 284.191 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 85.141 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M267.73 63.6719L258.812 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M279.648 63.6719L288.566 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M178.4102 75.5703C178.4102 73.3945 176.6484 71.6328 174.4727 71.6328C172.2969 71.6328 170.5352 73.3945 170.5352 75.5703S172.2969 79.5078 174.4727 79.5078C176.6484 79.5078 178.4102 77.7461 178.4102 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M178.4102 75.5703C178.4102 73.3945 176.6484 71.6328 174.4727 71.6328C172.2969 71.6328 170.5352 73.3945 170.5352 75.5703S172.2969 79.5078 174.4727 79.5078C176.6484 79.5078 178.4102 77.7461 178.4102 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 103.7685 16.6671)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M218.0977 75.5703C218.0977 73.3945 216.332 71.6328 214.1562 71.6328C211.9844 71.6328 210.2187 73.3945 210.2187 75.5703S211.9844 79.5078 214.1562 79.5078C216.332 79.5078 218.0977 77.7461 218.0977 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M218.0977 75.5703C218.0977 73.3945 216.332 71.6328 214.1562 71.6328C211.9844 71.6328 210.2187 73.3945 210.2187 75.5703S211.9844 79.5078 214.1562 79.5078C216.332 79.5078 218.0977 77.7461 218.0977 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 143.4535 16.6671)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M257.781 75.5703C257.781 73.3945 256.02 71.6328 253.8437 71.6328C251.668 71.6328 249.9062 73.3945 249.9062 75.5703S251.668 79.5078 253.8437 79.5078C256.02 79.5078 257.781 77.7461 257.781 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M257.781 75.5703C257.781 73.3945 256.02 71.6328 253.8437 71.6328C251.668 71.6328 249.9062 73.3945 249.9062 75.5703S251.668 79.5078 253.8437 79.5078C256.02 79.5078 257.781 77.7461 257.781 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 183.1395 16.6671)'><tspan fill='var(--diagram-frontmatter)'>6</tspan></text>
+<path d='M297.469 75.5703C297.469 73.3945 295.703 71.6328 293.527 71.6328C291.352 71.6328 289.59 73.3945 289.59 75.5703S291.352 79.5078 293.527 79.5078C295.703 79.5078 297.469 77.7461 297.469 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M297.469 75.5703C297.469 73.3945 295.703 71.6328 293.527 71.6328C291.352 71.6328 289.59 73.3945 289.59 75.5703S291.352 79.5078 293.527 79.5078C295.703 79.5078 297.469 77.7461 297.469 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 222.8245 16.6671)'><tspan fill='var(--diagram-frontmatter)'>7</tspan></text>
+<path d='M244.9414 15.051C244.9414 9.008 240.043 4.109 234 4.109S223.0586 9.008 223.0586 15.051S227.957 25.992 234 25.992S244.9414 21.094 244.9414 15.051Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.25 0 0 1.25 37.5995 -148.5698)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M226.0898 22.961L201.9141 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M241.9141 22.961L266.094 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M198.2539 43.8203C198.2539 41.6445 196.4922 39.8828 194.3164 39.8828S190.375 41.6445 190.375 43.8203S192.1406 47.7617 194.3164 47.7617S198.2539 45.9961 198.2539 43.8203Z' fill='var(--diagram-background)'/>
+<path d='M198.2539 43.8203C198.2539 41.6445 196.4922 39.8828 194.3164 39.8828S190.375 41.6445 190.375 43.8203S192.1406 47.7617 194.3164 47.7617S198.2539 45.9961 198.2539 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 123.6115 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M277.625 43.8203C277.625 41.6445 275.863 39.8828 273.687 39.8828C271.512 39.8828 269.746 41.6445 269.746 43.8203S271.512 47.7617 273.687 47.7617C275.863 47.7617 277.625 45.9961 277.625 43.8203Z' fill='var(--diagram-background)'/>
+<path d='M277.625 43.8203C277.625 41.6445 275.863 39.8828 273.687 39.8828C271.512 39.8828 269.746 41.6445 269.746 43.8203S271.512 47.7617 273.687 47.7617C275.863 47.7617 277.625 45.9961 277.625 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 202.9815 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<path d='M237.9414 4.137C237.9414 1.961 236.1758 .199 234 .199S230.0625 1.961 230.0625 4.137C230.0625 6.312 231.8242 8.074 234 8.074S237.9414 6.312 237.9414 4.137Z' fill='var(--diagram-background)'/>
+<path d='M237.9414 4.137C237.9414 1.961 236.1758 .199 234 .199S230.0625 1.961 230.0625 4.137C230.0625 6.312 231.8242 8.074 234 8.074S237.9414 6.312 237.9414 4.137Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 163.2965 -54.76671)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+</g>
+</svg>
+
+	
+		<figcaption  style="font-style: italic;">Segment Tree with indices</figcaption>
+	
+
+</figure>
+<p>The key benefit to cutting ranges into smaller ranges this way is that we only need to edit one half of the range in case of an update: for example, to change the value of index $3$ to 9, <strong>we only need to modify $[3]$ and its <em>ancestors</em> <nobr>($[3, 4], [1, 4], [1, 8]$)</nobr> and not bother with the other nodes</strong>.</p>
+<p><em>This is the observation that leads to our $O(\log N)$ query and update time.</em></p>
+<!-- <nobr> ref: https://stackoverflow.com/questions/30308032/markdown-no-break-nobr -->
+
+
+<figure class="center size-medium"><!--Add proper accessibility to svgs: https://stackoverflow.com/a/4756461/10147642 - if you're reading this in DevTools, and have an idea of how to, feel free to write to me!-->
+	
+	<?xml version='1.0' encoding='UTF-8'?>
+<!-- This file was generated by dvisvgm 3.2.2 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'   viewBox='154.429651 -.00025 159.140599 134.304966'>
+<style type='text/css'>
+<![CDATA[@font-face{font-family:cmr10;src:url(data:application/x-font-ttf;base64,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) format('truetype');}
+text.f0 {font-family:cmr10;font-size:9.96264px}
+]]>
+</style>
+<g id='page1'>
+<path d='M194.3164 134.105466V114.2617H214.1562V134.105466Z' fill='var(--diagram-highlight)'/>
+<path d='M154.628901 134.105466H313.371M154.628901 114.2695H313.371M154.628901 134.105466V114.2617M174.4727 134.105466V114.2617M194.3164 134.105466V114.2617M214.1562 134.105466V114.2617M234 134.105466V114.2617M253.8437 134.105466V114.2617M273.687 134.105466V114.2617M293.527 134.105466V114.2617M313.363 134.105466V114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 7.431 -6.711)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 27.273 -6.711)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 47.116 -6.711)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 66.959 -6.711)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 86.801 -6.711)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 106.644 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 126.487 -6.711)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 146.329 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<path d='M183.2266 84.5C183.2266 79.6641 179.3086 75.7461 174.4727 75.7461C169.6367 75.7461 165.7187 79.6641 165.7187 84.5C165.7187 89.332 169.6367 93.2539 174.4727 93.2539C179.3086 93.2539 183.2266 89.332 183.2266 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 17.352 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M171.6406 92.9922L164.55078 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M177.3047 92.9922L184.3945 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M222.9102 84.5C222.9102 79.6641 218.9922 75.7461 214.1562 75.7461C209.3242 75.7461 205.4062 79.6641 205.4062 84.5C205.4062 89.332 209.3242 93.2539 214.1562 93.2539C218.9922 93.2539 222.9102 89.332 222.9102 84.5Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M222.9102 84.5C222.9102 79.6641 218.9922 75.7461 214.1562 75.7461C209.3242 75.7461 205.4062 79.6641 205.4062 84.5C205.4062 89.332 209.3242 93.2539 214.1562 93.2539C218.9922 93.2539 222.9102 89.332 222.9102 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 57.037 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M211.3281 92.9922L204.2383 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M216.9883 92.9922L224.0781 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M262.598 84.5C262.598 79.6641 258.676 75.7461 253.8437 75.7461C249.0078 75.7461 245.0898 79.6641 245.0898 84.5C245.0898 89.332 249.0078 93.2539 253.8437 93.2539C258.676 93.2539 262.598 89.332 262.598 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 96.723 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M251.0156 92.9922L243.9219 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M256.676 92.9922L263.766 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M302.281 84.5C302.281 79.6641 298.363 75.7461 293.527 75.7461C288.695 75.7461 284.777 79.6641 284.777 84.5C284.777 89.332 288.695 93.2539 293.527 93.2539C298.363 93.2539 302.281 89.332 302.281 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 136.408 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M290.699 92.9922L283.609 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M296.363 92.9922L303.449 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M168.4883 113.2695C168.4883 111.0977 166.7266 109.332 164.55078 109.332C162.375 109.332 160.61328 111.0977 160.61328 113.2695C160.61328 115.4453 162.375 117.2109 164.55078 117.2109C166.7266 117.2109 168.4883 115.4453 168.4883 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M168.4883 113.2695C168.4883 111.0977 166.7266 109.332 164.55078 109.332C162.375 109.332 160.61328 111.0977 160.61328 113.2695C160.61328 115.4453 162.375 117.2109 164.55078 117.2109C166.7266 117.2109 168.4883 115.4453 168.4883 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 93.8475 54.3683)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M188.332 113.2695C188.332 111.0977 186.5703 109.332 184.3945 109.332S180.457 111.0977 180.457 113.2695C180.457 115.4453 182.2187 117.2109 184.3945 117.2109S188.332 115.4453 188.332 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M188.332 113.2695C188.332 111.0977 186.5703 109.332 184.3945 109.332S180.457 111.0977 180.457 113.2695C180.457 115.4453 182.2187 117.2109 184.3945 117.2109S188.332 115.4453 188.332 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 113.6895 54.3683)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M208.9961 113.2695C208.9961 110.6445 206.8633 108.5117 204.2383 108.5117C201.6094 108.5117 199.4805 110.6445 199.4805 113.2695C199.4805 115.8984 201.6094 118.0273 204.2383 118.0273C206.8633 118.0273 208.9961 115.8984 208.9961 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M208.9961 113.2695C208.9961 110.6445 206.8633 108.5117 204.2383 108.5117C201.6094 108.5117 199.4805 110.6445 199.4805 113.2695C199.4805 115.8984 201.6094 118.0273 204.2383 118.0273C206.8633 118.0273 208.9961 115.8984 208.9961 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 132.4115 54.3683)'><tspan fill='var(--diagram-frontmatter)'>10</tspan></text>
+<path d='M228.8359 113.2695C228.8359 110.6445 226.707 108.5117 224.0781 108.5117C221.4531 108.5117 219.3203 110.6445 219.3203 113.2695C219.3203 115.8984 221.4531 118.0273 224.0781 118.0273C226.707 118.0273 228.8359 115.8984 228.8359 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M228.8359 113.2695C228.8359 110.6445 226.707 108.5117 224.0781 108.5117C221.4531 108.5117 219.3203 110.6445 219.3203 113.2695C219.3203 115.8984 221.4531 118.0273 224.0781 118.0273C226.707 118.0273 228.8359 115.8984 228.8359 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 152.2545 54.3683)'><tspan fill='var(--diagram-frontmatter)'>11</tspan></text>
+<path d='M248.6797 113.2695C248.6797 110.6445 246.5508 108.5117 243.9219 108.5117S239.1641 110.6445 239.1641 113.2695C239.1641 115.8984 241.293 118.0273 243.9219 118.0273S248.6797 115.8984 248.6797 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M248.6797 113.2695C248.6797 110.6445 246.5508 108.5117 243.9219 108.5117S239.1641 110.6445 239.1641 113.2695C239.1641 115.8984 241.293 118.0273 243.9219 118.0273S248.6797 115.8984 248.6797 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 172.0965 54.3683)'><tspan fill='var(--diagram-frontmatter)'>12</tspan></text>
+<path d='M268.523 113.2695C268.523 110.6445 266.395 108.5117 263.766 108.5117S259.008 110.6445 259.008 113.2695C259.008 115.8984 261.137 118.0273 263.766 118.0273S268.523 115.8984 268.523 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M268.523 113.2695C268.523 110.6445 266.395 108.5117 263.766 108.5117S259.008 110.6445 259.008 113.2695C259.008 115.8984 261.137 118.0273 263.766 118.0273S268.523 115.8984 268.523 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 191.9395 54.3683)'><tspan fill='var(--diagram-frontmatter)'>13</tspan></text>
+<path d='M288.367 113.2695C288.367 110.6445 286.234 108.5117 283.609 108.5117C280.98 108.5117 278.848 110.6445 278.848 113.2695C278.848 115.8984 280.98 118.0273 283.609 118.0273C286.234 118.0273 288.367 115.8984 288.367 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M288.367 113.2695C288.367 110.6445 286.234 108.5117 283.609 108.5117C280.98 108.5117 278.848 110.6445 278.848 113.2695C278.848 115.8984 280.98 118.0273 283.609 118.0273C286.234 118.0273 288.367 115.8984 288.367 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 211.7825 54.3683)'><tspan fill='var(--diagram-frontmatter)'>14</tspan></text>
+<path d='M308.207 113.2695C308.207 110.6445 306.078 108.5117 303.449 108.5117C300.824 108.5117 298.691 110.6445 298.691 113.2695C298.691 115.8984 300.824 118.0273 303.449 118.0273C306.078 118.0273 308.207 115.8984 308.207 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M308.207 113.2695C308.207 110.6445 306.078 108.5117 303.449 108.5117C300.824 108.5117 298.691 110.6445 298.691 113.2695C298.691 115.8984 300.824 118.0273 303.449 118.0273C306.078 118.0273 308.207 115.8984 308.207 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 231.6245 54.3683)'><tspan fill='var(--diagram-frontmatter)'>15</tspan></text>
+<path d='M204.8203 54.7344C204.8203 48.9336 200.1172 44.2305 194.3164 44.2305S183.8125 48.9336 183.8125 54.7344S188.5156 65.2383 194.3164 65.2383S204.8203 60.5352 204.8203 54.7344Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M204.8203 54.7344C204.8203 48.9336 200.1172 44.2305 194.3164 44.2305S183.8125 48.9336 183.8125 54.7344S188.5156 65.2383 194.3164 65.2383S204.8203 60.5352 204.8203 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 5.771 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M188.3555 63.6719L179.4375 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M200.2773 63.6719L209.1953 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M284.191 54.7344C284.191 48.9336 279.488 44.2305 273.687 44.2305C267.887 44.2305 263.184 48.9336 263.184 54.7344S267.887 65.2383 273.687 65.2383C279.488 65.2383 284.191 60.5352 284.191 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 85.141 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M267.73 63.6719L258.812 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M279.648 63.6719L288.566 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M178.4102 75.5703C178.4102 73.3945 176.6484 71.6328 174.4727 71.6328C172.2969 71.6328 170.5352 73.3945 170.5352 75.5703S172.2969 79.5078 174.4727 79.5078C176.6484 79.5078 178.4102 77.7461 178.4102 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M178.4102 75.5703C178.4102 73.3945 176.6484 71.6328 174.4727 71.6328C172.2969 71.6328 170.5352 73.3945 170.5352 75.5703S172.2969 79.5078 174.4727 79.5078C176.6484 79.5078 178.4102 77.7461 178.4102 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 103.7685 16.6671)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M218.0977 75.5703C218.0977 73.3945 216.332 71.6328 214.1562 71.6328C211.9844 71.6328 210.2187 73.3945 210.2187 75.5703S211.9844 79.5078 214.1562 79.5078C216.332 79.5078 218.0977 77.7461 218.0977 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M218.0977 75.5703C218.0977 73.3945 216.332 71.6328 214.1562 71.6328C211.9844 71.6328 210.2187 73.3945 210.2187 75.5703S211.9844 79.5078 214.1562 79.5078C216.332 79.5078 218.0977 77.7461 218.0977 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 143.4535 16.6671)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M257.781 75.5703C257.781 73.3945 256.02 71.6328 253.8437 71.6328C251.668 71.6328 249.9062 73.3945 249.9062 75.5703S251.668 79.5078 253.8437 79.5078C256.02 79.5078 257.781 77.7461 257.781 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M257.781 75.5703C257.781 73.3945 256.02 71.6328 253.8437 71.6328C251.668 71.6328 249.9062 73.3945 249.9062 75.5703S251.668 79.5078 253.8437 79.5078C256.02 79.5078 257.781 77.7461 257.781 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 183.1395 16.6671)'><tspan fill='var(--diagram-frontmatter)'>6</tspan></text>
+<path d='M297.469 75.5703C297.469 73.3945 295.703 71.6328 293.527 71.6328C291.352 71.6328 289.59 73.3945 289.59 75.5703S291.352 79.5078 293.527 79.5078C295.703 79.5078 297.469 77.7461 297.469 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M297.469 75.5703C297.469 73.3945 295.703 71.6328 293.527 71.6328C291.352 71.6328 289.59 73.3945 289.59 75.5703S291.352 79.5078 293.527 79.5078C295.703 79.5078 297.469 77.7461 297.469 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 222.8245 16.6671)'><tspan fill='var(--diagram-frontmatter)'>7</tspan></text>
+<path d='M244.9414 15.051C244.9414 9.008 240.043 4.109 234 4.109S223.0586 9.008 223.0586 15.051S227.957 25.992 234 25.992S244.9414 21.094 244.9414 15.051Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M244.9414 15.051C244.9414 9.008 240.043 4.109 234 4.109S223.0586 9.008 223.0586 15.051S227.957 25.992 234 25.992S244.9414 21.094 244.9414 15.051Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.25 0 0 1.25 37.5995 -148.5698)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M226.0898 22.961L201.9141 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M241.9141 22.961L266.094 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M198.2539 43.8203C198.2539 41.6445 196.4922 39.8828 194.3164 39.8828S190.375 41.6445 190.375 43.8203S192.1406 47.7617 194.3164 47.7617S198.2539 45.9961 198.2539 43.8203Z' fill='var(--diagram-background)'/>
+<path d='M198.2539 43.8203C198.2539 41.6445 196.4922 39.8828 194.3164 39.8828S190.375 41.6445 190.375 43.8203S192.1406 47.7617 194.3164 47.7617S198.2539 45.9961 198.2539 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 123.6115 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M277.625 43.8203C277.625 41.6445 275.863 39.8828 273.687 39.8828C271.512 39.8828 269.746 41.6445 269.746 43.8203S271.512 47.7617 273.687 47.7617C275.863 47.7617 277.625 45.9961 277.625 43.8203Z' fill='var(--diagram-background)'/>
+<path d='M277.625 43.8203C277.625 41.6445 275.863 39.8828 273.687 39.8828C271.512 39.8828 269.746 41.6445 269.746 43.8203S271.512 47.7617 273.687 47.7617C275.863 47.7617 277.625 45.9961 277.625 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 202.9815 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<path d='M237.9414 4.137C237.9414 1.961 236.1758 .199 234 .199S230.0625 1.961 230.0625 4.137C230.0625 6.312 231.8242 8.074 234 8.074S237.9414 6.312 237.9414 4.137Z' fill='var(--diagram-background)'/>
+<path d='M237.9414 4.137C237.9414 1.961 236.1758 .199 234 .199S230.0625 1.961 230.0625 4.137C230.0625 6.312 231.8242 8.074 234 8.074S237.9414 6.312 237.9414 4.137Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 163.2965 -54.76671)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+</g>
+</svg>
+
+	
+		<figcaption  style="font-style: italic;">Segment Tree Change Propagation</figcaption>
+	
+
+</figure>
+<h4 id="sidenote-proof-of-memory-complexity">Sidenote: Proof of Memory Complexity<a class="zola-anchor" href="#sidenote-proof-of-memory-complexity" aria-label="Anchor link for: sidenote-proof-of-memory-complexity">§</a>
+</h4>
+<p>Our segment tree consists of levels which are half the size of the previous one (since there is a single parent node for every two child nodes).
+Let the number of base nodes be $N = 2^M$.
+Therefore, the total number of nodes is:
+$$
+N + \frac{N}{2} + \frac{N}{4} + ... + 1
+$$
+or alternatively,
+$$
+2^{M} + 2^{M - 1} + 2^{M - 2} + ... + 2^{0}
+$$</p>
+<p>We know,
+$$
+1 = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + ... + \frac{1}{\infty}
+$$
+$$
+\implies 2^0 = 2^{-1} + 2^{-2} + 2^{-3} + ... + 2^{-\infty}
+$$
+$$
+\implies 2^{M+1} = 2^{M} + 2^{M-1} + ... + 2^{0} + \underbrace{2^{-1} + 2^{-2} + 2^{-\infty}}_{\text{= 1}}
+$$
+$$
+\implies 2^{M+1} = 2^{M} + 2^{M-1} + ... + 2^{0} + 1
+$$
+$$
+\implies 2^{M+1} &gt; 2^{M} + 2^{M-1} + ... + 2^{0}
+$$</p>
+<p>Therefore, our Segment Tree will require $2^{M+1} - 1$ memory, or in other words, $2 * N - 1$ memory.</p>
+<blockquote>
+<p>See <a href="https://web.archive.org/web/20210812213627/https://platonicrealms.com/encyclopedia/Zenos-Paradox-of-the-Tortoise-and-Achilles">Zeno's Paradox</a> for more detail; specifically that the $1 = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + ...$ does indeed converge.</p>
+</blockquote>
+<h4 id="sidenote-segment-tree-power">Sidenote: Segment Tree Power!!!<a class="zola-anchor" href="#sidenote-segment-tree-power" aria-label="Anchor link for: sidenote-segment-tree-power">§</a>
+</h4>
+<p>Segment Trees are an extremely flexible data structure - we could also build a segment tree for sum queries. In fact, we can build a segment tree for <em>any</em> operation which is <em>associative</em> (i.e. order of operations doesn't matter; $(a \centerdot b) \centerdot c = a \centerdot (b \centerdot c)$).</p>
+<p>This property ensures that we can prevaluate range answers and then combine them for the right answer. We can be certain that
+$$
+\left([1] \centerdot [2]\right) \centerdot \left([3] \centerdot [4]\right) \centerdot [5] = [1] \centerdot [2] \centerdot [3] \centerdot [4] \centerdot [5]
+$$</p>
+<p>Now that we're finished talking about the basic concept of the segment tree, on to implementing it!</p>
+<hr />
+<p>We define the following functions:</p>
+<ul>
+<li>$\text{build} (\text{arr})$ - actually constructs our segment tree from the array.</li>
+<li>$\text{query} (l, r)$ - returns the maximum element in $[l, r]$ range of the array.</li>
+<li>$\text{update} (\text{value, index})$ - set element at $\text{index}$ of the array to $\text{value}$. (i.e. set <code>arr[index] = value</code>)</li>
+</ul>
+<blockquote>
+<p>Implementation Note:
+We'll be using the <code>max</code> operation here. The code present below assume <em>commutativity</em>, though supporting non-commutative operations is as simple as ensuring order of operands when modifying the tree. (See my <a href="https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/code/segtree-two-power/src/generic_segtree.rs">generic version</a> which does <em>not</em> assume commutativity.)</p>
+</blockquote>
+<!--Consider using python library manim to animate these operations-->
+<h2 id="building-build">Building <code>build</code><a class="zola-anchor" href="#building-build" aria-label="Anchor link for: building-build">§</a>
+</h2>
+<p>We observe that the indices for the ranges of $[1,1]...[i, i]...[N, N]$ (i.e. the base cases) in the segment tree are $[N, N]...[N + i, N + i]...[2 * N - 1, 2 * N - 1]$, where $N$ is the total number of elements. <small>(Refer to the previous section for an understanding of as to why the total number of nodes in a binary tree are $2*N$)</small></p>
+<blockquote>
+<p><small>In case you've forgotten, the number of elements in a both sides inclusive range $[l, r]$ is $r - l + 1$.</small></p>
+</blockquote>
+<p>We fill the second half of the array with our initial elements, then start working our way down. Make sure that you understand why <code>buf[i]</code> is calculated from <code>buf[2*i]</code> and <code>buf[2*i + 1]</code>.</p>
+
+	<small><span class="codeblock-name"><a href = "https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/code/segtree-two-power/src/max_segtree.rs">code&#x2F;segtree-two-power&#x2F;src&#x2F;max_segtree.rs</a></span></small>
+<pre data-linenos data-lang="rust" class="language-rust z-code"><code class="language-rust" data-lang="rust"><table><tbody><tr><td>10</td><td><span class="z-source z-rust"><span class="z-meta z-struct z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-struct z-rust">struct</span> </span><span class="z-meta z-struct z-rust"><span class="z-meta z-generic z-rust"><span class="z-entity z-name z-struct z-rust">SegTree</span><span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-modifier z-rust">const</span> N<span class="z-punctuation z-separator z-rust">:</span> <span class="z-storage z-type z-rust">usize</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span></span></span><span class="z-meta z-struct z-rust">
+</span></span></td></tr><tr><td>11</td><td><span class="z-source z-rust"><span class="z-meta z-struct z-rust">where
+</span></span></td></tr><tr><td>12</td><td><span class="z-source z-rust"><span class="z-meta z-struct z-rust">    [u32</span><span class="z-punctuation z-terminator z-rust">;</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-keyword z-operator z-arithmetic z-rust">*</span>N]<span class="z-punctuation z-separator z-rust">:</span> <span class="z-support z-type z-rust">Sized</span><span class="z-punctuation z-separator z-rust">,</span>
+</span></td></tr><tr><td>13</td><td><span class="z-source z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></td></tr><tr><td>14</td><td><span class="z-source z-rust"><span class="z-meta z-block z-rust">    buf<span class="z-punctuation z-separator z-rust">:</span> <span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-storage z-type z-rust">u32</span><span class="z-punctuation z-separator z-rust">;</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-keyword z-operator z-arithmetic z-rust">*</span>N<span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-separator z-rust">,</span>
+</span></span></td></tr><tr><td>15</td><td><span class="z-source z-rust"><span class="z-meta z-block z-rust"></span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
+</span></td></tr><tr><td>16</td><td><span class="z-source z-rust">
+</span></td></tr><tr><td>17</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-storage z-type z-impl z-rust">impl</span></span><span class="z-meta z-impl z-rust"><span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-modifier z-rust">const</span> N<span class="z-punctuation z-separator z-rust">:</span> <span class="z-storage z-type z-rust">usize</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span></span><span class="z-meta z-impl z-rust"> <span class="z-entity z-name z-impl z-rust">SegTree</span><span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span>N<span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span>
+</span></span></td></tr><tr><td>18</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"></span><span class="z-meta z-impl z-rust"><span class="z-keyword z-other z-rust">where</span>
+</span></span></td></tr><tr><td>19</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust">    [<span class="z-storage z-type z-rust">u32</span>; 2*N]<span class="z-punctuation z-separator z-rust">:</span> Sized,
+</span></span></td></tr><tr><td>20</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"></span><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span></td></tr><tr><td>21</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust">    <span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">new</span></span> <span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span><span class="z-variable z-parameter z-rust">arr</span><span class="z-punctuation z-separator z-rust">:</span> <span class="z-keyword z-operator z-rust">&amp;</span>[<span class="z-storage z-type z-rust">u32</span>; N]</span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> <span class="z-meta z-function z-return-type z-rust"><span class="z-punctuation z-separator z-rust">-&gt;</span> <span class="z-storage z-type z-rust">Self</span></span> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span></span></span></td></tr><tr><td>22</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        <span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> buf<span class="z-keyword z-operator z-assignment z-rust">=</span>  <span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-storage z-type z-rust">u32</span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>default<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">;</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-keyword z-operator z-arithmetic z-rust">*</span>N<span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></span></span></td></tr><tr><td>23</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>N<span class="z-keyword z-operator z-range z-rust">..</span><span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-keyword z-operator z-arithmetic z-rust">*</span>N<span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">copy_from_slice</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>arr</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></span></span></td></tr><tr><td>24</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        <span class="z-keyword z-control z-rust">for</span> i <span class="z-keyword z-operator z-rust">in</span> <span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-constant z-numeric z-integer z-decimal z-rust">1</span><span class="z-keyword z-operator z-range z-rust">..</span>N</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-accessor z-dot z-rust">.</span><span class="z-support z-function z-rust">rev</span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span> <span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span></span></span></span></td></tr><tr><td>25</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">            buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>i<span class="z-punctuation z-section z-group z-end z-rust">]</span></span> <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-type z-rust">u32</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>max<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-keyword z-operator z-arithmetic z-rust">*</span>i<span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-separator z-rust">,</span> buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-keyword z-operator z-arithmetic z-rust">*</span>i <span class="z-keyword z-operator z-arithmetic z-rust">+</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">1</span><span class="z-punctuation z-section z-group z-end z-rust">]</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></span></span></span></td></tr><tr><td>26</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">        </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
+</span></span></span></span></span></td></tr><tr><td>27</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">
+</span></span></span></span></span></td></tr><tr><td>28</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        SegTree <span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>buf</span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
+</span></span></span></span></span></td></tr><tr><td>29</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">    </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span></span></span></td></tr><tr><td>30</td><td><span class="z-source z-rust"><span class="z-meta z-impl z-rust"><span class="z-meta z-block z-rust">
+</span></span></span></td></tr></tbody></table></code></pre>
+<h2 id="querying-query">Querying <code>query</code><a class="zola-anchor" href="#querying-query" aria-label="Anchor link for: querying-query">§</a>
+</h2>
+<p>For querying, we start with $[l, l]$ and $[r, r]$ at the lowest level, then move up the tree, ensuring at all times that both of the ranges are subsets of the original query range, $[l, r]$.</p>
+<p>We start at $[l, l]$, then merge in rightward ranges moving up to eventually get to $[l, r]$. Similarly, we start at $[r, r]$ and then merge in leftward ranges moving up to eventually get to $[l, r]$.</p>
+<p>One observation that we can make is that determining whether a range is a "left child" or a "right child" is that all "left children" have odd indices, while all "right children" have even ones.</p>
+<blockquote>
+<p>A range, say, $[1, 2]$ will have two children: $[1, 1]$ and $[2, 2]$. Out of these, $[1, 1]$ will be the "left child" and $[2, 2]$ will be the right child. When we're at a range, say $[1, 1]$, we can use the index of said range to determine whether merging $[1, 1]$'s parent will extend our overall range leftward or rightward. In this case, the index of $[1, 1]$ will be odd, which means that merging in $[1, 2]$ will extend our range rightward.</p>
+</blockquote>
+<p>For example:</p>
+<p>The parent of $[l, l]$ may include $[l - 1, l]$ or $[l, l + 1]$, depending on whether $l$ is even or odd.
+We always want to move towards $[l, l + 1]$, since $l - 1$ is NOT in our range, but $l + 1$ <em>is</em>.</p>
+<p>In the case that $[l, l]$'s parent is $[l - 1, l]$, we move up to $[l + 1, l + 2]$ and merge $[l, l]$ in.</p>
+<p>Similarly, if $[r, r]$'s parent is $[r, r + 1]$, we move up to $[r - 2, r - 1]$ and merge $[r, r]$ in.</p>
+<blockquote>
+<p><small>Keep in mind that $[l, r] \equiv \lbrace l, l + 1, l + 2, ..., r \rbrace$ </small></p>
+</blockquote>
+
+
+<figure class="center size-medium"><!--Add proper accessibility to svgs: https://stackoverflow.com/a/4756461/10147642 - if you're reading this in DevTools, and have an idea of how to, feel free to write to me!-->
+	
+	<?xml version='1.0' encoding='UTF-8'?>
+<!-- This file was generated by dvisvgm 3.2.2 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'   viewBox='154.429651 -.00025 159.140599 134.304966'>
+<style type='text/css'>
+<![CDATA[@font-face{font-family:cmr10;src:url(data:application/x-font-ttf;base64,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) format('truetype');}
+text.f0 {font-family:cmr10;font-size:9.96264px}
+]]>
+</style>
+<g id='page1'>
+<path d='M154.628901 134.105466V114.2617H273.687V134.105466Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M273.687 134.105466V114.2617H293.527V134.105466Z' fill='var(--diagram-highlight)'/>
+<path d='M154.628901 134.105466H313.371M154.628901 114.2695H313.371M154.628901 134.105466V114.2617M174.4727 134.105466V114.2617M194.3164 134.105466V114.2617M214.1562 134.105466V114.2617M234 134.105466V114.2617M253.8437 134.105466V114.2617M273.687 134.105466V114.2617M293.527 134.105466V114.2617M313.363 134.105466V114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 7.431 -6.711)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 27.273 -6.711)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 47.116 -6.711)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 66.959 -6.711)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 86.801 -6.711)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 106.644 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 126.487 -6.711)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 146.329 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<path d='M183.2266 84.5C183.2266 79.6641 179.3086 75.7461 174.4727 75.7461C169.6367 75.7461 165.7187 79.6641 165.7187 84.5C165.7187 89.332 169.6367 93.2539 174.4727 93.2539C179.3086 93.2539 183.2266 89.332 183.2266 84.5Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M183.2266 84.5C183.2266 79.6641 179.3086 75.7461 174.4727 75.7461C169.6367 75.7461 165.7187 79.6641 165.7187 84.5C165.7187 89.332 169.6367 93.2539 174.4727 93.2539C179.3086 93.2539 183.2266 89.332 183.2266 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 17.352 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M171.6406 92.9922L164.55078 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M177.3047 92.9922L184.3945 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M222.9102 84.5C222.9102 79.6641 218.9922 75.7461 214.1562 75.7461C209.3242 75.7461 205.4062 79.6641 205.4062 84.5C205.4062 89.332 209.3242 93.2539 214.1562 93.2539C218.9922 93.2539 222.9102 89.332 222.9102 84.5Z' fill='var(--diagram-highlight)'/>
+<path d='M222.9102 84.5C222.9102 79.6641 218.9922 75.7461 214.1562 75.7461C209.3242 75.7461 205.4062 79.6641 205.4062 84.5C205.4062 89.332 209.3242 93.2539 214.1562 93.2539C218.9922 93.2539 222.9102 89.332 222.9102 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 57.037 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M211.3281 92.9922L204.2383 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M216.9883 92.9922L224.0781 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M262.598 84.5C262.598 79.6641 258.676 75.7461 253.8437 75.7461C249.0078 75.7461 245.0898 79.6641 245.0898 84.5C245.0898 89.332 249.0078 93.2539 253.8437 93.2539C258.676 93.2539 262.598 89.332 262.598 84.5Z' fill='var(--diagram-highlight)'/>
+<path d='M262.598 84.5C262.598 79.6641 258.676 75.7461 253.8437 75.7461C249.0078 75.7461 245.0898 79.6641 245.0898 84.5C245.0898 89.332 249.0078 93.2539 253.8437 93.2539C258.676 93.2539 262.598 89.332 262.598 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 96.723 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M251.0156 92.9922L243.9219 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M256.676 92.9922L263.766 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M302.281 84.5C302.281 79.6641 298.363 75.7461 293.527 75.7461C288.695 75.7461 284.777 79.6641 284.777 84.5C284.777 89.332 288.695 93.2539 293.527 93.2539C298.363 93.2539 302.281 89.332 302.281 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 136.408 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M290.699 92.9922L283.609 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M296.363 92.9922L303.449 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M168.4883 113.2695C168.4883 111.0977 166.7266 109.332 164.55078 109.332C162.375 109.332 160.61328 111.0977 160.61328 113.2695C160.61328 115.4453 162.375 117.2109 164.55078 117.2109C166.7266 117.2109 168.4883 115.4453 168.4883 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M168.4883 113.2695C168.4883 111.0977 166.7266 109.332 164.55078 109.332C162.375 109.332 160.61328 111.0977 160.61328 113.2695C160.61328 115.4453 162.375 117.2109 164.55078 117.2109C166.7266 117.2109 168.4883 115.4453 168.4883 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 93.8475 54.3683)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M188.332 113.2695C188.332 111.0977 186.5703 109.332 184.3945 109.332S180.457 111.0977 180.457 113.2695C180.457 115.4453 182.2187 117.2109 184.3945 117.2109S188.332 115.4453 188.332 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M188.332 113.2695C188.332 111.0977 186.5703 109.332 184.3945 109.332S180.457 111.0977 180.457 113.2695C180.457 115.4453 182.2187 117.2109 184.3945 117.2109S188.332 115.4453 188.332 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 113.6895 54.3683)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M208.9961 113.2695C208.9961 110.6445 206.8633 108.5117 204.2383 108.5117C201.6094 108.5117 199.4805 110.6445 199.4805 113.2695C199.4805 115.8984 201.6094 118.0273 204.2383 118.0273C206.8633 118.0273 208.9961 115.8984 208.9961 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M208.9961 113.2695C208.9961 110.6445 206.8633 108.5117 204.2383 108.5117C201.6094 108.5117 199.4805 110.6445 199.4805 113.2695C199.4805 115.8984 201.6094 118.0273 204.2383 118.0273C206.8633 118.0273 208.9961 115.8984 208.9961 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 132.4115 54.3683)'><tspan fill='var(--diagram-frontmatter)'>10</tspan></text>
+<path d='M228.8359 113.2695C228.8359 110.6445 226.707 108.5117 224.0781 108.5117C221.4531 108.5117 219.3203 110.6445 219.3203 113.2695C219.3203 115.8984 221.4531 118.0273 224.0781 118.0273C226.707 118.0273 228.8359 115.8984 228.8359 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M228.8359 113.2695C228.8359 110.6445 226.707 108.5117 224.0781 108.5117C221.4531 108.5117 219.3203 110.6445 219.3203 113.2695C219.3203 115.8984 221.4531 118.0273 224.0781 118.0273C226.707 118.0273 228.8359 115.8984 228.8359 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 152.2545 54.3683)'><tspan fill='var(--diagram-frontmatter)'>11</tspan></text>
+<path d='M248.6797 113.2695C248.6797 110.6445 246.5508 108.5117 243.9219 108.5117S239.1641 110.6445 239.1641 113.2695C239.1641 115.8984 241.293 118.0273 243.9219 118.0273S248.6797 115.8984 248.6797 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M248.6797 113.2695C248.6797 110.6445 246.5508 108.5117 243.9219 108.5117S239.1641 110.6445 239.1641 113.2695C239.1641 115.8984 241.293 118.0273 243.9219 118.0273S248.6797 115.8984 248.6797 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 172.0965 54.3683)'><tspan fill='var(--diagram-frontmatter)'>12</tspan></text>
+<path d='M268.523 113.2695C268.523 110.6445 266.395 108.5117 263.766 108.5117S259.008 110.6445 259.008 113.2695C259.008 115.8984 261.137 118.0273 263.766 118.0273S268.523 115.8984 268.523 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M268.523 113.2695C268.523 110.6445 266.395 108.5117 263.766 108.5117S259.008 110.6445 259.008 113.2695C259.008 115.8984 261.137 118.0273 263.766 118.0273S268.523 115.8984 268.523 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 191.9395 54.3683)'><tspan fill='var(--diagram-frontmatter)'>13</tspan></text>
+<path d='M288.367 113.2695C288.367 110.6445 286.234 108.5117 283.609 108.5117C280.98 108.5117 278.848 110.6445 278.848 113.2695C278.848 115.8984 280.98 118.0273 283.609 118.0273C286.234 118.0273 288.367 115.8984 288.367 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M288.367 113.2695C288.367 110.6445 286.234 108.5117 283.609 108.5117C280.98 108.5117 278.848 110.6445 278.848 113.2695C278.848 115.8984 280.98 118.0273 283.609 118.0273C286.234 118.0273 288.367 115.8984 288.367 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 211.7825 54.3683)'><tspan fill='var(--diagram-frontmatter)'>14</tspan></text>
+<path d='M308.207 113.2695C308.207 110.6445 306.078 108.5117 303.449 108.5117C300.824 108.5117 298.691 110.6445 298.691 113.2695C298.691 115.8984 300.824 118.0273 303.449 118.0273C306.078 118.0273 308.207 115.8984 308.207 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M308.207 113.2695C308.207 110.6445 306.078 108.5117 303.449 108.5117C300.824 108.5117 298.691 110.6445 298.691 113.2695C298.691 115.8984 300.824 118.0273 303.449 118.0273C306.078 118.0273 308.207 115.8984 308.207 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 231.6245 54.3683)'><tspan fill='var(--diagram-frontmatter)'>15</tspan></text>
+<path d='M204.8203 54.7344C204.8203 48.9336 200.1172 44.2305 194.3164 44.2305S183.8125 48.9336 183.8125 54.7344S188.5156 65.2383 194.3164 65.2383S204.8203 60.5352 204.8203 54.7344Z' fill='var(--diagram-highlight)'/>
+<path d='M204.8203 54.7344C204.8203 48.9336 200.1172 44.2305 194.3164 44.2305S183.8125 48.9336 183.8125 54.7344S188.5156 65.2383 194.3164 65.2383S204.8203 60.5352 204.8203 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 5.771 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M188.3555 63.6719L179.4375 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M200.2773 63.6719L209.1953 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M284.191 54.7344C284.191 48.9336 279.488 44.2305 273.687 44.2305C267.887 44.2305 263.184 48.9336 263.184 54.7344S267.887 65.2383 273.687 65.2383C279.488 65.2383 284.191 60.5352 284.191 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 85.141 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M267.73 63.6719L258.812 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M279.648 63.6719L288.566 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M165.8633 109.4609C162.39062 102.7266 164.668 96.1289 168.2344 92.4961' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M165.663666 92.152348C166.30819 92.605471 168.140213 92.40626 168.503498 92.218753C168.32381 92.585947 168.159754 94.417973 168.620679 95.054689' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.637559' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M179.4375 77.0508C177.5547 70 181.1211 64.6484 185.25 62.3633' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M182.887039 61.304686C183.375324 61.917959 185.187818 62.249997 185.590157 62.171871C185.312822 62.476552 184.629233 64.183585 184.894849 64.929678' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.637582' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M278.762 113.2695C275.719 107.793 271.66 107.793 269.16 109.8359' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M271.675797 110.453094C271.085951 109.933569 269.242195 109.93357 268.859377 110.078092C269.078127 109.734344 269.445315 107.929646 269.050787 107.246065' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.637561' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M262.187 108.6875C265.742 102.1836 263.57 95.8945 260.094 92.4844' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M259.753655 95.050763C260.206777 94.406243 260.003656 92.578109 259.816161 92.210935C260.187253 92.390606 262.019274 92.558588 262.656006 92.093743' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.637565' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M244.8945 84.5C238.3594 79.0195 229.6445 79.0195 223.7734 81.2578' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M225.961253 82.640584C225.566716 81.960888 223.820626 81.378857 223.410473 81.394486C223.72688 81.136667 224.644837 79.539015 224.488591 78.769485' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.637579' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M209.1953 77.0508C211.0781 69.9961 207.5117 64.6484 203.3828 62.3633' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M203.738267 64.925748C204.0039 64.18356 203.320304 62.476533 203.042959 62.17184C203.445311 62.249969 205.257808 61.917933 205.746084 61.300758' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.637587' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M178.4102 75.5703C178.4102 73.3945 176.6484 71.6328 174.4727 71.6328C172.2969 71.6328 170.5352 73.3945 170.5352 75.5703S172.2969 79.5078 174.4727 79.5078C176.6484 79.5078 178.4102 77.7461 178.4102 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M178.4102 75.5703C178.4102 73.3945 176.6484 71.6328 174.4727 71.6328C172.2969 71.6328 170.5352 73.3945 170.5352 75.5703S172.2969 79.5078 174.4727 79.5078C176.6484 79.5078 178.4102 77.7461 178.4102 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 103.7685 16.6671)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M218.0977 75.5703C218.0977 73.3945 216.332 71.6328 214.1562 71.6328C211.9844 71.6328 210.2187 73.3945 210.2187 75.5703S211.9844 79.5078 214.1562 79.5078C216.332 79.5078 218.0977 77.7461 218.0977 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M218.0977 75.5703C218.0977 73.3945 216.332 71.6328 214.1562 71.6328C211.9844 71.6328 210.2187 73.3945 210.2187 75.5703S211.9844 79.5078 214.1562 79.5078C216.332 79.5078 218.0977 77.7461 218.0977 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 143.4535 16.6671)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M257.781 75.5703C257.781 73.3945 256.02 71.6328 253.8437 71.6328C251.668 71.6328 249.9062 73.3945 249.9062 75.5703S251.668 79.5078 253.8437 79.5078C256.02 79.5078 257.781 77.7461 257.781 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M257.781 75.5703C257.781 73.3945 256.02 71.6328 253.8437 71.6328C251.668 71.6328 249.9062 73.3945 249.9062 75.5703S251.668 79.5078 253.8437 79.5078C256.02 79.5078 257.781 77.7461 257.781 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 183.1395 16.6671)'><tspan fill='var(--diagram-frontmatter)'>6</tspan></text>
+<path d='M297.469 75.5703C297.469 73.3945 295.703 71.6328 293.527 71.6328C291.352 71.6328 289.59 73.3945 289.59 75.5703S291.352 79.5078 293.527 79.5078C295.703 79.5078 297.469 77.7461 297.469 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M297.469 75.5703C297.469 73.3945 295.703 71.6328 293.527 71.6328C291.352 71.6328 289.59 73.3945 289.59 75.5703S291.352 79.5078 293.527 79.5078C295.703 79.5078 297.469 77.7461 297.469 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 222.8245 16.6671)'><tspan fill='var(--diagram-frontmatter)'>7</tspan></text>
+<path d='M244.9414 15.051C244.9414 9.008 240.043 4.109 234 4.109S223.0586 9.008 223.0586 15.051S227.957 25.992 234 25.992S244.9414 21.094 244.9414 15.051Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.25 0 0 1.25 37.5995 -148.5698)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M226.0898 22.961L201.9141 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M241.9141 22.961L266.094 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<path d='M198.2539 43.8203C198.2539 41.6445 196.4922 39.8828 194.3164 39.8828S190.375 41.6445 190.375 43.8203S192.1406 47.7617 194.3164 47.7617S198.2539 45.9961 198.2539 43.8203Z' fill='var(--diagram-background)'/>
+<path d='M198.2539 43.8203C198.2539 41.6445 196.4922 39.8828 194.3164 39.8828S190.375 41.6445 190.375 43.8203S192.1406 47.7617 194.3164 47.7617S198.2539 45.9961 198.2539 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 123.6115 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M277.625 43.8203C277.625 41.6445 275.863 39.8828 273.687 39.8828C271.512 39.8828 269.746 41.6445 269.746 43.8203S271.512 47.7617 273.687 47.7617C275.863 47.7617 277.625 45.9961 277.625 43.8203Z' fill='var(--diagram-background)'/>
+<path d='M277.625 43.8203C277.625 41.6445 275.863 39.8828 273.687 39.8828C271.512 39.8828 269.746 41.6445 269.746 43.8203S271.512 47.7617 273.687 47.7617C275.863 47.7617 277.625 45.9961 277.625 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 202.9815 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<path d='M237.9414 4.137C237.9414 1.961 236.1758 .199 234 .199S230.0625 1.961 230.0625 4.137C230.0625 6.312 231.8242 8.074 234 8.074S237.9414 6.312 237.9414 4.137Z' fill='var(--diagram-background)'/>
+<path d='M237.9414 4.137C237.9414 1.961 236.1758 .199 234 .199S230.0625 1.961 230.0625 4.137C230.0625 6.312 231.8242 8.074 234 8.074S237.9414 6.312 237.9414 4.137Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 163.2965 -54.76671)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+</g>
+</svg>
+
+	
+		<figcaption  style="font-style: italic;">Querying $[1, 7]$</figcaption>
+	
+
+</figure>
+
+	<small><span class="codeblock-name"><a href = "https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/code/segtree-two-power/src/max_segtree.rs">code&#x2F;segtree-two-power&#x2F;src&#x2F;max_segtree.rs</a></span></small>
+<pre data-linenos data-lang="rust" class="language-rust z-code"><code class="language-rust" data-lang="rust"><table><tbody><tr><td>31</td><td><span class="z-source z-rust">    <span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">query</span></span> <span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span><span class="z-keyword z-operator z-rust">&amp;</span><span class="z-variable z-parameter z-rust">self</span>, <span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-variable z-parameter z-rust">mut</span> <span class="z-variable z-parameter z-rust">l</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-variable z-parameter z-rust">mut</span> <span class="z-variable z-parameter z-rust">r</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-separator z-rust">:</span> <span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span></span><span class="z-meta z-group z-rust"><span class="z-storage z-type z-rust">usize</span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-storage z-type z-rust">usize</span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> <span class="z-meta z-function z-return-type z-rust"><span class="z-punctuation z-separator z-rust">-&gt;</span> <span class="z-storage z-type z-rust">u32</span></span> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span></td></tr><tr><td>32</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        l <span class="z-keyword z-operator z-assignment z-rust">+=</span> N <span class="z-keyword z-operator z-arithmetic z-rust">-</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">1</span><span class="z-punctuation z-terminator z-rust">;</span> r <span class="z-keyword z-operator z-assignment z-rust">+=</span> N <span class="z-keyword z-operator z-arithmetic z-rust">-</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">1</span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></td></tr><tr><td>33</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        <span class="z-storage z-type z-rust">let</span> <span class="z-storage z-modifier z-rust">mut</span> ans <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-variable z-language z-rust">self</span><span class="z-punctuation z-accessor z-dot z-rust">.</span>buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>l<span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></td></tr><tr><td>34</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        <span class="z-keyword z-control z-rust">while</span> l <span class="z-keyword z-operator z-comparison z-rust">&lt;=</span> r <span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span></span></td></tr><tr><td>35</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">            <span class="z-keyword z-control z-rust">if</span> l <span class="z-keyword z-operator z-arithmetic z-rust">%</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">2</span> <span class="z-keyword z-operator z-comparison z-rust">==</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">1</span> <span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span></span></span></td></tr><tr><td>36</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">                ans <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-type z-rust">u32</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>max<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>ans<span class="z-punctuation z-separator z-rust">,</span> <span class="z-variable z-language z-rust">self</span><span class="z-punctuation z-accessor z-dot z-rust">.</span>buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>l<span class="z-punctuation z-section z-group z-end z-rust">]</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span> l <span class="z-keyword z-operator z-assignment z-rust">+=</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">1</span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></span></span></td></tr><tr><td>37</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">            </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
+</span></span></span></span></td></tr><tr><td>38</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">            <span class="z-keyword z-control z-rust">if</span> r <span class="z-keyword z-operator z-arithmetic z-rust">%</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">2</span> <span class="z-keyword z-operator z-comparison z-rust">==</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">0</span> <span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span></span></span></td></tr><tr><td>39</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">                ans <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-type z-rust">u32</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>max<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span>ans<span class="z-punctuation z-separator z-rust">,</span> <span class="z-variable z-language z-rust">self</span><span class="z-punctuation z-accessor z-dot z-rust">.</span>buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>r<span class="z-punctuation z-section z-group z-end z-rust">]</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span> r <span class="z-keyword z-operator z-assignment z-rust">-=</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">1</span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></span></span></td></tr><tr><td>40</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">            </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
+</span></span></span></span></td></tr><tr><td>41</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">            l <span class="z-keyword z-operator z-assignment z-rust">/=</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-punctuation z-terminator z-rust">;</span> r <span class="z-keyword z-operator z-assignment z-rust">/=</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></span></td></tr><tr><td>42</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">        </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
+</span></span></span></td></tr><tr><td>43</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        ans
+</span></span></span></td></tr><tr><td>44</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">    </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span></td></tr></tbody></table></code></pre>
+<h2 id="updating-update">Updating <code>update</code><a class="zola-anchor" href="#updating-update" aria-label="Anchor link for: updating-update">§</a>
+</h2>
+<p>Updating is straightforward - we start at $[i, i]$, then divide the index by half to move up a level and update <em>that</em> range. Repeat until all ranges which include $i$ have been updated.</p>
+
+
+<figure class="center size-medium"><!--Add proper accessibility to svgs: https://stackoverflow.com/a/4756461/10147642 - if you're reading this in DevTools, and have an idea of how to, feel free to write to me!-->
+	
+	<?xml version='1.0' encoding='UTF-8'?>
+<!-- This file was generated by dvisvgm 3.2.2 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'   viewBox='154.429651 -.00025 159.140599 134.304966'>
+<style type='text/css'>
+<![CDATA[@font-face{font-family:cmr10;src:url(data:application/x-font-ttf;base64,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) format('truetype');}
+text.f0 {font-family:cmr10;font-size:9.96264px}
+]]>
+</style>
+<g id='page1'>
+<path d='M194.3164 134.105466V114.2617H214.1562V134.105466Z' fill='var(--diagram-highlight)'/>
+<path d='M154.628901 134.105466H313.371M154.628901 114.2695H313.371M154.628901 134.105466V114.2617M174.4727 134.105466V114.2617M194.3164 134.105466V114.2617M214.1562 134.105466V114.2617M234 134.105466V114.2617M253.8437 134.105466V114.2617M273.687 134.105466V114.2617M293.527 134.105466V114.2617M313.363 134.105466V114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 7.431 -6.711)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 27.273 -6.711)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 47.116 -6.711)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 66.959 -6.711)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 86.801 -6.711)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 106.644 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 126.487 -6.711)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 146.329 -6.711)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+<path d='M183.2266 84.5C183.2266 79.6641 179.3086 75.7461 174.4727 75.7461C169.6367 75.7461 165.7187 79.6641 165.7187 84.5C165.7187 89.332 169.6367 93.2539 174.4727 93.2539C179.3086 93.2539 183.2266 89.332 183.2266 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 17.352 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M171.6406 92.9922L164.55078 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M177.3047 92.9922L184.3945 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M222.9102 84.5C222.9102 79.6641 218.9922 75.7461 214.1562 75.7461C209.3242 75.7461 205.4062 79.6641 205.4062 84.5C205.4062 89.332 209.3242 93.2539 214.1562 93.2539C218.9922 93.2539 222.9102 89.332 222.9102 84.5Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M222.9102 84.5C222.9102 79.6641 218.9922 75.7461 214.1562 75.7461C209.3242 75.7461 205.4062 79.6641 205.4062 84.5C205.4062 89.332 209.3242 93.2539 214.1562 93.2539C218.9922 93.2539 222.9102 89.332 222.9102 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 57.037 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M211.3281 92.9922L204.2383 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M216.9883 92.9922L224.0781 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M262.598 84.5C262.598 79.6641 258.676 75.7461 253.8437 75.7461C249.0078 75.7461 245.0898 79.6641 245.0898 84.5C245.0898 89.332 249.0078 93.2539 253.8437 93.2539C258.676 93.2539 262.598 89.332 262.598 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 96.723 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M251.0156 92.9922L243.9219 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M256.676 92.9922L263.766 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M302.281 84.5C302.281 79.6641 298.363 75.7461 293.527 75.7461C288.695 75.7461 284.777 79.6641 284.777 84.5C284.777 89.332 288.695 93.2539 293.527 93.2539C298.363 93.2539 302.281 89.332 302.281 84.5Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1 0 0 1 136.408 -46.3965)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M290.699 92.9922L283.609 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M296.363 92.9922L303.449 114.2617' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M168.4883 113.2695C168.4883 111.0977 166.7266 109.332 164.55078 109.332C162.375 109.332 160.61328 111.0977 160.61328 113.2695C160.61328 115.4453 162.375 117.2109 164.55078 117.2109C166.7266 117.2109 168.4883 115.4453 168.4883 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M168.4883 113.2695C168.4883 111.0977 166.7266 109.332 164.55078 109.332C162.375 109.332 160.61328 111.0977 160.61328 113.2695C160.61328 115.4453 162.375 117.2109 164.55078 117.2109C166.7266 117.2109 168.4883 115.4453 168.4883 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 93.8475 54.3683)'><tspan fill='var(--diagram-frontmatter)'>8</tspan></text>
+<path d='M188.332 113.2695C188.332 111.0977 186.5703 109.332 184.3945 109.332S180.457 111.0977 180.457 113.2695C180.457 115.4453 182.2187 117.2109 184.3945 117.2109S188.332 115.4453 188.332 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M188.332 113.2695C188.332 111.0977 186.5703 109.332 184.3945 109.332S180.457 111.0977 180.457 113.2695C180.457 115.4453 182.2187 117.2109 184.3945 117.2109S188.332 115.4453 188.332 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 113.6895 54.3683)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M208.9961 113.2695C208.9961 110.6445 206.8633 108.5117 204.2383 108.5117C201.6094 108.5117 199.4805 110.6445 199.4805 113.2695C199.4805 115.8984 201.6094 118.0273 204.2383 118.0273C206.8633 118.0273 208.9961 115.8984 208.9961 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M208.9961 113.2695C208.9961 110.6445 206.8633 108.5117 204.2383 108.5117C201.6094 108.5117 199.4805 110.6445 199.4805 113.2695C199.4805 115.8984 201.6094 118.0273 204.2383 118.0273C206.8633 118.0273 208.9961 115.8984 208.9961 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 132.4115 54.3683)'><tspan fill='var(--diagram-frontmatter)'>10</tspan></text>
+<path d='M228.8359 113.2695C228.8359 110.6445 226.707 108.5117 224.0781 108.5117C221.4531 108.5117 219.3203 110.6445 219.3203 113.2695C219.3203 115.8984 221.4531 118.0273 224.0781 118.0273C226.707 118.0273 228.8359 115.8984 228.8359 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M228.8359 113.2695C228.8359 110.6445 226.707 108.5117 224.0781 108.5117C221.4531 108.5117 219.3203 110.6445 219.3203 113.2695C219.3203 115.8984 221.4531 118.0273 224.0781 118.0273C226.707 118.0273 228.8359 115.8984 228.8359 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 152.2545 54.3683)'><tspan fill='var(--diagram-frontmatter)'>11</tspan></text>
+<path d='M248.6797 113.2695C248.6797 110.6445 246.5508 108.5117 243.9219 108.5117S239.1641 110.6445 239.1641 113.2695C239.1641 115.8984 241.293 118.0273 243.9219 118.0273S248.6797 115.8984 248.6797 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M248.6797 113.2695C248.6797 110.6445 246.5508 108.5117 243.9219 108.5117S239.1641 110.6445 239.1641 113.2695C239.1641 115.8984 241.293 118.0273 243.9219 118.0273S248.6797 115.8984 248.6797 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 172.0965 54.3683)'><tspan fill='var(--diagram-frontmatter)'>12</tspan></text>
+<path d='M268.523 113.2695C268.523 110.6445 266.395 108.5117 263.766 108.5117S259.008 110.6445 259.008 113.2695C259.008 115.8984 261.137 118.0273 263.766 118.0273S268.523 115.8984 268.523 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M268.523 113.2695C268.523 110.6445 266.395 108.5117 263.766 108.5117S259.008 110.6445 259.008 113.2695C259.008 115.8984 261.137 118.0273 263.766 118.0273S268.523 115.8984 268.523 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 191.9395 54.3683)'><tspan fill='var(--diagram-frontmatter)'>13</tspan></text>
+<path d='M288.367 113.2695C288.367 110.6445 286.234 108.5117 283.609 108.5117C280.98 108.5117 278.848 110.6445 278.848 113.2695C278.848 115.8984 280.98 118.0273 283.609 118.0273C286.234 118.0273 288.367 115.8984 288.367 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M288.367 113.2695C288.367 110.6445 286.234 108.5117 283.609 108.5117C280.98 108.5117 278.848 110.6445 278.848 113.2695C278.848 115.8984 280.98 118.0273 283.609 118.0273C286.234 118.0273 288.367 115.8984 288.367 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 211.7825 54.3683)'><tspan fill='var(--diagram-frontmatter)'>14</tspan></text>
+<path d='M308.207 113.2695C308.207 110.6445 306.078 108.5117 303.449 108.5117C300.824 108.5117 298.691 110.6445 298.691 113.2695C298.691 115.8984 300.824 118.0273 303.449 118.0273C306.078 118.0273 308.207 115.8984 308.207 113.2695Z' fill='var(--diagram-background)'/>
+<path d='M308.207 113.2695C308.207 110.6445 306.078 108.5117 303.449 108.5117C300.824 108.5117 298.691 110.6445 298.691 113.2695C298.691 115.8984 300.824 118.0273 303.449 118.0273C306.078 118.0273 308.207 115.8984 308.207 113.2695Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 231.6245 54.3683)'><tspan fill='var(--diagram-frontmatter)'>15</tspan></text>
+<path d='M204.8203 54.7344C204.8203 48.9336 200.1172 44.2305 194.3164 44.2305S183.8125 48.9336 183.8125 54.7344S188.5156 65.2383 194.3164 65.2383S204.8203 60.5352 204.8203 54.7344Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M204.8203 54.7344C204.8203 48.9336 200.1172 44.2305 194.3164 44.2305S183.8125 48.9336 183.8125 54.7344S188.5156 65.2383 194.3164 65.2383S204.8203 60.5352 204.8203 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 5.771 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M188.3555 63.6719L179.4375 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M200.2773 63.6719L209.1953 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M284.191 54.7344C284.191 48.9336 279.488 44.2305 273.687 44.2305C267.887 44.2305 263.184 48.9336 263.184 54.7344S267.887 65.2383 273.687 65.2383C279.488 65.2383 284.191 60.5352 284.191 54.7344Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.2 0 0 1.2 85.141 -102.3397)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M267.73 63.6719L258.812 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M279.648 63.6719L288.566 77.0508' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M178.4102 75.5703C178.4102 73.3945 176.6484 71.6328 174.4727 71.6328C172.2969 71.6328 170.5352 73.3945 170.5352 75.5703S172.2969 79.5078 174.4727 79.5078C176.6484 79.5078 178.4102 77.7461 178.4102 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M178.4102 75.5703C178.4102 73.3945 176.6484 71.6328 174.4727 71.6328C172.2969 71.6328 170.5352 73.3945 170.5352 75.5703S172.2969 79.5078 174.4727 79.5078C176.6484 79.5078 178.4102 77.7461 178.4102 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 103.7685 16.6671)'><tspan fill='var(--diagram-frontmatter)'>4</tspan></text>
+<path d='M218.0977 75.5703C218.0977 73.3945 216.332 71.6328 214.1562 71.6328C211.9844 71.6328 210.2187 73.3945 210.2187 75.5703S211.9844 79.5078 214.1562 79.5078C216.332 79.5078 218.0977 77.7461 218.0977 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M218.0977 75.5703C218.0977 73.3945 216.332 71.6328 214.1562 71.6328C211.9844 71.6328 210.2187 73.3945 210.2187 75.5703S211.9844 79.5078 214.1562 79.5078C216.332 79.5078 218.0977 77.7461 218.0977 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 143.4535 16.6671)'><tspan fill='var(--diagram-frontmatter)'>5</tspan></text>
+<path d='M257.781 75.5703C257.781 73.3945 256.02 71.6328 253.8437 71.6328C251.668 71.6328 249.9062 73.3945 249.9062 75.5703S251.668 79.5078 253.8437 79.5078C256.02 79.5078 257.781 77.7461 257.781 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M257.781 75.5703C257.781 73.3945 256.02 71.6328 253.8437 71.6328C251.668 71.6328 249.9062 73.3945 249.9062 75.5703S251.668 79.5078 253.8437 79.5078C256.02 79.5078 257.781 77.7461 257.781 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 183.1395 16.6671)'><tspan fill='var(--diagram-frontmatter)'>6</tspan></text>
+<path d='M297.469 75.5703C297.469 73.3945 295.703 71.6328 293.527 71.6328C291.352 71.6328 289.59 73.3945 289.59 75.5703S291.352 79.5078 293.527 79.5078C295.703 79.5078 297.469 77.7461 297.469 75.5703Z' fill='var(--diagram-background)'/>
+<path d='M297.469 75.5703C297.469 73.3945 295.703 71.6328 293.527 71.6328C291.352 71.6328 289.59 73.3945 289.59 75.5703S291.352 79.5078 293.527 79.5078C295.703 79.5078 297.469 77.7461 297.469 75.5703Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 222.8245 16.6671)'><tspan fill='var(--diagram-frontmatter)'>7</tspan></text>
+<path d='M244.9414 15.051C244.9414 9.008 240.043 4.109 234 4.109S223.0586 9.008 223.0586 15.051S227.957 25.992 234 25.992S244.9414 21.094 244.9414 15.051Z' fill='var(--diagram-secondary-highlight)'/>
+<path d='M244.9414 15.051C244.9414 9.008 240.043 4.109 234 4.109S223.0586 9.008 223.0586 15.051S227.957 25.992 234 25.992S244.9414 21.094 244.9414 15.051Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(1.25 0 0 1.25 37.5995 -148.5698)'><tspan fill='var(--diagram-frontmatter)'>9</tspan></text>
+<path d='M226.0898 22.961L201.9141 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M241.9141 22.961L266.094 47.1367' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.79701' stroke-miterlimit='10'/>
+<path d='M198.2539 43.8203C198.2539 41.6445 196.4922 39.8828 194.3164 39.8828S190.375 41.6445 190.375 43.8203S192.1406 47.7617 194.3164 47.7617S198.2539 45.9961 198.2539 43.8203Z' fill='var(--diagram-background)'/>
+<path d='M198.2539 43.8203C198.2539 41.6445 196.4922 39.8828 194.3164 39.8828S190.375 41.6445 190.375 43.8203S192.1406 47.7617 194.3164 47.7617S198.2539 45.9961 198.2539 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 123.6115 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>2</tspan></text>
+<path d='M277.625 43.8203C277.625 41.6445 275.863 39.8828 273.687 39.8828C271.512 39.8828 269.746 41.6445 269.746 43.8203S271.512 47.7617 273.687 47.7617C275.863 47.7617 277.625 45.9961 277.625 43.8203Z' fill='var(--diagram-background)'/>
+<path d='M277.625 43.8203C277.625 41.6445 275.863 39.8828 273.687 39.8828C271.512 39.8828 269.746 41.6445 269.746 43.8203S271.512 47.7617 273.687 47.7617C275.863 47.7617 277.625 45.9961 277.625 43.8203Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 202.9815 -15.0814)'><tspan fill='var(--diagram-frontmatter)'>3</tspan></text>
+<path d='M237.9414 4.137C237.9414 1.961 236.1758 .199 234 .199S230.0625 1.961 230.0625 4.137C230.0625 6.312 231.8242 8.074 234 8.074S237.9414 6.312 237.9414 4.137Z' fill='var(--diagram-background)'/>
+<path d='M237.9414 4.137C237.9414 1.961 236.1758 .199 234 .199S230.0625 1.961 230.0625 4.137C230.0625 6.312 231.8242 8.074 234 8.074S237.9414 6.312 237.9414 4.137Z' stroke='var(--diagram-frontmatter)' fill='none' stroke-width='.3985' stroke-miterlimit='10'/>
+<text class='f0' x='154.630311' y='134.10602' transform='matrix(.45 0 0 .45 163.2965 -54.76671)'><tspan fill='var(--diagram-frontmatter)'>1</tspan></text>
+</g>
+</svg>
+
+	
+		<figcaption  style="font-style: italic;">Setting $[3] = 9$</figcaption>
+	
+
+</figure>
+
+	<small><span class="codeblock-name"><a href = "https://cart.moe/2026/blog.vashishtha.in/competitive-programming/dsa-explanations/basic-segment-tree/code/segtree-two-power/src/max_segtree.rs">code&#x2F;segtree-two-power&#x2F;src&#x2F;max_segtree.rs</a></span></small>
+<pre data-linenos data-lang="rust" class="language-rust z-code"><code class="language-rust" data-lang="rust"><table><tbody><tr><td>46</td><td><span class="z-source z-rust">    <span class="z-meta z-function z-rust"><span class="z-meta z-function z-rust"><span class="z-storage z-modifier z-rust">pub</span> <span class="z-storage z-type z-function z-rust">fn</span> </span><span class="z-entity z-name z-function z-rust">update</span></span> <span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-begin z-rust">(</span><span class="z-keyword z-operator z-rust">&amp;</span><span class="z-storage z-modifier z-rust">mut</span> <span class="z-variable z-parameter z-rust">self</span>, <span class="z-variable z-parameter z-rust">val</span><span class="z-punctuation z-separator z-rust">:</span> <span class="z-storage z-type z-rust">u32</span>, <span class="z-storage z-modifier z-rust">mut</span> <span class="z-variable z-parameter z-rust">idx</span><span class="z-punctuation z-separator z-rust">:</span> <span class="z-storage z-type z-rust">usize</span></span><span class="z-meta z-function z-rust"><span class="z-meta z-function z-parameters z-rust"><span class="z-punctuation z-section z-parameters z-end z-rust">)</span></span></span></span><span class="z-meta z-function z-rust"> </span><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span></td></tr><tr><td>47</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        idx <span class="z-keyword z-operator z-assignment z-rust">+=</span> N <span class="z-keyword z-operator z-arithmetic z-rust">-</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">1</span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></td></tr><tr><td>48</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        <span class="z-variable z-language z-rust">self</span><span class="z-punctuation z-accessor z-dot z-rust">.</span>buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>idx<span class="z-punctuation z-section z-group z-end z-rust">]</span></span> <span class="z-keyword z-operator z-assignment z-rust">=</span> val<span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></td></tr><tr><td>49</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        idx <span class="z-keyword z-operator z-assignment z-rust">/=</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></td></tr><tr><td>50</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">
+</span></span></span></td></tr><tr><td>51</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">        <span class="z-keyword z-control z-rust">while</span> idx <span class="z-keyword z-operator z-comparison z-rust">!=</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">0</span> <span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-begin z-rust">{</span>
+</span></span></span></span></td></tr><tr><td>52</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">            <span class="z-variable z-language z-rust">self</span><span class="z-punctuation z-accessor z-dot z-rust">.</span>buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span>idx<span class="z-punctuation z-section z-group z-end z-rust">]</span></span> <span class="z-keyword z-operator z-assignment z-rust">=</span> <span class="z-meta z-generic z-rust"><span class="z-punctuation z-definition z-generic z-begin z-rust">&lt;</span><span class="z-storage z-type z-rust">u32</span><span class="z-punctuation z-definition z-generic z-end z-rust">&gt;</span></span><span class="z-meta z-path z-rust"><span class="z-punctuation z-accessor z-rust">::</span></span>max<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">(</span><span class="z-variable z-language z-rust">self</span><span class="z-punctuation z-accessor z-dot z-rust">.</span>buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-keyword z-operator z-arithmetic z-rust">*</span>idx<span class="z-punctuation z-section z-group z-end z-rust">]</span></span><span class="z-punctuation z-separator z-rust">,</span> <span class="z-variable z-language z-rust">self</span><span class="z-punctuation z-accessor z-dot z-rust">.</span>buf<span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-begin z-rust">[</span><span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-keyword z-operator z-arithmetic z-rust">*</span>idx <span class="z-keyword z-operator z-arithmetic z-rust">+</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">1</span><span class="z-punctuation z-section z-group z-end z-rust">]</span></span></span><span class="z-meta z-group z-rust"><span class="z-punctuation z-section z-group z-end z-rust">)</span></span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></span></td></tr><tr><td>53</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">            idx <span class="z-keyword z-operator z-assignment z-rust">/=</span> <span class="z-constant z-numeric z-integer z-decimal z-rust">2</span><span class="z-punctuation z-terminator z-rust">;</span>
+</span></span></span></span></td></tr><tr><td>54</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust"><span class="z-meta z-block z-rust">        </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span>
+</span></span></span></td></tr><tr><td>55</td><td><span class="z-source z-rust"><span class="z-meta z-function z-rust"><span class="z-meta z-block z-rust">    </span><span class="z-meta z-block z-rust"><span class="z-punctuation z-section z-block z-end z-rust">}</span></span></span>
+</span></td></tr></tbody></table></code></pre>
+<!--
+## Segment Tree with a general amount of elements
+
+The ideas above can also be applied to a Segment Tree with a general amount of elements: we can halve _ranges_. We know that all ranges can be constructed halved ranges (as they include $[i, i]$ - in the worst case we can simply use that).
+
+We break $[l, r]$ into $\left[{1, \left\lfloor\cfrac{l + r}{2}\right\rfloor}\right]$ and $\left[\left\lfloor\cfrac{l + r}{2}\right\rfloor + 1, N\right]$ while $l \ne r$. (It is apparent that the formula _always_ breaks consecutive ranges into two single-element ranges, which is where we stop splitting)
+-->
+<h1 id="segment-tree-with-a-general-amount-of-elements">Segment Tree with a general amount of elements<a class="zola-anchor" href="#segment-tree-with-a-general-amount-of-elements" aria-label="Anchor link for: segment-tree-with-a-general-amount-of-elements">§</a>
+</h1>
+<p>The ideas explored above can also be applied to arrays of any size with only slight changes. However, that is a topic for another day.</p>
+
+
+        <br>
+        
+
+        
+            <hr>
+            This is a standing invitation: if you want to talk software (or hardware), <a href="mailto:sendtokartavya@gmail.com">I want to talk to you</a>.
+        
+    </article>
+
+    
+    
+
+    
+    </div>
+    <div class="pagination">
+        <div class="pagination__buttons">
+            </div>
+    </div>
+<footer class="footer">
+                    <div class="footer__inner"><div class="copyright copyright--user">© Kartavya Vashishtha | Powered by Zola</div>
+    <script type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/js/main.js"></script>
+</div>
+                    
+   <div class="extended_footer"><a href="https://cart.moe/2026/blog.vashishtha.in/atom.xml" style="text-decoration:none" title="RSS Feed"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;rss.40ed9625ee4eb686.png" style="display:inline" alt="RSS Badge" />
+      </a><a href="https:&#x2F;&#x2F;github.com&#x2F;kartva" style="text-decoration:none" title="Kartavya Vashishtha's Github"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;github.4629bccc323512aa.png" style="display:inline" alt="Github Profile Badge" />
+      </a><a href="mailto:sendtokartavya@gmail.com" style="text-decoration:none" title="Kartavya Vashishtha's Email"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;mail.55ad3d033812bdc6.png" style="display:inline" alt="Email Badge" />
+      </a></div>
+
+                </footer></div>
+    </body>
+</html>

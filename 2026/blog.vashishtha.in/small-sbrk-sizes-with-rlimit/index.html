@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <title>Investigating a possible Linux bug: small-sized sbrk calls unexpectedly succeed despite low RLIMIT_AS - Kartavya Vashishtha</title>
+    
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"><meta name="description" content="Broadly interested in programming languages and systems programming. Investigating a possible Linux bug: small-sized sbrk calls unexpectedly succeed despite low RLIMIT_AS `sbrk`&#x2F;`brk` are commands to increase the heap. `setrlimit` is a syscall that can set limits on resources per process, one of which is address space size."/><meta name="keywords" content="development, C, linux" />
+    <meta property="og:title" content="kart&#x27;s blog -&nbsp;Investigating a possible Linux bug: small-sized sbrk calls unexpectedly succeed despite low RLIMIT_AS" />
+    <meta property="og:type" content="website"/><meta property="og:url" content="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;small-sbrk-sizes-with-rlimit&#x2F;"/><meta property="og:description" content="`sbrk`&#x2F;`brk` are commands to increase the heap. `setrlimit` is a syscall that can set limits on resources per process, one of which is address space size."/><meta property="og:image" content="https://cart.moe/2026/blog.vashishtha.in/tree_picture.jpg"/>
+
+    <script data-goatcounter="https://desmondwillowbrookblog.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/style.css?h=0a1287b8f71256c557ee">
+    <link rel="stylesheet" href="https://cart.moe/2026/blog.vashishtha.in/color/blue.css?h=b02d83eb41625d671558">
+<link rel="shortcut icon" href="https://cart.moe/2026/blog.vashishtha.in/favicon.ico" type="image/x-icon" /><link rel="alternate" type="application/atom+xml" title="kart&#x27;s blog RSS" href="https://cart.moe/2026/blog.vashishtha.in/atom.xml"></head>
+    <body>
+        <div class="container center">
+<header class="header">
+    <div class="header__inner">
+        <div class="header__logo">
+            <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in">
+    <div class="logo">
+        kartva
+    </div>
+</a>
+        </div>
+        <div class="menu-trigger">menu</div>
+    </div>
+    
+    <nav class="menu">
+        <ul class="menu__inner menu__inner--desktop">
+            
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li></ul>
+
+        <ul class="menu__inner menu__inner--mobile">
+            
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/about
+    
+">about</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/categories
+    
+">categories</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/tags
+    
+">tags</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/contact
+    
+">contact</a>
+        </li>
+        <li>
+            <a href="
+    
+        https://cart.moe/2026/blog.vashishtha.in/open-source-licenses
+    
+">open source licenses</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com
+    
+">purdue hackers webring</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;previous?host=blog.vashishtha.in
+    
+">← purdue hackers webring previous</a>
+        </li>
+        <li>
+            <a href="
+    
+        https:&#x2F;&#x2F;ring.purduehackers.com&#x2F;next?host=blog.vashishtha.in
+    
+">purdue hackers webring next →</a>
+        </li>
+        </ul>
+    </nav>
+
+    </header>
+<div class="content"><article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;small-sbrk-sizes-with-rlimit&#x2F;">Investigating a possible Linux bug: small-sized sbrk calls unexpectedly succeed despite low RLIMIT_AS</a>
+            </h1>
+            
+    <div class="post-meta">
+        <span class="post-date">2024.09.04
+                </span>
+
+        <span class="post-author"></span>
+
+        
+
+    
+    </div>
+
+<div class="toc" id="nav-container">
+	<!-- <p class="toc-head">Table of Contents</p> -->
+	
+		<div id="nav-content" >
+		<ul>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#background">Background</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#introduction">Introduction</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#analysis">Analysis</a>
+				
+					<ul>
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#analyzing-the-test-success">Analyzing the test success</a>
+							</li>
+							
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#analyzing-test-failure-when-malloc-my-malloc">Analyzing test failure when malloc -&gt; my_malloc</a>
+							</li>
+							
+						
+							<li>
+								<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#explaining-sbrk-success">Explaining sbrk() success</a>
+							</li>
+							
+						
+					</ul>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#the-answer">The Answer</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#rlimit-as-and-rlimit-data-are-treated-differently">RLIMIT_AS and RLIMIT_DATA are treated differently</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#submitted-kernel-patch">Submitted Kernel Patch</a>
+				
+			</li>
+		
+			<li>
+				<a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#acknowledgements">Acknowledgements</a>
+				
+			</li>
+		
+		</ul>
+		</div>
+	
+</div>
+</header><p>This article documents the investigatory process in detail. Skip to <a href="https://cart.moe/2026/blog.vashishtha.in/small-sbrk-sizes-with-rlimit/#submitted-kernel-patch">the patch</a> for a summary of the situation.</p>
+<h1 id="background">Background<a class="zola-anchor" href="#background" aria-label="Anchor link for: background">§</a>
+</h1>
+<p>I assume knowledge of the differences between the heap and the stack, along with experience using <code>malloc</code> to allocate memory.</p>
+<p>Each process on Linux is given its own <a href="https://en.wikipedia.org/wiki/Virtual_address_space">address space</a> with the layout:</p>
+<pre class="z-code"><code><span class="z-text z-plain">+-----------+ &lt;- Largest memory address (0xfffffffff..)
+</span><span class="z-text z-plain">|   Stack   | 
+</span><span class="z-text z-plain">+-----------+ &lt;- stack pointer
+</span><span class="z-text z-plain">|           |
+</span><span class="z-text z-plain">|           | || stack grows down
+</span><span class="z-text z-plain">|           | \/
+</span><span class="z-text z-plain">|           |
+</span><span class="z-text z-plain">|           | &lt;-- Empty space
+</span><span class="z-text z-plain">|           |
+</span><span class="z-text z-plain">|           | /\
+</span><span class="z-text z-plain">|           | || heap grows up
+</span><span class="z-text z-plain">|           |
+</span><span class="z-text z-plain">+-----------+ &lt;- process break
+</span><span class="z-text z-plain">|    Heap   | 
+</span><span class="z-text z-plain">+-----------+
+</span><span class="z-text z-plain">|    BSS    | &lt;- Unitialized global data
+</span><span class="z-text z-plain">+-----------+
+</span><span class="z-text z-plain">|    data   | &lt;- Initialized global data
+</span><span class="z-text z-plain">+-----------+
+</span><span class="z-text z-plain">|    text   | &lt;- Executable machine code
+</span><span class="z-text z-plain">+-----------+ &lt;- Lowest memory address (0x000000000..)
+</span></code></pre>
+<p><a href="https://pubs.opengroup.org/onlinepubs/7908799/xsh/brk.html"><code>sbrk</code> and <code>brk</code></a> are both functions that modify the <em>process break</em> to either grow or shrink the heap - thus changing the amount of memory that the program can access. They are commonly used to implement memory allocation inside <a href="https://pubs.opengroup.org/onlinepubs/7908799/xsh/malloc.html"><code>malloc()</code></a>.</p>
+<pre data-lang="c" class="language-c z-code"><code class="language-c" data-lang="c"><span class="z-source z-c"><span class="z-meta z-preprocessor z-include z-c"><span class="z-keyword z-control z-import z-include z-c">#include</span> <span class="z-string z-quoted z-other z-lt-gt z-include z-c"><span class="z-punctuation z-definition z-string z-begin z-c">&lt;</span>unistd.h<span class="z-punctuation z-definition z-string z-end z-c">&gt;</span></span>
+</span></span><span class="z-source z-c"><span class="z-storage z-type z-c">int</span> <span class="z-meta z-function z-c"><span class="z-entity z-name z-function z-c">brk</span></span><span class="z-meta z-function z-parameters z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function z-parameters z-c"><span class="z-meta z-group z-c"><span class="z-storage z-type z-c">void</span> <span class="z-keyword z-operator z-c">*</span><span class="z-variable z-parameter z-c">addr</span><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span> <span class="z-comment z-line z-double-slash z-c"><span class="z-punctuation z-definition z-comment z-c">//</span> addr is the desired break address
+</span></span><span class="z-source z-c"><span class="z-storage z-type z-c">void</span> <span class="z-keyword z-operator z-c">*</span><span class="z-meta z-function z-c"><span class="z-entity z-name z-function z-c">sbrk</span></span><span class="z-meta z-function z-parameters z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function z-parameters z-c"><span class="z-meta z-group z-c"><span class="z-support z-type z-stdint z-c">intptr_t</span> <span class="z-variable z-parameter z-c">incr</span><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span> <span class="z-comment z-line z-double-slash z-c"><span class="z-punctuation z-definition z-comment z-c">//</span> incr is the amount of bytes to grow/shrink break by
+</span></span></code></pre>
+<h1 id="introduction">Introduction<a class="zola-anchor" href="#introduction" aria-label="Anchor link for: introduction">§</a>
+</h1>
+<p>An assignment to implement a custom memory allocator in C has the <code>test_out_of_ram</code> test, which is <em>supposed</em> to ensure that the implementation
+gracefully handles running out of heap memory.</p>
+<p>The test does the following:</p>
+<ol>
+<li>It uses the <a href="https://pubs.opengroup.org/onlinepubs/007904975/functions/getrlimit.html"><code>getrlimit</code> and <code>setrlimit</code></a> functions with the <code>RLIMIT_AS</code> parameter to restrict address space growth; artificially limiting the amount of memory that the program can access to test its behavior when out-of-memory. (we will discuss this further later on)</li>
+<li>Since our malloc implementation allocates memory from <code>sbrk</code> in large chunks, the test allocates large amount of memory to nearly fill up existing chunks, guaranteeing that the next <code>my_malloc</code> invocation will cause a <code>sbrk</code> call.</li>
+<li>It then calls <code>malloc</code> and asserts that it returned a <code>NULL</code> pointer, indicating an error.</li>
+</ol>
+<blockquote>
+<p>Step 3 listed above is implemented incorrectly; the test case erroneously calls <code>malloc</code> instead of <code>my_malloc</code> and ends up testing libc malloc's behavior when out-of-memory instead of the custom implementation.</p>
+</blockquote>
+<pre data-linenos data-lang="c" class="language-c z-code"><code class="language-c" data-lang="c"><table><tbody><tr><td>1</td><td><span class="z-source z-c"><span class="z-meta z-preprocessor z-include z-c"><span class="z-keyword z-control z-import z-include z-c">#include</span> <span class="z-string z-quoted z-double z-include z-c"><span class="z-punctuation z-definition z-string z-begin z-c">&quot;</span>my_malloc.h<span class="z-punctuation z-definition z-string z-end z-c">&quot;</span></span>
+</span></span></td></tr><tr><td>2</td><td><span class="z-source z-c"><span class="z-meta z-preprocessor z-include z-c"><span class="z-keyword z-control z-import z-include z-c">#include</span> <span class="z-string z-quoted z-other z-lt-gt z-include z-c"><span class="z-punctuation z-definition z-string z-begin z-c">&lt;</span>stdio.h<span class="z-punctuation z-definition z-string z-end z-c">&gt;</span></span>
+</span></span></td></tr><tr><td>3</td><td><span class="z-source z-c"><span class="z-meta z-preprocessor z-include z-c"><span class="z-keyword z-control z-import z-include z-c">#include</span> <span class="z-string z-quoted z-other z-lt-gt z-include z-c"><span class="z-punctuation z-definition z-string z-begin z-c">&lt;</span>stdlib.h<span class="z-punctuation z-definition z-string z-end z-c">&gt;</span></span>
+</span></span></td></tr><tr><td>4</td><td><span class="z-source z-c"><span class="z-meta z-preprocessor z-include z-c"><span class="z-keyword z-control z-import z-include z-c">#include</span> <span class="z-string z-quoted z-other z-lt-gt z-include z-c"><span class="z-punctuation z-definition z-string z-begin z-c">&lt;</span>sys/resource.h<span class="z-punctuation z-definition z-string z-end z-c">&gt;</span></span>
+</span></span></td></tr><tr><td>5</td><td><span class="z-source z-c">
+</span></td></tr><tr><td>6</td><td><span class="z-source z-c"><span class="z-storage z-type z-c">int</span> <span class="z-meta z-function z-c"><span class="z-entity z-name z-function z-c">main</span></span><span class="z-meta z-function z-c"> </span><span class="z-meta z-function z-parameters z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function z-parameters z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-meta z-function z-c"> </span><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-punctuation z-section z-block z-begin z-c">{</span></span></span><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">
+</span></span></span></td></tr><tr><td>7</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-comment z-line z-double-slash z-c"><span class="z-punctuation z-definition z-comment z-c">//</span> Limit address space size to 1 byte using setrlimit
+</span></span></span></span></td></tr><tr><td>8</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-storage z-type z-c">struct</span> rlimit lim<span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></td></tr><tr><td>9</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">getrlimit</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">RLIMIT_AS<span class="z-punctuation z-separator z-c">,</span> <span class="z-keyword z-operator z-c">&amp;</span>lim</span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></td></tr><tr><td>10</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    lim<span class="z-punctuation z-accessor z-c">.</span><span class="z-variable z-other z-member z-c">rlim_cur</span> <span class="z-keyword z-operator z-assignment z-c">=</span> <span class="z-constant z-numeric z-integer z-decimal z-c">1</span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></td></tr><tr><td>11</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">setrlimit</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">RLIMIT_AS<span class="z-punctuation z-separator z-c">,</span> <span class="z-keyword z-operator z-c">&amp;</span>lim</span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></td></tr><tr><td>12</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">
+</span></span></span></td></tr><tr><td>13</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-comment z-line z-double-slash z-c"><span class="z-punctuation z-definition z-comment z-c">//</span> Alloc slightly less than arena size to guarantee
+</span></span></span></span></td></tr><tr><td>14</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-comment z-line z-double-slash z-c"><span class="z-punctuation z-definition z-comment z-c">//</span> that next allocation requires allocating a new chunk by calling sbrk.
+</span></span></span></span></td></tr><tr><td>15</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-storage z-type z-c">void</span> <span class="z-keyword z-operator z-c">*</span> p <span class="z-keyword z-operator z-assignment z-c">=</span> <span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">my_malloc</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">ARENA_SIZE <span class="z-keyword z-operator z-arithmetic z-c">-</span> <span class="z-constant z-numeric z-integer z-decimal z-c">3</span> <span class="z-keyword z-operator z-c">*</span> ALLOC_HEADER_SIZE</span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span> 
+</span></span></span></td></tr><tr><td>16</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">
+</span></span></span></td></tr><tr><td>17</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-meta z-function-call z-c"><span class="z-support z-function z-C99 z-c">printf</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-string z-quoted z-double z-c"><span class="z-punctuation z-definition z-string z-begin z-c">&quot;</span>Mallocing an additional 8 bytes, which requires more memory from <span class="z-punctuation z-definition z-string z-end z-c">&quot;</span></span>
+</span></span></span></span></span></td></tr><tr><td>18</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">            <span class="z-string z-quoted z-double z-c"><span class="z-punctuation z-definition z-string z-begin z-c">&quot;</span>sbrk, but sbrk will fail<span class="z-constant z-character z-escape z-c">\n</span><span class="z-punctuation z-definition z-string z-end z-c">&quot;</span></span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></td></tr><tr><td>19</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">
+</span></span></span></td></tr><tr><td>20</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-comment z-line z-double-slash z-c"><span class="z-punctuation z-definition z-comment z-c">//</span> This erroneously tests `malloc` instead of `my_malloc`.
+</span></span></span></span></td></tr><tr><td>21</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-storage z-type z-c">void</span> <span class="z-keyword z-operator z-c">*</span> ptr <span class="z-keyword z-operator z-assignment z-c">=</span> <span class="z-meta z-function-call z-c"><span class="z-support z-function z-C99 z-c">malloc</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-constant z-numeric z-integer z-decimal z-c">8</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></td></tr><tr><td>22</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">
+</span></span></span></td></tr><tr><td>23</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-keyword z-control z-c">if</span> <span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span>ptr <span class="z-keyword z-operator z-comparison z-c">==</span> <span class="z-constant z-language z-c">NULL</span><span class="z-punctuation z-section z-group z-end z-c">)</span></span> <span class="z-meta z-block z-c"><span class="z-punctuation z-section z-block z-begin z-c">{</span>
+</span></span></span></span></td></tr><tr><td>24</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-meta z-block z-c">        <span class="z-meta z-function-call z-c"><span class="z-support z-function z-C99 z-c">perror</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-string z-quoted z-double z-c"><span class="z-punctuation z-definition z-string z-begin z-c">&quot;</span>SUCCESS: Malloc Failed<span class="z-punctuation z-definition z-string z-end z-c">&quot;</span></span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></span></td></tr><tr><td>25</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-meta z-block z-c">    <span class="z-punctuation z-section z-block z-end z-c">}</span></span> <span class="z-keyword z-control z-c">else</span> <span class="z-meta z-block z-c"><span class="z-punctuation z-section z-block z-begin z-c">{</span>
+</span></span></span></span></td></tr><tr><td>26</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-meta z-block z-c">        <span class="z-meta z-function-call z-c"><span class="z-support z-function z-C99 z-c">printf</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-string z-quoted z-double z-c"><span class="z-punctuation z-definition z-string z-begin z-c">&quot;</span>Malloc should have failed due to sbrk returning failure<span class="z-constant z-character z-escape z-c">\n</span><span class="z-punctuation z-definition z-string z-end z-c">&quot;</span></span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></span></td></tr><tr><td>27</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-meta z-block z-c">    <span class="z-punctuation z-section z-block z-end z-c">}</span></span>
+</span></span></span></td></tr><tr><td>28</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"></span></span><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-punctuation z-section z-block z-end z-c">}</span></span></span>
+</span></td></tr></tbody></table></code></pre>
+<p>This test case normally passes, since libc <code>malloc</code> demonstrates correct behaviour.</p>
+<hr />
+<p>The extra-credit portion of the assignment involves using <code>LD_PRELOAD</code> to override the test's calls to the <code>malloc</code> symbol with <code>my_malloc</code>. I got Chrome running on my memory allocator! Unfortunately, the test now fails. That is to say, <code>my_malloc</code> unexpectedly succeeds after setting rlimit.</p>
+<h1 id="analysis">Analysis<a class="zola-anchor" href="#analysis" aria-label="Anchor link for: analysis">§</a>
+</h1>
+<h2 id="analyzing-the-test-success">Analyzing the test success<a class="zola-anchor" href="#analyzing-the-test-success" aria-label="Anchor link for: analyzing-the-test-success">§</a>
+</h2>
+<p>Normally, when malloc is not overridden (and points to libc's malloc), the following occurs on line 21 (<code>void * ptr = malloc(8)</code>):</p>
+<pre class="z-code"><code><span class="z-text z-plain">Mallocing an additional 8 bytes, which requires more memory from sbrk, but sbrk will fail
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Breakpoint 1, __GI___sbrk (increment=135168) at ./misc/sbrk.c:37
+</span><span class="z-text z-plain">37    in ./misc/sbrk.c
+</span><span class="z-text z-plain">(gdb) finish
+</span><span class="z-text z-plain">Run till exit from #0  __GI___sbrk (increment=135168) at ./misc/sbrk.c:37
+</span><span class="z-text z-plain">__glibc_morecore (increment=&lt;optimized out&gt;) at ./malloc/morecore.c:30
+</span><span class="z-text z-plain">30    ./malloc/morecore.c: No such file or directory.
+</span><span class="z-text z-plain">Value returned is $1 = (void *) 0xffffffffffffffff
+</span></code></pre>
+<p><code>sbrk()</code> is called with a large increment size (135168 bytes for some reason). This returns -1 to indicate failure, because setrlimit restricts it from growing in size. This failure is propagated to libc <code>malloc</code>, which returns <code>NULL</code>. This is the expected behavior.</p>
+<h2 id="analyzing-test-failure-when-malloc-my-malloc">Analyzing test failure when <code>malloc -&gt; my_malloc</code><a class="zola-anchor" href="#analyzing-test-failure-when-malloc-my-malloc" aria-label="Anchor link for: analyzing-test-failure-when-malloc-my-malloc">§</a>
+</h2>
+<p>However, when <code>malloc</code> forwards to <code>my_malloc</code> (which is the case in the extra credit assignment), this call succeeds. Using gdb, we find:</p>
+<ol>
+<li>Inside <code>my_malloc</code>: There is no existing chunk large enough to allocate the requested amount of memory.</li>
+<li>We therefore allocate a new chunk of size 1024.</li>
+<li>The call <code>sbrk(1024)</code> unexpectedly succeeds!</li>
+</ol>
+<p>Furthermore, if we call <code>sbrk(1024)</code> in gdb again, it succeeds... three more times. It fails every time after these four successful calls.</p>
+<h2 id="explaining-sbrk-success">Explaining sbrk() success<a class="zola-anchor" href="#explaining-sbrk-success" aria-label="Anchor link for: explaining-sbrk-success">§</a>
+</h2>
+<p>The setrlimit documentation says the following (emphasis mine):</p>
+<blockquote>
+<p><strong>RLIMIT_AS</strong> <br />
+This is the maximum size of a process' total available memory, <strong>in bytes</strong>. If this limit is exceeded, the <a href="https://pubs.opengroup.org/onlinepubs/7908799/xsh/brk.html"><code>brk()</code></a>, <a href="https://pubs.opengroup.org/onlinepubs/7908799/xsh/malloc.html"><code>malloc()</code></a>, <a href="https://pubs.opengroup.org/onlinepubs/7908799/xsh/mmap.html"><code>mmap()</code></a> and <a href="https://pubs.opengroup.org/onlinepubs/7908799/xsh/sbrk.html"><code>sbrk()</code></a> functions will fail with <em>errno</em> set to [ENOMEM].</p>
+</blockquote>
+<p>Remember that we've set <code>RLIMIT_AS</code> to 1, which is a very low value. So low, that if the documentation is correct, <code>sbrk</code> should not succeed at incrementing even a single byte, since then the process' total available memory would exceed 1 byte.</p>
+<p>Digging into glibc's source code for <code>sbrk</code>, we find it internally calls <code>brk</code>. <code>brk</code>'s documentation says:</p>
+<blockquote>
+<p><code>int brk(void *addr);</code></p>
+<p>The <code>brk()</code> function sets the break value to <em>addr</em> and changes the allocated space accordingly.</p>
+</blockquote>
+<p>We now look into glibc's implementation of <code>brk</code>,  but we find that <a href="https://sourceware.org/git/?p=glibc.git;a=blob;f=sysdeps/unix/sysv/linux/brk.c;h=a0be43e4f9915297b2a7a2752cc1954589255b77;hb=HEAD">glibc only contains a stub</a> that calls the Linux kernel's brk syscall.</p>
+<pre data-linenos data-lang="c" class="language-c z-code"><code class="language-c" data-lang="c"><table><tbody><tr><td>34</td><td><span class="z-source z-c"><span class="z-storage z-type z-c">int</span>
+</span></td></tr><tr><td>35</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-entity z-name z-function z-c">__brk</span></span><span class="z-meta z-function z-c"> </span><span class="z-meta z-function z-parameters z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function z-parameters z-c"><span class="z-meta z-group z-c"><span class="z-storage z-type z-c">void</span> <span class="z-keyword z-operator z-c">*</span><span class="z-variable z-parameter z-c">addr</span><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-meta z-function z-c">
+</span></span></td></tr><tr><td>36</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"></span><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-punctuation z-section z-block z-begin z-c">{</span></span></span><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">
+</span></span></span></td></tr><tr><td>37</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">  __curbrk <span class="z-keyword z-operator z-assignment z-c">=</span> <span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">__brk_call</span> <span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">addr</span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></td></tr><tr><td>38</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">  <span class="z-keyword z-control z-c">if</span> <span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span>__curbrk <span class="z-keyword z-operator z-comparison z-c">&lt;</span> addr<span class="z-punctuation z-section z-group z-end z-c">)</span></span>
+</span></span></span></td></tr><tr><td>39</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">    <span class="z-meta z-block z-c"><span class="z-punctuation z-section z-block z-begin z-c">{</span>
+</span></span></span></span></td></tr><tr><td>40</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-meta z-block z-c">      <span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">__set_errno</span> <span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">ENOMEM</span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></span></td></tr><tr><td>41</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-meta z-block z-c">      <span class="z-keyword z-control z-flow z-return z-c">return</span> <span class="z-keyword z-operator z-arithmetic z-c">-</span><span class="z-constant z-numeric z-integer z-decimal z-c">1</span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></span></td></tr><tr><td>42</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-meta z-block z-c">    <span class="z-punctuation z-section z-block z-end z-c">}</span></span>
+</span></span></span></td></tr><tr><td>43</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">
+</span></span></span></td></tr><tr><td>44</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c">  <span class="z-keyword z-control z-flow z-return z-c">return</span> <span class="z-constant z-numeric z-integer z-decimal z-c">0</span><span class="z-punctuation z-terminator z-c">;</span>
+</span></span></span></td></tr><tr><td>45</td><td><span class="z-source z-c"><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"></span></span><span class="z-meta z-function z-c"><span class="z-meta z-block z-c"><span class="z-punctuation z-section z-block z-end z-c">}</span></span></span>
+</span></td></tr></tbody></table></code></pre>
+<p>To learn more, we'll have to look at <a href="https://github.com/torvalds/linux/blob/55027e689933ba2e64f3d245fb1ff185b3e7fc81/mm/mmap.c#L178">the source code for the <code>brk</code> syscall in the Linux kernel</a>.</p>
+<p>The kernel maintains memory in <a href="https://docs.kernel.org/admin-guide/mm/concepts.html">pages</a>. We find that brk internally controls a variable that tracks where the current brk is, and <a href="https://github.com/torvalds/linux/blob/55027e689933ba2e64f3d245fb1ff185b3e7fc81/mm/mmap.c#L3187">allocates new pages</a> if the brk variable crosses a page boundary. Early on, we see that <code>newbrk</code> (the desired <code>brk</code> value) and <code>oldbrk</code> (the previous <code>brk</code> value) are rounded to a multiple of the page size and compared for equality.</p>
+<pre data-lang="c" class="language-c z-code"><code class="language-c" data-lang="c"><span class="z-source z-c">newbrk <span class="z-keyword z-operator z-assignment z-c">=</span> <span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">PAGE_ALIGN</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">brk</span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span><span class="z-source z-c">oldbrk <span class="z-keyword z-operator z-assignment z-c">=</span> <span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">PAGE_ALIGN</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">mm<span class="z-punctuation z-accessor z-c">-&gt;</span>brk</span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span><span class="z-source z-c"><span class="z-keyword z-control z-c">if</span> <span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span>oldbrk <span class="z-keyword z-operator z-comparison z-c">==</span> newbrk<span class="z-punctuation z-section z-group z-end z-c">)</span></span> <span class="z-meta z-block z-c"><span class="z-punctuation z-section z-block z-begin z-c">{</span>
+</span></span><span class="z-source z-c"><span class="z-meta z-block z-c">  mm<span class="z-punctuation z-accessor z-c">-&gt;</span>brk <span class="z-keyword z-operator z-assignment z-c">=</span> brk<span class="z-punctuation z-terminator z-c">;</span>
+</span></span><span class="z-source z-c"><span class="z-meta z-block z-c">  <span class="z-keyword z-control z-flow z-goto z-c">goto</span> success<span class="z-punctuation z-terminator z-c">;</span>
+</span></span><span class="z-source z-c"><span class="z-meta z-block z-c"><span class="z-punctuation z-section z-block z-end z-c">}</span></span>
+</span></code></pre>
+<p>That is, if the new <code>brk</code> does not exceed a page boundary compared to the old <code>brk</code>, the <code>brk()</code> syscall reduces to merely increasing the value of <code>brk</code> variable without any other action. This is valid since the additional memory is already a part of an initialized page.</p>
+<h1 id="the-answer">The Answer<a class="zola-anchor" href="#the-answer" aria-label="Anchor link for: the-answer">§</a>
+</h1>
+<p>The kernel checks for <code>RLIMIT_AS</code> setrlimit violations when <code>brk</code> requires allocating a new page. This does not occur if the <code>brk</code> change is small enough to be contained in one page.</p>
+<p><code>getconf PAGESIZE</code> on my machine returns 4096. This fits closely with <code>sbrk(1024)</code> never succeeding for more than four times before always failing. This is validated by going through the kernel source code and observing that <code>RLIMIT_AS</code> is checked in the <code>may_expand_vm</code> call which occurs after <code>brk</code> has been page-aligned.</p>
+<h1 id="rlimit-as-and-rlimit-data-are-treated-differently">RLIMIT_AS and RLIMIT_DATA are treated differently<a class="zola-anchor" href="#rlimit-as-and-rlimit-data-are-treated-differently" aria-label="Anchor link for: rlimit-as-and-rlimit-data-are-treated-differently">§</a>
+</h1>
+<p>While the above conclusion explains how <code>sbrk()</code> surprisingly succeeds despite a very low <code>RLIMIT_AS</code> limit, we find an interesting snippet of code from <a href="https://github.com/torvalds/linux/commit/1e624196f43c3a62122959e15c5f03572cdadb5d">a commit made in April 2006</a>:</p>
+<pre data-linenos data-lang="c" class="language-c z-code"><code class="language-c" data-lang="c"><table><tbody><tr><td>224</td><td><span class="z-source z-c"><span class="z-comment z-block z-c"><span class="z-punctuation z-definition z-comment z-c">/*</span>
+</span></span></td></tr><tr><td>225</td><td><span class="z-source z-c"><span class="z-comment z-block z-c"><span class="z-punctuation z-definition z-comment z-c">*</span> Check against rlimit here. If this check is done later after the test
+</span></span></td></tr><tr><td>226</td><td><span class="z-source z-c"><span class="z-comment z-block z-c"><span class="z-punctuation z-definition z-comment z-c">*</span> of oldbrk with newbrk then it can escape the test and let the data
+</span></span></td></tr><tr><td>227</td><td><span class="z-source z-c"><span class="z-comment z-block z-c"><span class="z-punctuation z-definition z-comment z-c">*</span> segment grow beyond its set limit the in case where the limit is
+</span></span></td></tr><tr><td>228</td><td><span class="z-source z-c"><span class="z-comment z-block z-c"><span class="z-punctuation z-definition z-comment z-c">*</span> not page aligned -Ram Gupta
+</span></span></td></tr><tr><td>229</td><td><span class="z-source z-c"><span class="z-comment z-block z-c"><span class="z-punctuation z-definition z-comment z-c">*/</span></span>
+</span></td></tr><tr><td>230</td><td><span class="z-source z-c">rlim <span class="z-keyword z-operator z-assignment z-c">=</span> current<span class="z-punctuation z-accessor z-c">-&gt;</span>signal<span class="z-punctuation z-accessor z-c">-&gt;</span>rlim<span class="z-meta z-brackets z-c"><span class="z-punctuation z-section z-brackets z-begin z-c">[</span>RLIMIT_DATA<span class="z-punctuation z-section z-brackets z-end z-c">]</span></span><span class="z-punctuation z-accessor z-c">.</span><span class="z-variable z-other z-member z-c">rlim_cur</span><span class="z-punctuation z-terminator z-c">;</span>
+</span></td></tr><tr><td>231</td><td><span class="z-source z-c"><span class="z-keyword z-control z-c">if</span> <span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span>rlim <span class="z-keyword z-operator z-comparison z-c">&lt;</span> RLIM_INFINITY <span class="z-keyword z-operator z-arithmetic z-c">&amp;&amp;</span> brk <span class="z-keyword z-operator z-arithmetic z-c">-</span> mm<span class="z-punctuation z-accessor z-c">-&gt;</span>start_data <span class="z-keyword z-operator z-comparison z-c">&gt;</span> rlim<span class="z-punctuation z-section z-group z-end z-c">)</span></span>
+</span></td></tr><tr><td>232</td><td><span class="z-source z-c">    <span class="z-keyword z-control z-flow z-goto z-c">goto</span> out<span class="z-punctuation z-terminator z-c">;</span>
+</span></td></tr><tr><td>233</td><td><span class="z-source z-c">
+</span></td></tr><tr><td>234</td><td><span class="z-source z-c">newbrk <span class="z-keyword z-operator z-assignment z-c">=</span> <span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">PAGE_ALIGN</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">brk</span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></td></tr><tr><td>235</td><td><span class="z-source z-c">oldbrk <span class="z-keyword z-operator z-assignment z-c">=</span> <span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">PAGE_ALIGN</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">mm<span class="z-punctuation z-accessor z-c">-&gt;</span>brk</span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></td></tr></tbody></table></code></pre>
+<p><code>RLIMIT_DATA</code> is another value that can be manipulated using <code>setrlimit</code> that is very similar to <code>RLIMIT_AS</code>:</p>
+<blockquote>
+<p><strong>RLIMIT_DATA</strong> <br />
+This is the maximum size of a process' data segment in bytes. If this limit is exceeded, the <a href="https://pubs.opengroup.org/onlinepubs/7908799/xsh/brk.html"><code>brk()</code></a>, <a href="https://pubs.opengroup.org/onlinepubs/7908799/xsh/malloc.html"><code>malloc()</code></a> and <a href="https://pubs.opengroup.org/onlinepubs/7908799/xsh/sbrk.html"><code>sbrk()</code></a> functions will fail with errno set to [ENOMEM].</p>
+</blockquote>
+<p><code>RLIMIT_DATA</code> is checked for <code>setrlimit</code> violations <em>before</em> page-aligning <code>brk</code> opposed to how <code>RLIMIT_AS</code> is checked <em>after</em> page-aligning <code>brk</code>. Substituting <code>RLIMIT_DATA</code> instead of <code>RLIMIT_AS</code> in the test case makes it behave expectedly.</p>
+<p>This difference between two very similar settings bothered me, so...</p>
+<h1 id="submitted-kernel-patch">Submitted Kernel Patch<a class="zola-anchor" href="#submitted-kernel-patch" aria-label="Anchor link for: submitted-kernel-patch">§</a>
+</h1>
+<p>I submitted a patch to the Linux kernel explaining the issue:</p>
+<pre class="z-code"><code><span class="z-text z-plain">From linux-mm  Mon Aug 19 00:35:00 2024
+</span><span class="z-text z-plain">From: Kartavya Vashishtha &lt;sendtokartavya () gmail ! com&gt;
+</span><span class="z-text z-plain">Date: Mon, 19 Aug 2024 00:35:00 +0000
+</span><span class="z-text z-plain">To: linux-mm
+</span><span class="z-text z-plain">Subject: [PATCH] mm/mmap.c: make brk() check RLIMIT_AS before page-aligning requested amount
+</span><span class="z-text z-plain">Message-Id: &lt;66c29336.050a0220.395e9a.76bf () mx ! google ! com&gt;
+</span><span class="z-text z-plain">X-MARC-Message: https://marc.info/?l=linux-mm&amp;m=172402763105157
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Currently, brk() only checks against RLIMIT_DATA when validating whether
+</span><span class="z-text z-plain">the requested amount of memory is valid with respect to rlimit.
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">RLIMIT_AS is checked later in the `may_expand_vm` call in `do_brk_flags`,
+</span><span class="z-text z-plain">but that call occurs after aligning the new brk to a page boundary, making
+</span><span class="z-text z-plain">the following possible:
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">1. Allocate a non-page-sized amount of memory with brk()
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">2. brk() will internally page-align the requested amount, and allocate
+</span><span class="z-text z-plain">the necessary amount of pages.
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">3. Set RLIMIT_AS to 1 byte using setrlimit.
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">4. Calling brk() again with a small increment (such that it does not
+</span><span class="z-text z-plain">overflow to the next page) will succeed.
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">This violates setrlimit RLIMIT_AS, since the call succeeds despite a
+</span><span class="z-text z-plain">1 byte limit.
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">The following code snippet reproduces this behavior:
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">```
+</span><span class="z-text z-plain">int main() {
+</span><span class="z-text z-plain">        void * mem = malloc(4096);
+</span><span class="z-text z-plain">        sbrk(32);
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">	    // set RLIMIT_AS for the process&#39;s address space to 1 byte
+</span><span class="z-text z-plain">        // This causes all future calls to sbrk to fail
+</span><span class="z-text z-plain">        struct rlimit lim;
+</span><span class="z-text z-plain">        getrlimit(RLIMIT_AS, &amp;lim);
+</span><span class="z-text z-plain">        lim.rlim_cur = 1;
+</span><span class="z-text z-plain">        printf(&quot;lim.rlim_max: %ld\n&quot;, lim.rlim_max);
+</span><span class="z-text z-plain">        setrlimit(RLIMIT_AS, &amp;lim);
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">        printf(&quot;Mallocing an additional 8 bytes, which requires more&quot;
+</span><span class="z-text z-plain">	           &quot;memory from sbrk, but sbrk SHOULD fail\n&quot;);
+</span><span class="z-text z-plain">        void * ptr = sbrk(8);
+</span><span class="z-text z-plain">        printf(&quot;sbrk result: %p\n&quot;, ptr);
+</span><span class="z-text z-plain">        if (ptr != -1) {
+</span><span class="z-text z-plain">                printf(&quot;sbrk unexpectedly passed\n&quot;);
+</span><span class="z-text z-plain">        } else {
+</span><span class="z-text z-plain">                printf(&quot;sbrk expectedly failed\n&quot;);
+</span><span class="z-text z-plain">        }
+</span><span class="z-text z-plain">        free(mem);
+</span><span class="z-text z-plain">}
+</span><span class="z-text z-plain">```
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Signed-off-by: Kartavya Vashishtha &lt;sendtokartavya@gmail.com&gt;
+</span><span class="z-text z-plain">---
+</span><span class="z-text z-plain"> mm/mmap.c | 4 ++--
+</span><span class="z-text z-plain"> 1 file changed, 2 insertions(+), 2 deletions(-)
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">diff --git a/mm/mmap.c b/mm/mmap.c
+</span><span class="z-text z-plain">index d0dfc85b209b..5f7fc6591323 100644
+</span><span class="z-text z-plain">--- a/mm/mmap.c
+</span><span class="z-text z-plain">+++ b/mm/mmap.c
+</span><span class="z-text z-plain">@@ -253,8 +253,8 @@ SYSCALL_DEFINE1(brk, unsigned long, brk)
+</span><span class="z-text z-plain"> 	 * segment grow beyond its set limit the in case where the limit is
+</span><span class="z-text z-plain"> 	 * not page aligned -Ram Gupta
+</span><span class="z-text z-plain"> 	 */
+</span><span class="z-text z-plain">-	if (check_data_rlimit(rlimit(RLIMIT_DATA), brk, mm-&gt;start_brk,
+</span><span class="z-text z-plain">-			      mm-&gt;end_data, mm-&gt;start_data))
+</span><span class="z-text z-plain">+	if (check_data_rlimit(min(rlimit(RLIMIT_AS), rlimit(RLIMIT_DATA)),
+</span><span class="z-text z-plain">+			      brk, mm-&gt;start_brk, mm-&gt;end_data, mm-&gt;start_data))
+</span><span class="z-text z-plain"> 		goto out;
+</span><span class="z-text z-plain"> 
+</span><span class="z-text z-plain"> 	newbrk = PAGE_ALIGN(brk);
+</span><span class="z-text z-plain">-- 
+</span></code></pre>
+<p>I received the following response:</p>
+<pre class="z-code"><code><span class="z-text z-plain">From linux-mm  Mon Aug 19 09:06:06 2024
+</span><span class="z-text z-plain">From: Lorenzo Stoakes &lt;lorenzo.stoakes () oracle ! com&gt;
+</span><span class="z-text z-plain">Date: Mon, 19 Aug 2024 09:06:06 +0000
+</span><span class="z-text z-plain">To: linux-mm
+</span><span class="z-text z-plain">Subject: Re: [PATCH] mm/mmap.c: make brk() check RLIMIT_AS before page-aligning requested amount
+</span><span class="z-text z-plain">Message-Id: &lt;334b96f7-b01e-483b-86d3-a801c459a96b () lucifer ! local&gt;
+</span><span class="z-text z-plain">X-MARC-Message: https://marc.info/?l=linux-mm&amp;m=172405830317307
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Thanks for your patch (I think your first? :), I don&#39;t think this is
+</span><span class="z-text z-plain">correct however. The address space usage is not changing between these
+</span><span class="z-text z-plain">calls, it&#39;s staying exactly the same (in fact, your efforts to avoid going
+</span><span class="z-text z-plain">over a page boundary ensure this).
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">All memory allocations in the kernel are performed at page granularity, as
+</span><span class="z-text z-plain">this is the only way to actually allocate and map memory.
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">As per the man page:
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">    Lowering the soft limit for a resource below the process&#39;s current
+</span><span class="z-text z-plain">    consumption of that resource will succeed (but will prevent the process
+</span><span class="z-text z-plain">    from further increasing its consumption of the resource).
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">So the limit will not prevent usage of existing resource (i.e. the address
+</span><span class="z-text z-plain">space usage).
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">It seems that we make an effort with RLIMIT_DATA to actually proactively
+</span><span class="z-text z-plain">prevent usage beyond the limit, again as per the man page:
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">       RLIMIT_DATA
+</span><span class="z-text z-plain">              This is the maximum size of the process&#39;s data segment
+</span><span class="z-text z-plain">              (initialized data, uninitialized data, and heap).  The limit
+</span><span class="z-text z-plain">              is specified in bytes, and is rounded down to the system page
+</span><span class="z-text z-plain">              size.  This limit affects calls to brk(2), sbrk(2), and
+</span><span class="z-text z-plain">              (since Linux 4.7) mmap(2), which fail with the error ENOMEM
+</span><span class="z-text z-plain">              upon encountering the soft limit of this resource.
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Note &#39;encountering&#39; the soft limit of this resource. In the case of
+</span><span class="z-text z-plain">RLIMIT_AS:
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">       RLIMIT_AS
+</span><span class="z-text z-plain">              ...
+</span><span class="z-text z-plain">              This limit affects calls to brk(2), mmap(2), and mremap(2),
+</span><span class="z-text z-plain">              which fail with the error ENOMEM upon exceeding this limit.
+</span><span class="z-text z-plain">              ...
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Note &#39;exceeding&#39; this limit.
+</span></code></pre>
+<h1 id="acknowledgements">Acknowledgements<a class="zola-anchor" href="#acknowledgements" aria-label="Anchor link for: acknowledgements">§</a>
+</h1>
+<p><a href="https://thomasqm.com">thomasqm</a> spotted that the <code>RLIMIT_DATA</code> check before page-alignment was not a <code>RLIMIT_AS</code> check.</p>
+
+
+        <br>
+        
+
+        
+            <hr>
+            This is a standing invitation: if you want to talk software (or hardware), <a href="mailto:sendtokartavya@gmail.com">I want to talk to you</a>.
+        
+    </article>
+
+    
+    
+
+    
+    </div>
+    <div class="pagination">
+        <div class="pagination__buttons">
+            </div>
+    </div>
+<footer class="footer">
+                    <div class="footer__inner"><div class="copyright copyright--user">© Kartavya Vashishtha | Powered by Zola</div>
+    <script type="text/javascript" src="https://cart.moe/2026/blog.vashishtha.in/assets/js/main.js"></script>
+</div>
+                    
+   <div class="extended_footer"><a href="https://cart.moe/2026/blog.vashishtha.in/atom.xml" style="text-decoration:none" title="RSS Feed"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;rss.40ed9625ee4eb686.png" style="display:inline" alt="RSS Badge" />
+      </a><a href="https:&#x2F;&#x2F;github.com&#x2F;kartva" style="text-decoration:none" title="Kartavya Vashishtha's Github"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;github.4629bccc323512aa.png" style="display:inline" alt="Github Profile Badge" />
+      </a><a href="mailto:sendtokartavya@gmail.com" style="text-decoration:none" title="Kartavya Vashishtha's Email"><img src="https:&#x2F;&#x2F;cart.moe&#x2F;2026&#x2F;blog.vashishtha.in&#x2F;processed_images&#x2F;mail.55ad3d033812bdc6.png" style="display:inline" alt="Email Badge" />
+      </a></div>
+
+                </footer></div>
+    </body>
+</html>
