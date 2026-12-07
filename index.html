@@ -12,10 +12,10 @@
 @font-face { font-family: "Iosevka Charon"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/iosevka-charon-700.woff2") format("woff2"); }
 
 /* 1em = 12px in the Figma frame (612 x 792) */
-html { --paper: #fff; --ink: #000; --alarm: #8a0303; color-scheme: light dark; background: var(--paper); }
+html { --paper: #fff; --ink: #222; --alarm: #8a0303; color-scheme: light dark; background: var(--paper); }
 @media (prefers-color-scheme: dark) { html { --paper: #111; --ink: #e6e6e6; --alarm: #e5484d; } }
 body { margin: 0; color: var(--ink); font: 16px/1.4 "Iosevka Charon", Iosevka, ui-monospace, monospace; }
-.letter { position: relative; box-sizing: border-box; width: 51em; max-width: 100%; min-height: 66em; margin: 0 auto; padding: 2.17em 2.08em 4em; }
+.letter { position: relative; box-sizing: border-box; width: 58.5em; max-width: 100%; min-height: 66em; margin: 0 auto; padding: 2.17em 2.08em 4em 9.5em; }
 .letter > * { max-width: 34.33em; }
 p, ul, h2 { margin: 0 0 1.4em; }
 h2 { font-size: 1.25em; font-weight: 400; margin-bottom: 1em; }
@@ -24,16 +24,18 @@ h2 { font-size: 1.25em; font-weight: 400; margin-bottom: 1em; }
 a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 0.12em; }
 hr { border: 0; margin: 0 0 1.4em; overflow: hidden; white-space: nowrap; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
-hr::before { content: "--------------------------------------------------------"; }
+hr::before { content: "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"; }
+@supports (width: round(down, 100%, 1em)) { hr { width: round(down, 100%, 0.417em); } }
 ul { padding: 0; list-style: none; }
 li { position: relative; padding-left: 1.2em; }
-li::before { content: "-"; position: absolute; left: 0; }
+li::before { content: "\00B7"; position: absolute; left: 0; }
 li ul { margin: 0; }
 li > p { margin: 0; }
 .chronologue > ul > li + li { margin-top: 0.7em; }
 .chronologue li li + li { margin-top: 0.2em; }
 .chronologue li > ul { margin-top: 0.2em; }
 sub, sup { line-height: 0; }
+sup { font-size: 0.7em; vertical-align: super; }
 
 .stamp { position: absolute; top: 0.78em; right: 0.91em; width: 9.95em; height: 9.78em; display: grid; place-items: center; max-width: none; }
 .stamp > * { grid-area: 1 / 1; }
@@ -60,11 +62,39 @@ abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; to
 .where { display: inline-block; }
 .out svg { width: 0.7em; height: 0.7em; vertical-align: 0.05em; }
 
+.part { position: relative; margin-bottom: 1.4em; }
+.part > .block, .part > p:last-child, .part > ul:last-child, .part > .chronologue > ul:last-child { margin-bottom: 0; }
+.part > ul { margin-bottom: 1.4em; }
+.part > h1 { position: absolute; top: 0; right: 100%; width: 6.2em; margin: 0 1.5em 0 0; font: inherit; font-style: italic; text-align: right; }
 @media (max-width: 40em) {
   body { font-size: 15px; }
   .letter { padding: 1.5em 1.25em 3em; }
   .stamp { font-size: 0.8em; top: 0.4em; right: 0.3em; }
+  .part { padding-left: 1.3em; }
+  .part > h1 { position: static; width: auto; margin: 0 0 0 -1.3em; text-align: left; }
 }
+/* photos: small prints, opened full size on click */
+.snap { line-height: 0; }
+.snap img { display: block; width: auto; height: auto; max-width: 11em; max-height: 9.8em; padding: 0.3em; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.3), 0.12em 0.18em 0 rgba(0,0,0,0.15); filter: grayscale(1) contrast(1.08); }
+.snap.l img { transform: rotate(-2.5deg); }
+.snap.r img { transform: rotate(2deg); }
+/* wide: in the right margin beside the entry, which is at least as tall as the print */
+@media (min-width: 59.11em) {
+  .letter { width: 61.6em; }
+  li.pic { min-height: 6.9em; align-content: center; }
+  .snap { position: absolute; top: 50%; left: calc(100% + 2em); transform: translateY(-50%); }
+  .snap.r { left: calc(100% + 2.9em); }
+  li li > .snap, li li > .snap.r { left: calc(100% + 2em); }
+}
+/* narrower: beside the text, which flows round it */
+@media (max-width: 59.1em) {
+  .snap { float: right; clear: right; margin: 0.3em -0.55em 0.4em 0.8em; shape-outside: content-box; }
+  .snap img { max-width: 5.9em; max-height: 5.6em; padding: 0.22em; }
+}
+li.strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9em; padding-left: 0; margin: 0.9em 0 1.2em; }
+li.strip::before { content: none; }
+.strip .snap { float: none; margin: 0; }
+.strip .snap img { max-width: 9.2em; max-height: 8.2em; padding: 0.3em; }
 </style>
 </head>
 <body>
@@ -74,33 +104,55 @@ abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; to
     <span id="seal">letter encrypted by HTTPS</span>
   </div>
 
+  <section class="part"><h1>From</h1>
   <div class="block">
     <p>Kartavya Vashishtha</p>
     <p>185.199.108.153</p>
     <p>San Jose, CA</p>
     <p><a href="mailto:sendtokartavya@gmail.com">sendtokartavya@gmail.com</a></p>
   </div>
+  </section>
 
   <p>06 December, 2026</p>
 
+  <section class="part"><h1>To</h1>
   <div class="block">
     <p id="to"><span id="you" spellcheck="false" title="click to type in your name">you</span><button id="pen" type="button" aria-label="click to type in your name" title="click to type in your name"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10.6 2.4l3 3L5.5 13.5l-3.6.6.6-3.6z"/><path d="M9.1 3.9l3 3"/><path d="M2.5 10.5l3 3"/></svg></button></p>
     <p id="ip" hidden></p>
     <p id="geo" hidden><span class="where"><span id="place"></span> <abbr class="sc" tabindex="0" title="position approximate" aria-label="PA"><svg viewBox="0 0 500 520" aria-hidden="true"><path d="M119 520V35H270A143 117.5 0 0 1 270 270H119"/></svg><svg viewBox="0 0 500 520" aria-hidden="true"><path d="M101 520L226 37H274L399 520M150 360H350"/></svg></abbr> <a class="out" id="geolink" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5"/></svg></a></span></p>
   </div>
+  </section>
 
   <p>I wish this message could be less one-sided, but alas, we are separated by space and time.</p>
 
-  <p>Find a reverse chronologue of my recent life below.</p>
+  <section class="part"><h1>In brief</h1>
+  <p>Alongside the conventional virtues of character, competence and honesty that I value, I also appreciate and pursue whimsy.</p>
+
+  <h2>Whimsically</h2>
+  <ul>
+  <li>2026: organized a 308-page journal called <a href="https://sig.horse/">SIGHORSE🦓</a> and printed 66 copies.</li>
+  <li>2025: wrote <a href="/opcs/">a famous 6000 word guide to Optimize Purdue CS</a>. Re-implemented <a href="https://github.com/kartva/keymashed/">video compression and streaming (and JPEG) for a technical exhibit</a>.</li>
+  </ul>
+
+  <h2>Seriously</h2>
+  <ul>
+  <li>2026: saying microseconds multiple times a day at work.</li>
+  <li>2025: worked at <a href="https://neuralink.com/">Neuralink</a> on the god web app that kept the company ticking. Worked at <a href="https://www.modular.com/">Modular</a> on Mojo to make GPU programming easier.</li>
+  <li>2024: worked on <a href="https://github.com/unicode-org/icu4x">icu4x</a> to implement a new standard. Did programming languages research<sup><a id="ref-1" href="#note-1">1</a></sup>.</li>
+  <li>2021, little bit 2023: <a href="https://github.com/kartva/Librarian">made a bioinformatics QC tool</a>.</li>
+  </ul>
+  <p id="note-1"><sup><a href="#ref-1">1</a></sup> with <a href="https://www.cs.purdue.edu/homes/suresh/">Prof. Suresh Jagannathan</a> on MRDTs.</p>
+  </section>
 
   <hr>
 
+  <section class="part"><h1>Recent Life Reverse Chronologue</h1>
   <p>Despite having graduated, I still use the academic calendar for this chronologue. Forgive me this affectation.</p>
 
   <section class="chronologue">
       <h2>Fall 2026</h2>
       <ul>
-      <li>Taught a session titled "Inference is cool and interesting" by walking through solving a <a href="https://x.com/tenderizzation/status/2081901890481349000">popular inference Twitter meme question</a>. <a href="https://github.com/kartva/kartva/raw/main/purdue-hackers-inference-talk.jpg">Picture</a>. <a href="https://github.com/kartva/kartva/raw/main/inference-is-cool-oct-2026.pdf">Slides here</a>.</li>
+      <li class="pic"><a class="snap l" href="/img/inference-talk.jpg"><img src="/img/inference-talk-small.jpg" alt="Inference is cool and interesting"></a>Taught a session titled “Inference is cool and interesting” by walking through solving a <a href="https://x.com/tenderizzation/status/2081901890481349000">popular inference Twitter meme question</a>. <a href="https://github.com/kartva/kartva/raw/main/purdue-hackers-inference-talk.jpg">Picture</a>. <a href="https://github.com/kartva/kartva/raw/main/inference-is-cool-oct-2026.pdf">Slides here</a>.</li>
       </ul>
       <h2>Summer 2026</h2>
       <ul>
@@ -108,19 +160,19 @@ abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; to
       </ul>
       <h2>Spring 2026</h2>
       <ul>
-      <li>Awarded 'Outstanding Service to the Department by a Student' from the Purdue CS department, decided by student voting, for <a href="/opcs/">Optimizing Purdue CS</a>. <a href="https://github.com/kartva/kartva/raw/main/kart-outstanding-service-to-the-department-award.jpg">Photo here.</a></li>
-      <li><a href="https://youtu.be/6tqaLtKiJJQ?t=11755">Delivered a talk (video here)</a> at <a href="https://bento.purduehackers.com/">BENTO</a> on spoons.</li>
+      <li class="pic"><a class="snap r" href="/img/award.jpg"><img src="/img/award-small.jpg" alt="Outstanding Service to the Department"></a>Awarded ‘Outstanding Service to the Department by a Student’ from the Purdue CS department, decided by student voting, for <a href="/opcs/">Optimizing Purdue CS</a>. <a href="https://github.com/kartva/kartva/raw/main/kart-outstanding-service-to-the-department-award.jpg">Photo here.</a></li>
+      <li class="pic"><a class="snap l" href="/img/spoon.jpg"><img src="/img/spoon-small.jpg" alt="spoons"></a><a href="https://youtu.be/6tqaLtKiJJQ?t=11755">Delivered a talk (video here)</a> at <a href="https://bento.purduehackers.com/">BENTO</a> on spoons.</li>
       <li>(Relevant) classes:
       <ul>
       <li>(Graduate) Operating Systems. Assignments were hacking on <a href="https://xinu.cs.purdue.edu/">Xinu</a>.</li>
       <li>(Graduate) Principles of Computer Architecture. Topics include so. much. pipelining. and. so. much. branch prediction. Also branch prediction competition, yay!</li>
-      <li>Honors Research on constrained decoding for LLMs. <a href="https://github.com/kartva/kartva/raw/main/Kart-CS497-2026-04-30.pdf">Slides here</a>.</li>
+      <li class="pic"><a class="snap r" href="https://github.com/kartva/kartva/raw/main/Kart-CS497-2026-04-30.pdf"><img src="/img/decoding-small.jpg" alt="constrained decoding for LLMs"></a>Honors Research on constrained decoding for LLMs. <a href="https://github.com/kartva/kartva/raw/main/Kart-CS497-2026-04-30.pdf">Slides here</a>.</li>
       <li>Signals and Systems for Mathematicians.</li>
       </ul>
       </li>
-      <li><strong>I finished running the humorous <a href="https://sig.horse/">SIGHORSE🦓</a> journal for Purdue Hackers.</strong> Essentially <a href="https://sigbovik.org/">SIGBOVIK</a> for Purdue, if you're familiar.</li>
-      <li>Was an organizer for <a href="https://www.purduehackers.com/">Purdue Hackers</a>; I ran fortnightly workshops on topics such as <a href="https://github.com/kartva/gpu_workshop">GPU Programming</a> (~80 attendees!), <a href="https://github.com/kartva/algorithmic">algorithmic art</a>, and more.</li>
-      <li><sub><sup>Created a <a href="https://github.com/kartva/barbie-lang">barbie-themed programming environment</a>; <a href="https://www.linkedin.com/posts/suhani-dadhich03_we-built-a-new-programming-language-its-activity-7430272812508053507--Sy_">won 2nd place</a> in the <a href="https://innovateherhacks.org/">InnovateHer hackathon</a>.</sup></sub></li>
+      <li class="pic"><a class="snap l" href="/img/sighorse.jpg"><img src="/img/sighorse-small.jpg" alt="SIGHORSE"></a><strong>I finished running the humorous <a href="https://sig.horse/">SIGHORSE🦓</a> journal for Purdue Hackers.</strong> Essentially <a href="https://sigbovik.org/">SIGBOVIK</a> for Purdue, if you’re familiar.</li>
+      <li class="pic"><a class="snap r" href="/img/gpu-workshop.jpg"><img src="/img/gpu-workshop-small.jpg" alt="GPU Programming"></a>Was an organizer for <a href="https://www.purduehackers.com/">Purdue Hackers</a>; I ran fortnightly workshops on topics such as <a href="https://github.com/kartva/gpu_workshop">GPU Programming</a> (~80 attendees!), <a href="https://github.com/kartva/algorithmic">algorithmic art</a>, and more.</li>
+      <li class="pic"><a class="snap l" href="/img/barbie.jpg"><img src="/img/barbie-small.jpg" alt="barbie-themed programming environment"></a>Created a <a href="https://github.com/kartva/barbie-lang">barbie-themed programming environment</a>; <a href="https://www.linkedin.com/posts/suhani-dadhich03_we-built-a-new-programming-language-its-activity-7430272812508053507--Sy_">won 2nd place</a> in the <a href="https://innovateherhacks.org/">InnovateHer hackathon</a>.</li>
       </ul>
       <h2>Fall 2025</h2>
       <ul>
@@ -129,15 +181,15 @@ abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; to
       <h2>Summer 2025</h2>
       <ul>
       <li><strong>I interned at <a href="https://www.modular.com/">Modular</a></strong> working on the Mojo standard library, with Chris Lattner of LLVM fame. Nearly all of my work was open-source in the <a href="https://github.com/modular/modular/">Modular monorepo</a>. <del>I will not be at ETH Zurich for those wondering.</del></li>
-      <li>I attended <a href="https://www.ycombinator.com/blog/ai-startupschool">YCombinator's AI Startup School</a> in San Francisco, California. I was invited to and attended a dinner with a YC partner as well.</li>
+      <li>I attended <a href="https://www.ycombinator.com/blog/ai-startupschool">YCombinator’s AI Startup School</a> in San Francisco, California. I was invited to and attended a dinner with a YC partner as well.</li>
       </ul>
 
       <h2>Spring 2025</h2>
       <ul>
-      <li>Created <a href="https://github.com/kartva/quine-apple">Bad Apple in a C Quine</a> for the Catapult hackathon at Purdue; won first place in the Most Creative category. </li>
+      <li class="pic"><a class="snap r" href="/img/quine.jpg"><img src="/img/quine-small.jpg" alt="Bad Apple in a C Quine"></a>Created <a href="https://github.com/kartva/quine-apple">Bad Apple in a C Quine</a> for the Catapult hackathon at Purdue; won first place in the Most Creative category. </li>
       <li>I taught an hour-long spontaneous session on theorem proving in Coq at Purdue Hackers.</li>
-      <li><strong>I wrote <a href="/opcs/">a guide to Optimize Purdue CS</a>.</strong> It is ~6000 words. At least two academic advisors plan to share it with their students in upcoming years!</li>
-      <li>I <a href="https://www.linkedin.com/posts/kartav_i-taught-the-interpreters-workshop-at-purdue-activity-7300388870053838851-2TAR">taught</a> the <a href="https://github.com/kartva/ph-interpreters">Interpreters workshop for Purdue Hackers</a>.</li>
+      <li class="pic"><a class="snap l" href="/opcs/"><img src="/img/opcs-small.jpg" alt="Optimizing Purdue CS"></a><strong>I wrote <a href="/opcs/">a guide to Optimize Purdue CS</a>.</strong> It is ~6000 words.</li>
+      <li class="pic"><a class="snap r" href="/img/interpreters.jpg"><img src="/img/interpreters-small.jpg" alt="Interpreters workshop for Purdue Hackers"></a>I <a href="https://www.linkedin.com/posts/kartav_i-taught-the-interpreters-workshop-at-purdue-activity-7300388870053838851-2TAR">taught</a> the <a href="https://github.com/kartva/ph-interpreters">Interpreters workshop for Purdue Hackers</a>.</li>
       <li>(Relevant) classes:
       <ul>
       <li>
@@ -154,12 +206,12 @@ abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; to
       <li>
       <p>Graduate Hardware Security. Projects include:</p>
       <ul>
-      <li>Hacking the ZBT WE526 (WE1626) router.</li>
+      <li class="pic"><a class="snap l" href="/img/router.jpg"><img src="/img/router-small.jpg" alt="Hacking the ZBT WE526 (WE1626) router"></a>Hacking the ZBT WE526 (WE1626) router.</li>
       <li>Writing a Trusted Execution Environment for the <a href="https://github.com/BrunoLevy/learn-fpga/tree/master">FemtoRV Risc-V CPU</a> in Verilog.</li>
       <li>Using the Chipwhisperer Nano to crack AES-128 through power analysis.</li>
       </ul>
       </li>
-      <li>
+      <li class="pic"><a class="snap r" href="https://github.com/kartva/kartva/raw/main/CS.59300SER.Paper.Presentation.pdf"><img src="/img/hamster-small.jpg" alt="HAMSTER"></a>
       <p>Graduate Software Engineering for Robots. Assignments included working with ROS2 and MoveIt. I presented the <a href="https://hamster-robot.github.io/">HAMSTER 🐹: Hierarchical Action Models for Open-World Robot Manipulation</a> paper. <a href="https://github.com/kartva/kartva/raw/main/CS.59300SER.Paper.Presentation.pdf">Slides here.</a></p>
       </li>
       <li>
@@ -170,13 +222,13 @@ abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; to
       </ul>
       <h2>Fall 2024</h2>
       <ul>
-      <li><strong>I created <a href="https://github.com/kartva/keymashed/">keymashed</a></strong>, an interactive exhibit at Purdue Hacker's <a href="https://burst.purduehackers.com/">BURST</a>. It contains interesting things, like:
+      <li class="pic"><a class="snap l" href="/img/keymashed.jpg"><img src="/img/keymashed-small.jpg" alt="keymashed"></a><strong>I created <a href="https://github.com/kartva/keymashed/">keymashed</a></strong>, an interactive exhibit at Purdue Hacker’s <a href="https://burst.purduehackers.com/">BURST</a>. It contains interesting things, like:
       <ul>
       <li>a JPEG-like lossy codec written from scratch.</li>
       <li>a realtime video streaming protocol and associated netcode.</li>
       </ul>
       </li>
-      <li><a href="https://marc.info/?t=172402767200002&amp;r=1&amp;w=2">filed a bug report for the Linux kernel's memory management subsystem</a>.</li>
+      <li><a href="https://marc.info/?t=172402767200002&amp;r=1&amp;w=2">filed a bug report for the Linux kernel’s memory management subsystem</a>.</li>
       <li>employed as a Research Assistant working with <a href="https://www.cs.purdue.edu/homes/suresh/">Prof. Suresh Jagannathan</a> working on optimizing MRDTs.</li>
       <li>employed as a Teaching Assistant for Data Structures.</li>
       <li>employed as a developer teaching assistant for Programming in C. I created test modules for course assignments.</li>
@@ -223,7 +275,7 @@ abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; to
       </ul>
       <h2>Spring 2024</h2>
       <ul>
-      <li>Gave an introductory <a href="https://github.com/user-attachments/files/26876084/why-rust.pdf">60-slide</a> <a href="https://www.linkedin.com/posts/kartav_i-recently-ran-a-session-at-the-purdue-hackers-activity-7154240829820157953-eR2J">Rust talk at Purdue Hackers</a>. About 20 people attended.</li>
+      <li class="pic"><a class="snap r" href="https://github.com/user-attachments/files/26876084/why-rust.pdf"><img src="/img/rust-small.jpg" alt="Rust talk at Purdue Hackers"></a>Gave an introductory <a href="https://github.com/user-attachments/files/26876084/why-rust.pdf">60-slide</a> <a href="https://www.linkedin.com/posts/kartav_i-recently-ran-a-session-at-the-purdue-hackers-activity-7154240829820157953-eR2J">Rust talk at Purdue Hackers</a>. About 20 people attended.</li>
       <li>I wrote <a href="https://github.com/kartva/memtalk">a clean inter-process communication program using POSIX shared memory</a>.</li>
       <li>I participated in the <a href="https://opensearch.org/blog/Receive-mentorship-from-Amazon-engineers-and-accelerate-your-career-in-Tech/">Open Source Contributor Initiative by OpenSearch</a> and worked on the Performance Analyzer component in OpenSearch using Java.</li>
       <li>(Relevant) classes:
@@ -255,10 +307,11 @@ abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; to
       <h2>Before University</h2>
       <ul>
       <li><strong>I was a <a href="https://www.risefortheworld.org/">Rise World Finalist</a>.</strong></li>
-      <li>I started working on Librarian with the Babraham Bioinformatics Institute in 2020. My work on Librarian was <a href="https://f1000research.com/articles/11-1122/v2">published here</a> first in 2022, and then the revision in 2024.</li>
+      <li class="pic"><a class="snap l" href="/img/librarian.jpg"><img src="/img/librarian-small.jpg" alt="Librarian"></a>I started working on Librarian with the Babraham Bioinformatics Institute in 2020. My work on Librarian was <a href="https://f1000research.com/articles/11-1122/v2">published here</a> first in 2022, and then the revision in 2024.</li>
       <li>I briefly worked with <a href="https://www.trestlelabs.com/">Trestle Labs</a> on computer vision using OpenCV in winter 2023.</li>
-      <li><strong>I was a competitive programmer and qualified for the Indian National Olympiad of Informatics (INOI) in 2020, 2021 and 2022. I studied <a href="https://github.com/pllk/cphb/tree/master">Antti Laaksonen's Competitive Programmer's Handbook</a>.</strong></li>
+      <li><strong>I was a competitive programmer and qualified for the Indian National Olympiad of Informatics (INOI) in 2020, 2021 and 2022. I studied <a href="https://github.com/pllk/cphb/tree/master">Antti Laaksonen’s Competitive Programmer’s Handbook</a>.</strong></li>
       </ul>
+  </section>
   </section>
 
   <hr>
@@ -317,6 +370,33 @@ fetch(LOOKUP).then(function (r) {
   ip.textContent = ""; ip.appendChild(tofu); ip.hidden = false;
   geo.textContent = "Somewhere on the Internet"; geo.hidden = false;
 });
+
+// narrow screens: prints from neighbouring entries are gathered into a row under the last of them;
+// a print with no neighbour stays beside its own entry
+function groupPrints() {
+  document.querySelectorAll("li.strip").forEach(function (strip) {
+    [].slice.call(strip.children).forEach(function (a) { a.home.insertBefore(a, a.home.firstChild); });
+    strip.remove();
+  });
+  if (matchMedia("(min-width: 59.11em)").matches) return;
+  document.querySelectorAll(".chronologue > ul").forEach(function (ul) {
+    var run = [], last = null;
+    function flush() {
+      if (run.length > 1) {
+        var strip = document.createElement("li"); strip.className = "strip"; last.after(strip);
+        run.forEach(function (a) { a.home = a.parentNode; strip.appendChild(a); });
+      }
+      run = [];
+    }
+    [].slice.call(ul.children).forEach(function (li) {
+      var prints = li.querySelectorAll(".snap");
+      if (prints.length) { run = run.concat([].slice.call(prints)); last = li; } else flush();
+    });
+    flush();
+  });
+}
+groupPrints();
+addEventListener("resize", groupPrints);
 </script>
 </body>
 </html>
