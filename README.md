@@ -4,7 +4,7 @@ Everything served at https://cart.moe.
 
 | Path | Source |
 | :--- | :--- |
-| `/` | `home/index.html`, a redirect to [github.com/kartva](https://github.com/kartva) |
+| `/` | `home/`, the letter: plain HTML with inline CSS and a few lines of JS, copied as-is |
 | `/marriage` | `marriage/` (Astro; formerly marriage.cart.moe) |
 | `/opcs` | `opcs/` (Astro; formerly opcs.cart.moe) |
 | `/2026/blog.vashishtha.in` | `archive/2026/blog.vashishtha.in/`, a frozen copy of the old blog, committed as built |

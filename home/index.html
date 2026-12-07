@@ -4,11 +4,320 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kartavya Vashishtha</title>
-<link rel="canonical" href="https://github.com/kartva">
-<meta http-equiv="refresh" content="0; url=https://github.com/kartva">
-<script>location.replace("https://github.com/kartva")</script>
+<link rel="canonical" href="https://cart.moe/">
+<link rel="preload" href="/fonts/iosevka-charon-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Iosevka Charon"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/iosevka-charon-400.woff2") format("woff2"); }
+@font-face { font-family: "Iosevka Charon"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/iosevka-charon-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Iosevka Charon"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/iosevka-charon-700.woff2") format("woff2"); }
+
+/* The design is a US Letter page, 612 x 792 with 12px type. Everything is in em, so 1em = 12 design px. */
+html { background: #fff; }
+body { margin: 0; color: #000; font: 16px/1.25 "Iosevka Charon", Iosevka, ui-monospace, monospace; }
+.letter { position: relative; box-sizing: border-box; width: 51em; max-width: 100%; min-height: 66em; margin: 0 auto; padding: 2.17em 2.08em 4em; }
+.letter > * { max-width: 34.33em; }
+p, ul, h2 { margin: 0 0 1.25em; }
+h2 { font-size: 1.25em; font-weight: 400; margin-bottom: 1em; }
+.block p { margin: 0; }
+.block { margin-bottom: 1.25em; }
+a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 0.12em; }
+hr { border: 0; margin: 0 0 1.25em; overflow: hidden; white-space: nowrap; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+hr::before { content: "--------------------------------------------------------"; }
+ul { padding: 0; list-style: none; }
+li { position: relative; padding-left: 1.2em; }
+li::before { content: "-"; position: absolute; left: 0; }
+li ul { margin: 0; }
+sub, sup { line-height: 0; }
+
+/* stamp: Figma node 3:305 */
+.stamp { position: absolute; top: 0.78em; right: 0.91em; width: 9.95em; height: 9.78em; display: grid; place-items: center; max-width: none; }
+.stamp > * { grid-area: 1 / 1; }
+.stamp svg { display: block; width: 7.5em; height: 7.17em; }
+.stamp.plain { color: #8a0303; }
+.stamp span { width: 6.08em; text-align: center; transform: rotate(17deg); }
+
+/* "you", editable after clicking the pen */
+#you { outline: none; caret-color: #000; cursor: pointer; }
+#you[contenteditable] { cursor: text; }
+/* a digit-sized box: Iosevka Charon digits are 0.5em wide with 0.4em of ink, cap height 0.7375em */
+.tofu { display: inline-block; box-sizing: border-box; width: 0.4em; height: 0.7375em; margin: 0 0.05em; border: 0.07em solid; }
+/* inline-blocks do not carry a text underline, so the dotted line is drawn as a border */
+abbr[title] { display: inline-block; line-height: 1; text-decoration: none; border-bottom: 0.07em dotted; padding-bottom: 0.02em; cursor: help; }
+#you[contenteditable] { border-bottom: 1px solid #000; }
+#pen { all: unset; cursor: pointer; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { visibility: hidden; } }
+#you[contenteditable] + #pen { display: none; }
+@media (prefers-reduced-motion: reduce) { #pen { animation: none; } }
+#pen { transition: opacity 0.4s; }
+.named #pen { opacity: 0; }
+.named:hover #pen, .named #pen:focus-visible { opacity: 1; }
+#pen:focus-visible { outline: 1px solid #000; outline-offset: 2px; }
+.out svg { width: 0.7em; height: 0.7em; vertical-align: 0.05em; }
+
+@media (max-width: 40em) {
+  body { font-size: 15px; }
+  .letter { padding: 1.5em 1.25em 3em; }
+  .stamp { font-size: 0.8em; top: 0.4em; right: 0.3em; }
+}
+@media print { .letter { margin: 0; } #pen { display: none; } }
+</style>
 </head>
 <body>
-<p><a href="https://github.com/kartva">github.com/kartva</a></p>
+<main class="letter">
+  <div class="stamp" id="stamp" aria-hidden="true">
+    <svg viewBox="0 0 90 86" width="90" height="86" fill="none"><path d="M47.3552 0.642784C54.1391 -0.820896 61.1969 1.33688 66.0025 6.34385L83.2413 24.3048C88.2604 29.5342 90.0574 37.0698 87.9382 44.0013L81.177 66.1162C79.0578 73.0477 73.3542 78.2902 66.269 79.8189L41.9337 85.0694C35.1498 86.5331 28.092 84.3753 23.2864 79.3684L6.04755 61.4074C1.02847 56.178 -0.768488 48.6424 1.35069 41.7109L8.11189 19.596C10.2311 12.6645 15.9347 7.42199 23.0199 5.8933L47.3552 0.642784Z" fill="#fff"/><path d="M11.7565 67.8033C9.69306 65.6051 7.78734 63.703 5.76273 61.6807C3.73983 59.6444 1.92239 57.0425 0.851755 53.4696C-0.519271 47.9654 -0.0684247 45.7745 1.02813 41.6122C1.43534 40.3128 1.90446 38.7875 2.48687 36.8536C4.48407 30.2217 6.57513 23.6151 7.81867 19.5064C8.08097 18.6399 8.36365 17.9007 8.6141 17.3001C10.2653 13.9215 10.4814 13.4449 14.3815 9.8118C17.3772 7.36256 20.0507 6.29682 22.9698 5.66126C24.0881 5.43127 25.2407 5.1975 26.5013 4.94343C30.3888 4.15989 41.1603 1.88414 47.3279 0.51626C48.362 0.28678 49.2842 0.165424 50.0241 0.0973421C55.2882 -0.527748 61.0756 1.97465 63.7703 4.25869C64.6434 4.94088 65.2717 5.54792 65.7338 6.02865C65.929 6.23283 66.0096 6.33703 66.0009 6.34541C66.0009 6.34541 66.0009 6.34542 66.0009 6.34542C65.9894 6.3563 65.8398 6.21899 65.5812 5.96651C64.3314 4.74308 62.2375 3.06647 59.3622 1.9075C54.4428 0.276904 53.28 -0.118941 47.3882 0.796049C46.8044 0.924432 46.1725 1.0643 45.4838 1.21784C37.8456 2.92053 33.2723 4.01662 24.2572 5.89097C23.8486 5.97593 23.4544 6.05853 23.0729 6.13906C15.9715 8.3381 12.5037 9.96771 8.43346 19.6943C8.25217 20.2666 8.06253 20.8627 7.86375 21.4846C4.62849 31.6083 3.96461 34.3879 1.78101 41.8424C1.30905 43.466 0.951135 45.3861 0.97054 47.6913C0.975138 52.3641 2.90259 57.4748 6.38879 61.0799C12.3972 67.3946 18.1074 73.435 21.5207 76.9787C22.1758 77.6588 22.8582 78.367 23.5653 79.1006C27.4469 83.2768 34.5833 86.2894 41.8483 84.6735C43.7917 84.2571 45.7677 83.8357 47.7635 83.4126C53.4064 82.2164 59.7301 80.8342 66.185 79.4299C72.0358 78.2102 77.1948 74.0346 79.6914 68.8587C80.1308 67.9698 80.5175 67.0159 80.8312 66.0105C83.0162 59.0068 85.5685 50.8183 87.7177 43.934C89.0581 39.6929 88.6834 35.6372 87.9657 32.9732C86.7231 28.5836 85.0547 26.4366 83.1683 24.3749C81.7181 22.8607 80.17 21.2572 77.8973 18.9119C74.8248 15.7412 70.6277 11.3394 67.1264 7.57902C65.3644 5.68655 65.8094 6.07145 67.6303 7.93088C70.293 10.65 72.4377 12.9214 73.8447 14.2889C76.6562 17.0213 77.847 18.1865 81.2149 21.81C82.0377 22.6953 82.7636 23.4572 83.4197 24.1337C85.4482 26.2732 86.5062 27.8937 87.4145 29.9129C87.9335 31.1578 88.1763 31.8417 88.5897 33.6258C88.8856 35.3846 89.7685 38.4511 88.2102 44.0845C87.9257 45.03 87.6176 46.0559 87.2835 47.1708C84.7973 55.4684 82.9667 61.5487 81.554 66.2315C80.542 69.544 78.9856 71.8881 77.4846 73.6445C75.5493 75.9659 71.554 79.1459 66.3522 80.2046C62.0326 81.1215 57.4185 82.1053 53.3399 83.0011C50.3544 83.6567 46.3249 84.5302 42.0184 85.4618C34.7591 87.2641 26.5373 83.7178 22.9793 79.6631C22.2221 78.8803 21.541 78.178 20.9563 77.5777C15.7824 72.2658 15.8577 72.1724 11.7565 67.8033Z" fill="currentColor"/></svg>
+    <span id="seal">letter encrypted by HTTPS</span>
+  </div>
+
+  <div class="block">
+    <p>Kartavya Vashishtha</p>
+    <p>San Jose, CA</p>
+    <p><a href="mailto:sendtokartavya@gmail.com">sendtokartavya@gmail.com</a></p>
+  </div>
+
+  <p>06 December, 2026</p>
+
+  <div class="block">
+    <p id="to"><span id="you" spellcheck="false" title="click to type in your name">you</span><button id="pen" type="button" aria-label="click to type in your name" title="click to type in your name">_</button></p>
+    <p id="ip" hidden></p>
+    <p id="geo" hidden>Probably near <span id="place"></span> <a class="out" id="geolink" target="_blank" rel="noopener" aria-label="How this was estimated"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5"/></svg></a></p>
+  </div>
+
+  <p>I wish this message could be less one-sided, but alas, we are separated by space and time.</p>
+
+  <p>Find a reverse chronologue of my recent life below.</p>
+
+  <hr>
+
+  <p>Despite having graduated, I still use the academic calendar for this chronologue. Forgive me this affectation.</p>
+
+  <section class="chronologue">
+      <h2>Fall 2026</h2>
+      <ul>
+      <li>Taught a session titled "Inference is cool and interesting" by walking through solving a <a href="https://x.com/tenderizzation/status/2081901890481349000">popular inference Twitter meme question</a>. <a href="https://github.com/kartva/kartva/raw/main/purdue-hackers-inference-talk.jpg">Picture</a>. <a href="https://github.com/kartva/kartva/raw/main/inference-is-cool-oct-2026.pdf">Slides here</a>.</li>
+      </ul>
+      <h2>Summer 2026</h2>
+      <ul>
+      <li>I graduated and am working full-time in San Jose, CA.</li>
+      </ul>
+      <h2>Spring 2026</h2>
+      <ul>
+      <li>Awarded 'Outstanding Service to the Department by a Student' from the Purdue CS department, decided by student voting, for <a href="/opcs/">Optimizing Purdue CS</a>. <a href="https://github.com/kartva/kartva/raw/main/kart-outstanding-service-to-the-department-award.jpg">Photo here.</a></li>
+      <li><a href="https://youtu.be/6tqaLtKiJJQ?t=11755">Delivered a talk (video here)</a> at <a href="https://bento.purduehackers.com/">BENTO</a> on spoons.</li>
+      <li>(Relevant) classes:
+      <ul>
+      <li>(Graduate) Operating Systems. Assignments were hacking on <a href="https://xinu.cs.purdue.edu/">Xinu</a>.</li>
+      <li>(Graduate) Principles of Computer Architecture. Topics include so. much. pipelining. and. so. much. branch prediction. Also branch prediction competition, yay!</li>
+      <li>Honors Research on constrained decoding for LLMs. <a href="https://github.com/kartva/kartva/raw/main/Kart-CS497-2026-04-30.pdf">Slides here</a>.</li>
+      <li>Signals and Systems for Mathematicians.</li>
+      </ul>
+      </li>
+      <li><strong>I finished running the humorous <a href="https://sig.horse/">SIGHORSE🦓</a> journal for Purdue Hackers.</strong> Essentially <a href="https://sigbovik.org/">SIGBOVIK</a> for Purdue, if you're familiar.</li>
+      <li>Was an organizer for <a href="https://www.purduehackers.com/">Purdue Hackers</a>; I ran fortnightly workshops on topics such as <a href="https://github.com/kartva/gpu_workshop">GPU Programming</a> (~80 attendees!), <a href="https://github.com/kartva/algorithmic">algorithmic art</a>, and more.</li>
+      <li><sub><sup>Created a <a href="https://github.com/kartva/barbie-lang">barbie-themed programming environment</a>; <a href="https://www.linkedin.com/posts/suhani-dadhich03_we-built-a-new-programming-language-its-activity-7430272812508053507--Sy_">won 2nd place</a> in the <a href="https://innovateherhacks.org/">InnovateHer hackathon</a>.</sup></sub></li>
+      </ul>
+      <h2>Fall 2025</h2>
+      <ul>
+      <li>I interned at <a href="https://neuralink.com/">Neuralink</a>.</li>
+      </ul>
+      <h2>Summer 2025</h2>
+      <ul>
+      <li><strong>I interned at <a href="https://www.modular.com/">Modular</a></strong> working on the Mojo standard library, with Chris Lattner of LLVM fame. Nearly all of my work was open-source in the <a href="https://github.com/modular/modular/">Modular monorepo</a>. <del>I will not be at ETH Zurich for those wondering.</del></li>
+      <li>I attended <a href="https://www.ycombinator.com/blog/ai-startupschool">YCombinator's AI Startup School</a> in San Francisco, California. I was invited to and attended a dinner with a YC partner as well.</li>
+      </ul>
+
+      <h2>Spring 2025</h2>
+      <ul>
+      <li>Created <a href="https://github.com/kartva/quine-apple">Bad Apple in a C Quine</a> for the Catapult hackathon at Purdue; won first place in the Most Creative category. </li>
+      <li>I taught an hour-long spontaneous session on theorem proving in Coq at Purdue Hackers.</li>
+      <li><strong>I wrote <a href="/opcs/">a guide to Optimize Purdue CS</a>.</strong> It is ~6000 words. At least two academic advisors plan to share it with their students in upcoming years!</li>
+      <li>I <a href="https://www.linkedin.com/posts/kartav_i-taught-the-interpreters-workshop-at-purdue-activity-7300388870053838851-2TAR">taught</a> the <a href="https://github.com/kartva/ph-interpreters">Interpreters workshop for Purdue Hackers</a>.</li>
+      <li>(Relevant) classes:
+      <ul>
+      <li>
+      <p>Graduate Programming Languages. The first half of the course was based on books from the <a href="https://softwarefoundations.cis.upenn.edu/">Software Foundations</a> series, while the second half covered Dafny, plus a brief introduction to separation logic. Assignments included:</p>
+      <ul>
+      <li>Proving the correctness of a compiler against a reference interpreter for an imperative language in Coq / Rocq.</li>
+      <li>Proving type soundness of the simply-typed lambda calculus in Coq / Rocq.</li>
+      <li>Formalizing an interpreter for an imperative language in Dafny.</li>
+      </ul>
+      </li>
+      <li>
+      <p>Graduate Theoretical Computer Science Toolkit. Topics included convex analysis and optimization, spectral methods, concentration inequalities, and discrete Fourier analysis.</p>
+      </li>
+      <li>
+      <p>Graduate Hardware Security. Projects include:</p>
+      <ul>
+      <li>Hacking the ZBT WE526 (WE1626) router.</li>
+      <li>Writing a Trusted Execution Environment for the <a href="https://github.com/BrunoLevy/learn-fpga/tree/master">FemtoRV Risc-V CPU</a> in Verilog.</li>
+      <li>Using the Chipwhisperer Nano to crack AES-128 through power analysis.</li>
+      </ul>
+      </li>
+      <li>
+      <p>Graduate Software Engineering for Robots. Assignments included working with ROS2 and MoveIt. I presented the <a href="https://hamster-robot.github.io/">HAMSTER 🐹: Hierarchical Action Models for Open-World Robot Manipulation</a> paper. <a href="https://github.com/kartva/kartva/raw/main/CS.59300SER.Paper.Presentation.pdf">Slides here.</a></p>
+      </li>
+      <li>
+      <p>Compilers with Tiark Rompf (of Scala fame). Assignments include lots of compilers written in Scala for a Scala-like language to x86.</p>
+      </li>
+      </ul>
+      </li>
+      </ul>
+      <h2>Fall 2024</h2>
+      <ul>
+      <li><strong>I created <a href="https://github.com/kartva/keymashed/">keymashed</a></strong>, an interactive exhibit at Purdue Hacker's <a href="https://burst.purduehackers.com/">BURST</a>. It contains interesting things, like:
+      <ul>
+      <li>a JPEG-like lossy codec written from scratch.</li>
+      <li>a realtime video streaming protocol and associated netcode.</li>
+      </ul>
+      </li>
+      <li><a href="https://marc.info/?t=172402767200002&amp;r=1&amp;w=2">filed a bug report for the Linux kernel's memory management subsystem</a>.</li>
+      <li>employed as a Research Assistant working with <a href="https://www.cs.purdue.edu/homes/suresh/">Prof. Suresh Jagannathan</a> working on optimizing MRDTs.</li>
+      <li>employed as a Teaching Assistant for Data Structures.</li>
+      <li>employed as a developer teaching assistant for Programming in C. I created test modules for course assignments.</li>
+      <li>(Relevant) classes:
+      <ul>
+      <li>Programming Languages. Assignments included:
+      <ul>
+      <li>writing lots of interpreters in OCaml.</li>
+      <li>writing an interpreter for a functional language with type inference and checking.</li>
+      <li>verifying simple programs in Dafny.</li>
+      </ul>
+      </li>
+      <li>Systems Programming. Assigments included:
+      <ul>
+      <li>a malloc implementation. I made mine robust enough to run Chrome.</li>
+      <li>writing a shell with pipes, quoting, subshells, stream redirection (in C).</li>
+      <li>HTTP/1.1 web server with authorization, cgi-bin modules and dynamic module loading (in C).</li>
+      <li>(team project) a graphical system monitor (à la <code class="notranslate">top</code>). (in C++ and ImGui).</li>
+      </ul>
+      </li>
+      <li>Analysis of Algorithms. Assignments included:
+      <ul>
+      <li>proving the correctness of dynamic programming and greedy algorithms.</li>
+      <li>creating information compression schemes and comparing against entropy.</li>
+      <li>proving the NP-completeness of given problems via reduction to a known NP-complete problems.</li>
+      </ul>
+      </li>
+      <li>Independent Study in Embedded Systems with <a href="https://en.wikipedia.org/wiki/Douglas_Comer">Prof. Douglas Comer</a>, of TCP/IP fame.
+      <ul>
+      <li>designed audio streaming system with Raspberry Pis for concurrent audio playback.</li>
+      <li>wrote an <a href="https://en.wikipedia.org/wiki/Real-time_Transport_Protocol">RTP</a>-like protocol for streaming audio over UDP.</li>
+      </ul>
+      </li>
+      </ul>
+      </li>
+      <li>Went to the <a href="https://pl.cs.uchicago.edu/PLSummit/2024/">Midwest Programming Languages Summit</a> at UChicago and met many interesting people!</li>
+      <li>Attended every <a href="https://purduepl.github.io/">PurPL (Purdue Programming Languages)</a> weekly seminar.</li>
+      <li>Received the William C. Nylin, Jr. Endowed Scholarship from the Purdue Department of Computer Science for academic merit.</li>
+      </ul>
+      <h2>Summer 2024</h2>
+      <ul>
+      <li>Google Summer of Code contributor for <a href="https://github.com/unicode-org/icu4x">icu4x</a>. Mentored by Younies Mehmoud from Google; almost all my coworkers ended up being Google employees. <a href="https://gist.github.com/kartva/ff139f31876a42a0934ef84755596b2e">Final report here.</a></li>
+      <li>Summer Undergraduate Research Fellow at Purdue University studying <a href="https://www.cs.purdue.edu/homes/suresh/papers/oopsla19-mrdt.pdf">Mergeable Replicated Datatypes</a> using <a href="https://irmin.org/">Irmin</a> and OCaml.</li>
+      </ul>
+      <h2>Spring 2024</h2>
+      <ul>
+      <li>Gave an introductory <a href="https://github.com/user-attachments/files/26876084/why-rust.pdf">60-slide</a> <a href="https://www.linkedin.com/posts/kartav_i-recently-ran-a-session-at-the-purdue-hackers-activity-7154240829820157953-eR2J">Rust talk at Purdue Hackers</a>. About 20 people attended.</li>
+      <li>I wrote <a href="https://github.com/kartva/memtalk">a clean inter-process communication program using POSIX shared memory</a>.</li>
+      <li>I participated in the <a href="https://opensearch.org/blog/Receive-mentorship-from-Amazon-engineers-and-accelerate-your-career-in-Tech/">Open Source Contributor Initiative by OpenSearch</a> and worked on the Performance Analyzer component in OpenSearch using Java.</li>
+      <li>(Relevant) classes:
+      <ul>
+      <li>Competitive Programming 2: topics included segment trees, hashing, tries, graph algorithms, and combinatorics.</li>
+      <li>Computer Architecture: topics included assembly code, digital logic, processor architecture and <em>so much caching</em>.
+      <ul>
+      <li><a href="https://github.com/kartva/k-lox-jit">I wrote a just-in-time compiler in Rust for ARMv8 assembly</a> as part of an honors project. It jitted on function call granularity and cached the generated assembly for future invocations.</li>
+      </ul>
+      </li>
+      <li>Data Structures: topics included Big-O notation, heaps, binary trees, linked lists, tries, sorts, hashing, graphs, etc.</li>
+      <li>Linear Algebra</li>
+      </ul>
+      </li>
+      <li>Attended every <a href="https://purduepl.github.io/">PurPL (Purdue Programming Languages)</a> weekly seminar.</li>
+      </ul>
+      <h2>Fall 2023</h2>
+      <ul>
+      <li>(Relevant) classes:
+      <ul>
+      <li>Programming in C</li>
+      <li>Foundations of Computer Science / Discrete Math</li>
+      <li>Honors Multivariable Calculus</li>
+      <li>Independent study in the C++11 memory model with <a href="https://www.cs.purdue.edu/homes/suresh/">Prof. Suresh Jagannathan</a>. I explored tactics for designing performant and correct lock-free algorithms. <em>Report available on request (until I get around to publishing it).</em></li>
+      </ul>
+      </li>
+      <li>Attended nearly every <a href="https://purduepl.github.io/">PurPL (Purdue Programming Languages)</a> weekly seminar.</li>
+      </ul>
+      <h2>Before University</h2>
+      <ul>
+      <li><strong>I was a <a href="https://www.risefortheworld.org/">Rise World Finalist</a>.</strong></li>
+      <li>I started working on Librarian with the Babraham Bioinformatics Institute in 2020. My work on Librarian was <a href="https://f1000research.com/articles/11-1122/v2">published here</a> first in 2022, and then the revision in 2024.</li>
+      <li>I briefly worked with <a href="https://www.trestlelabs.com/">Trestle Labs</a> on computer vision using OpenCV in winter 2023.</li>
+      <li><strong>I was a competitive programmer and qualified for the Indian National Olympiad of Informatics (INOI) in 2020, 2021 and 2022. I studied <a href="https://github.com/pllk/cphb/tree/master">Antti Laaksonen's Competitive Programmer's Handbook</a>.</strong></li>
+      </ul>
+  </section>
+
+  <hr>
+
+  <p>I had <a href="/2026/blog.vashishtha.in/">another website</a> between 2021–2024.</p>
+
+  <p>This website is part of the <a href="https://ring.purduehackers.com">Purdue Hackers webring</a>. Go <a href="https://ring.purduehackers.com/previous?host=blog.vashishtha.in">back</a> or <a href="https://ring.purduehackers.com/next?host=blog.vashishtha.in">forth</a>.</p>
+</main>
+
+<script>
+// The pen: make only the "you" line editable, until focus leaves it.
+(function () {
+  var you = document.getElementById("you"), pen = document.getElementById("pen"), to = document.getElementById("to");
+  try { var saved = localStorage.getItem("you"); if (saved) { you.textContent = saved; to.className = "named"; } } catch (e) {}
+  function edit() {
+    if (you.isContentEditable) return;
+    you.setAttribute("contenteditable", "plaintext-only");
+    if (you.contentEditable !== "plaintext-only") you.setAttribute("contenteditable", "true");
+    you.focus();
+    getSelection().selectAllChildren(you);
+  }
+  pen.addEventListener("click", edit);
+  you.addEventListener("click", edit);
+  you.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); you.blur(); } });
+  you.addEventListener("blur", function () {
+    you.removeAttribute("contenteditable");
+    var name = you.textContent.replace(/\s+/g, " ").trim().slice(0, 80);
+    you.textContent = name || "you";
+    to.className = "named";
+    try { name && name !== "you" ? localStorage.setItem("you", name) : localStorage.removeItem("you"); } catch (e) {}
+  });
+})();
+
+// ?simulate=unencrypted or ?simulate=lookup-failed shows those states on demand.
+var simulate = new URLSearchParams(location.search).get("simulate");
+
+// The seal. A page cannot read which cipher its own connection negotiated, only whether it is HTTPS.
+if (location.protocol !== "https:" || simulate === "unencrypted") {
+  document.getElementById("stamp").classList.add("plain");
+  document.getElementById("seal").textContent = "letter not encrypted";
+}
+
+// The reader's address and a guess at where that is.
+var LOOKUP = "https://get.geojs.io/v1/ip/geo.json";
+(simulate === "lookup-failed" ? Promise.reject(new Error("simulated failure")) : fetch(LOOKUP).then(function (r) {
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+})).then(function (g) {
+  if (!g.ip) throw new Error("no address in response");
+  var ip = document.getElementById("ip"); ip.textContent = g.ip; ip.hidden = false;
+  var place = [g.city, g.region, g.country].filter(function (s, i, a) { return s && a.indexOf(s) === i; }).join(", ");
+  if (!place) return;
+  document.getElementById("place").textContent = place;
+  document.getElementById("geolink").href = "https://ipinfo.io/" + encodeURIComponent(g.ip);
+  document.getElementById("geo").hidden = false;
+}).catch(function (err) {
+  console.error("IP lookup via geojs.io (" + LOOKUP + ") failed:", err);
+  var ip = document.getElementById("ip"), geo = document.getElementById("geo");
+  var tofu = document.createElement("abbr");
+  tofu.title = "IP lookup via geojs.io failed. See JS console.";
+  tofu.innerHTML = "nnn.nnn.nnn.nnn".replace(/n/g, '<span class="tofu"></span>');
+  ip.textContent = ""; ip.appendChild(tofu); ip.hidden = false;
+  geo.textContent = "Somewhere on the Internet"; geo.hidden = false;
+});
+</script>
 </body>
 </html>
