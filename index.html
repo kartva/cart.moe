@@ -35,7 +35,6 @@ li > p { margin: 0; }
 .chronologue li li + li { margin-top: 0.2em; }
 .chronologue li > ul { margin-top: 0.2em; }
 sub, sup { line-height: 0; }
-sup { font-size: 0.7em; vertical-align: super; }
 
 .stamp { position: absolute; top: 0.78em; right: 0.91em; width: 9.95em; height: 9.78em; display: grid; place-items: center; max-width: none; }
 .stamp > * { grid-area: 1 / 1; }
@@ -64,7 +63,6 @@ abbr[title]:focus::after { content: attr(title); position: absolute; left: 0; to
 
 .part { position: relative; margin-bottom: 1.4em; }
 .part > .block, .part > p:last-child, .part > ul:last-child, .part > .chronologue > ul:last-child { margin-bottom: 0; }
-.part > ul { margin-bottom: 1.4em; }
 .part > h1 { position: absolute; top: 0; right: 100%; width: 6.2em; margin: 0 1.5em 0 0; font: inherit; font-style: italic; text-align: right; }
 @media (max-width: 40em) {
   body { font-size: 15px; }
@@ -127,21 +125,6 @@ li.strip::before { content: none; }
 
   <section class="part"><h1>In brief</h1>
   <p>Alongside the conventional virtues of character, competence and honesty that I value, I also appreciate and pursue whimsy.</p>
-
-  <h2>Whimsically</h2>
-  <ul>
-  <li>2026: organized a 308-page journal called <a href="https://sig.horse/">SIGHORSE🦓</a> and printed 66 copies.</li>
-  <li>2025: wrote <a href="/opcs/">a famous 6000 word guide to Optimize Purdue CS</a>. Re-implemented <a href="https://github.com/kartva/keymashed/">video compression and streaming (and JPEG) for a technical exhibit</a>.</li>
-  </ul>
-
-  <h2>Seriously</h2>
-  <ul>
-  <li>2026: saying microseconds multiple times a day at work.</li>
-  <li>2025: worked at <a href="https://neuralink.com/">Neuralink</a> on the god web app that kept the company ticking. Worked at <a href="https://www.modular.com/">Modular</a> on Mojo to make GPU programming easier.</li>
-  <li>2024: worked on <a href="https://github.com/unicode-org/icu4x">icu4x</a> to implement a new standard. Did programming languages research<sup><a id="ref-1" href="#note-1">1</a></sup>.</li>
-  <li>2021, little bit 2023: <a href="https://github.com/kartva/Librarian">made a bioinformatics QC tool</a>.</li>
-  </ul>
-  <p id="note-1"><sup><a href="#ref-1">1</a></sup> with <a href="https://www.cs.purdue.edu/homes/suresh/">Prof. Suresh Jagannathan</a> on MRDTs.</p>
   </section>
 
   <hr>
