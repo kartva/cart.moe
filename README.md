@@ -12,10 +12,16 @@ Everything served at https://cart.moe.
 ## Working on it
 
 Entering the repo loads the dev shell through direnv (devenv: `just`, `bun`,
-`live-server`). The first time, run `direnv allow`.
+`live-server`, `caddy`). The first time, run `direnv allow`.
 
-Every collection has the same commands, run from the repo root or from inside
-the collection's folder:
+To work on the site:
+
+```
+just dev    # the whole site at http://localhost:8000, every part reloads on save
+```
+
+Each collection can also be run alone, from the repo root or from inside its
+folder:
 
 ```
 just home dev        # the letter, http://localhost:8001, reloads on save

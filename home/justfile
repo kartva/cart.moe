@@ -2,4 +2,4 @@
 
 # Serve the letter at http://localhost:8001 and reload on save
 dev:
-    live-server . --port 8001
+    live-server . --port 8001 --host 127.0.0.1

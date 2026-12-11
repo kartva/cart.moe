@@ -7,6 +7,7 @@
     bun
     nodejs
     live-server
+    caddy
     rsync
   ];
 }

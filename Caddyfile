@@ -1,0 +1,21 @@
+# `just dev`: the whole site on one port, each part served by its own dev server.
+{
+	admin off
+	auto_https off
+}
+
+http://localhost:8000 {
+	handle /marriage* {
+		reverse_proxy localhost:4321
+	}
+	handle /opcs* {
+		reverse_proxy localhost:4322
+	}
+	handle /2026/* {
+		root * archive
+		file_server
+	}
+	handle {
+		reverse_proxy localhost:8001
+	}
+}
