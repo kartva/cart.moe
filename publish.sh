@@ -22,3 +22,8 @@ else
   git -C "$WT" push -q origin gh-pages
   echo "published"
 fi
+
+# Publishing and saving source are separate. Say so when the live site is ahead of GitHub.
+if command -v jj >/dev/null && [ -n "$(jj log --no-graph -r '(main@origin..@) ~ empty()' -T '"x"' 2>/dev/null)" ]; then
+  echo "note: there is source that is not on GitHub yet. To save it: jj git push (after moving main)."
+fi

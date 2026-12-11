@@ -1,35 +1,30 @@
-# cart.moe. Enter the repo (direnv loads the dev shell), then `just`.
-# `just dev` runs everything. Each collection also has its own: `just home dev`, `just marriage dev`, `just opcs dev`.
-
-mod home
-mod marriage
-mod opcs
+# cart.moe. Three commands, all for the whole site. `just` works from any folder in the repo.
 
 # List the commands
 default:
-    @just --list --list-submodules
+    @just --list
 
-# Work on the whole site at http://localhost:8000; every part reloads on save
-dev:
+# Work on the site at http://localhost:8000; every part reloads on save
+dev: _install
     #!/usr/bin/env bash
     set -euo pipefail
     trap 'kill 0' EXIT
-    just home dev &
-    just marriage dev &
-    just opcs dev &
+    live-server home --port 8001 --host 127.0.0.1 &
+    (cd marriage && bun run dev --port 4321) &
+    (cd opcs && bun run dev --port 4322) &
     caddy run --config Caddyfile --adapter caddyfile
 
-# Build the whole site into _site/
-build:
-    ./build.sh
+# Build the site as it will be published and serve that at http://localhost:8000
+preview: _build
+    live-server _site --port 8000 --host 127.0.0.1
 
-# Serve the built site at http://localhost:8000, as it will look live
-serve: build
-    live-server _site --port 8000
-
-# Push _site/ to the gh-pages branch (live on cart.moe within a minute or two)
-publish:
+# Build, then push the result live (cart.moe updates within a minute or two)
+publish: _build
     ./publish.sh
 
-# Build, then publish
-ship: build publish
+_install:
+    cd marriage && bun install --frozen-lockfile
+    cd opcs && bun install --frozen-lockfile
+
+_build:
+    ./build.sh

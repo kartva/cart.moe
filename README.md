@@ -14,34 +14,19 @@ Everything served at https://cart.moe.
 Entering the repo loads the dev shell through direnv (devenv: `just`, `bun`,
 `live-server`, `caddy`). The first time, run `direnv allow`.
 
-To work on the site:
+There are three commands. They act on the whole site and work from any folder
+in the repo:
 
 ```
-just dev    # the whole site at http://localhost:8000, every part reloads on save
-```
-
-Each collection can also be run alone, from the repo root or from inside its
-folder:
-
-```
-just home dev        # the letter, http://localhost:8001, reloads on save
-just marriage dev    # http://localhost:4321/marriage/
-just opcs dev        # http://localhost:4322/opcs/
-```
-
-For the whole site:
-
-```
-just build     # builds everything into _site/
-just serve     # builds, then serves _site/ on http://localhost:8000
-just publish   # pushes _site/ to the gh-pages branch
-just ship      # build, then publish
+just dev       # the site at http://localhost:8000, every part reloads on save
+just preview   # builds the site as it will be published, serves that on :8000
+just publish   # builds, then pushes the result live
 ```
 
 Nothing builds on GitHub. The site changes only when `just publish` runs.
 
-The repo is a colocated jj repo, so `jj` and `git` both work. To save and push
-source changes:
+Publishing does not save source. The repo is a colocated jj repo, so `jj` and
+`git` both work. To save and push source changes:
 
 ```
 jj commit -m "what changed"

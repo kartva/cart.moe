@@ -2,15 +2,7 @@
 
 Small Astro article site with a decorative editorial layout.
 
-## Commands
-
-The project is set up for Bun inside the provided Nix shell:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `just install`            | Installs dependencies                            |
-| `just run`                | Starts the dev server at `localhost:4321`        |
-| `just build`              | Builds the production site to `dist/`            |
-| `just preview`            | Previews the production build                    |
+Part of cart.moe. Run `just dev` from anywhere in the repo; this site is at
+`http://localhost:8000/marriage/`.
 
 Source lives in `src/`; served static assets live in `public/assets/`.
