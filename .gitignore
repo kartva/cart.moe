@@ -4,4 +4,7 @@ node_modules/
 dist/
 .astro/
 .direnv/
+.devenv/
+.devenv.flake.nix
+devenv.local.nix
 .jd-nosync

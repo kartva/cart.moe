@@ -1,0 +1,5 @@
+# The letter: plain HTML, no build step.
+
+# Serve the letter at http://localhost:8001 and reload on save
+dev:
+    live-server . --port 8001

@@ -9,14 +9,36 @@ Everything served at https://cart.moe.
 | `/opcs` | `opcs/` (Astro; formerly opcs.cart.moe) |
 | `/2026/blog.vashishtha.in` | `archive/2026/blog.vashishtha.in/`, a frozen copy of the old blog, committed as built |
 
-## Updating the site
+## Working on it
 
-Nothing builds on GitHub. Run it locally:
+Entering the repo loads the dev shell through direnv (devenv: `just`, `bun`,
+`live-server`). The first time, run `direnv allow`.
+
+Every collection has the same commands, run from the repo root or from inside
+the collection's folder:
 
 ```
-just build     # builds into _site/
-just serve     # look at it on localhost:8000
+just home dev        # the letter, http://localhost:8001, reloads on save
+just marriage dev    # http://localhost:4321/marriage/
+just opcs dev        # http://localhost:4322/opcs/
+```
+
+For the whole site:
+
+```
+just build     # builds everything into _site/
+just serve     # builds, then serves _site/ on http://localhost:8000
 just publish   # pushes _site/ to the gh-pages branch
+just ship      # build, then publish
 ```
 
-`just ship` does build and publish in one go.
+Nothing builds on GitHub. The site changes only when `just publish` runs.
+
+The repo is a colocated jj repo, so `jj` and `git` both work. To save and push
+source changes:
+
+```
+jj commit -m "what changed"
+jj bookmark move main --to @-
+jj git push
+```

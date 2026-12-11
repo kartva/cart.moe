@@ -12,7 +12,7 @@ mkdir -p "$OUT"
 
 echo "== home page"
 # Plain HTML, no build step: home/ is copied as-is.
-cp -r home/. "$OUT/"
+rsync -a --exclude justfile home/ "$OUT/"
 
 for app in marriage opcs; do
   echo "== $app"

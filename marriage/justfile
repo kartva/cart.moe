@@ -1,33 +1,17 @@
-#!/usr/bin/env just --justfile
+# /marriage: an Astro site.
 
-# Default recipe — show available commands
-default:
-    @just --list
+# Start the dev server at http://localhost:4321/marriage/ and reload on save
+dev: install
+    bun run dev --port 4321
 
-# Start dev server
-run:
-    nix-shell --run 'bun run dev'
+# Build into dist/
+build: install
+    bun run build
 
-# Build for production
-build:
-    nix-shell --run 'bun run build'
+# Serve the production build
+preview: build
+    bun run preview --port 4321
 
 # Install dependencies
 install:
-    nix-shell --run 'bun install'
-
-# Preview production build
-preview:
-    nix-shell --run 'bun run preview'
-
-# Check types
-check:
-    nix-shell --run 'bun run check'
-
-# Format code
-fmt:
-    nix-shell --run 'bun run fmt'
-
-# Lint code
-lint:
-    nix-shell --run 'bun run lint'
+    bun install --frozen-lockfile
