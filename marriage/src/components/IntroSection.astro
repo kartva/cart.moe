@@ -1,20 +1,19 @@
 ---
-interface Props {
-  text: string;
-}
-
-const { text } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <div class="intro-wrap">
-  <p class="intro-text">{text}</p>
+  <p class="intro-text"><slot /></p>
   <div class="bouquet">
     <img src={`${base}/assets/bouquet-decoration.png`} alt="">
   </div>
 </div>
 
 <style>
+  .intro-text :global(.nowrap) {
+    white-space: nowrap;
+  }
+
   .intro-wrap {
     display: flex;
     align-items: flex-start;
